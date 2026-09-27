@@ -1,6 +1,6 @@
 # Next steps: launch the SprintZero revamp
 
-The revamp lives on `sprintzero-revamp`. Production stays on the old site until this merges.
+The revamp lives on `sprintzero-revamp`, with each later round stacked on the one before (`-round-2`, `-round-3`). Production stays on the old site until they merge.
 
 ## Where things stand (round 1, 27 September 2026)
 
@@ -19,6 +19,15 @@ The revamp lives on `sprintzero-revamp`. Production stays on the old site until 
 - [x] **Work section**: a ruled list with a sticky preview frame (desktop), images inline (mobile).
 - [x] **Case pages** `/work/murmur`, `/work/creature-clash`, `/work/sukhna-lake-3d`, `/work/aawas-3d`, with per-case OG images, JSON-LD, sitemap and llms.txt entries. Sukhna has a time-of-day slider and a click-to-load trailer.
 
+## Round 3 (28 September 2026, branch `sprintzero-revamp-round-3`)
+
+Round 2 read too close to the operator's portfolio (same palette, same components). Round 3 is a new identity, **Riso Press**, picked from four directions.
+
+- [x] **Brand kit v2.0**: two spot inks (fluorescent pink, riso green) that overprint, Day print (white paper, multiply) and Night print (charcoal, screen). Anybody + DM Mono replace Archivo + Martian Mono. The mark is 72 halftone dots, one per hour, in two plates out of register; the ring cut below 96px.
+- [x] **Templates re-cut**: OG, case OGs (zine pages with duotone captures), avatar, icons, X and LinkedIn headers, end cards (the pink band), foundations sheet v2.0. All re-rendered and installed (`--site`).
+- [x] **Site re-skinned on the new tokens**: headlines printed in two plates (`<Overprint>`), numbers that re-register when they change (`<InkNumber>`, replacing the split-flaps), printed CTAs on a green plate, the hero dial as dots, the work section as a zine wall with riso duotone captures and landing stamps, the scope builder as an order slip, a pink closing band, a colophon footer.
+- [x] Still zero layout shift on every page (Cal's iframe on /book: 0.0001 desktop, 0.001 mobile), both editions, 1440 and 390.
+
 ## Round 2: to confirm
 
 - [ ] **Scope rules** (`src/lib/scope.ts`): the hour estimates per choice, the 8-hour ship block, and the split ($1,500 up to 56 hours, $2,000 up to 72, over 72 = cut or a second sprint). All drafts.
@@ -32,7 +41,7 @@ The revamp lives on `sprintzero-revamp`. Production stays on the old site until 
 
 ## Before launch
 
-- [ ] **Cal.com**: upload `brand/export/light/01-avatar-1000x1000.png` as the profile photo, set brand colour `#2B3FF2`, and check the event's location. The booker shows **Cal Video**; if calls should be Google Meet, change the event's location. The site says "video call" either way.
+- [ ] **Cal.com**: upload `brand/export/light/01-avatar-1000x1000.png` as the profile photo, set brand colour `#FF48B0` (dark `#FF5CBA`), and check the event's location. The booker shows **Cal Video**; if calls should be Google Meet, change the event's location. The site says "video call" either way.
 - [ ] **PostHog** (project 243020, EU): confirm `NEXT_PUBLIC_POSTHOG_KEY` / `NEXT_PUBLIC_POSTHOG_HOST` are set for Production on Vercel. Build the funnel: `$pageview` → `book_cta_clicked` → `book_page_viewed` → `scheduler_loaded` → `discovery_call_booked`. A second funnel for the scope builder: `scope_builder_started` → `scope_builder_completed` → `book_page_viewed` (`has_scope = true`) → `discovery_call_booked`. The old event `cta_clicked` is now `book_cta_clicked`; update any saved insights.
 - [ ] **Legal**: /privacy is still the August draft (KAN-78). It now also discloses the first-touch cookie (`sz_ft`) and the theme preference.
 - [ ] **Search Console**: submit `https://sprint0.trymurmur.studio/sitemap.xml` after deploy; request indexing for `/` and `/book`.

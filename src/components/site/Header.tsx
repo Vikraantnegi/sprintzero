@@ -69,12 +69,12 @@ export function Header() {
       </a>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 h-[var(--header)] border-b bg-bg transition-colors duration-[var(--base)]",
-          scrolled || open ? "border-rule-strong" : "border-transparent",
+          "fixed inset-x-0 top-0 z-50 h-[var(--header)] border-b-2 bg-bg transition-colors duration-[var(--base)]",
+          scrolled || open ? "border-ink" : "border-transparent",
         )}
       >
         <div className="frame grid h-full grid-cols-[1fr_auto] items-center gap-6 md:grid-cols-[1fr_auto_1fr]">
-          <Link href="/" aria-label="SprintZero Studios, home" className="text-[1.125rem] text-ink md:text-[1.25rem]">
+          <Link href="/" aria-label="SprintZero Studios, home" className="text-[1rem] text-ink md:text-[1.125rem]">
             <Wordmark />
           </Link>
 
@@ -132,7 +132,7 @@ export function Header() {
               key={l.id}
               href={href(l.id)}
               onClick={() => setOpen(false)}
-              className="t-display-m flex items-baseline justify-between border-b border-rule py-5 text-ink"
+              className="t-display-m flex items-baseline justify-between border-b-2 border-ink py-5 text-ink"
               style={{ animation: `rise var(--base) var(--ease-snap) ${i * 40}ms both` }}
             >
               {l.label}

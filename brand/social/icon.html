@@ -4,18 +4,22 @@
 <meta charset="utf-8">
 <link rel="stylesheet" href="../shared/brand.css">
 <script src="../shared/marks.js"></script>
-<script src="../shared/brand.js" defer></script>
 <title>SprintZero · icon</title>
 <style>
-  .artboard { display: grid; place-items: center; background: #111318; }
-  .artboard [data-mark] { height: 62%; color: #ECEEEA; --signal: #8D99FF; }
-  .artboard.plain { background: var(--bg); }
-  .artboard.plain [data-mark] { color: var(--ink); --signal: var(--signal); }
+  .artboard { display: grid; place-items: center; }
+  .artboard [data-mark] { height: 64%; }
+  .artboard.dots [data-mark] { height: 70%; }
 </style>
 <script>
-  // ?plate=0 renders the mark on the page colour instead of the ink tile.
-  if (new URLSearchParams(location.search).get("plate") === "0") document.addEventListener("DOMContentLoaded", function () { document.querySelector(".artboard").classList.add("plain"); });
+  // ?cut=dots renders the 72-dot mark (the logo file); the default ring cut is for app icons.
+  document.addEventListener("DOMContentLoaded", function () {
+    if (new URLSearchParams(location.search).get("cut") !== "dots") return;
+    var art = document.querySelector(".artboard");
+    art.classList.add("dots");
+    art.querySelector("[data-mark]").dataset.mark = "dots";
+  });
 </script>
+<script src="../shared/brand.js" defer></script>
 </head>
 <body>
 <div class="artboard" data-w="512" data-h="512"><span data-mark="ring"></span></div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Overprint } from "@/components/brand/Ink";
 import { Mark } from "@/components/brand/Mark";
 import { CHANNELS, CONTACT_EMAIL, OPERATOR_HANDLE, OPERATOR_LEGAL_NAME, OPERATOR_LOCATION } from "@/lib/site";
 import { Cta } from "./Cta";
@@ -16,14 +17,24 @@ const STUDIO = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-rule-strong">
-      <div className="frame grid gap-12 py-16 md:grid-cols-12 md:gap-8 md:py-20">
-        <div className="flex flex-col gap-6 md:col-span-5">
-          <div className="flex items-end gap-4">
-            <Mark cut="ticks" className="h-32 w-auto text-ink" />
-            <p className="t-display-m pb-1 [font-stretch:118%]">SprintZero</p>
+    <footer className="border-t-2 border-ink">
+      {/* The colophon: the wordmark printed big, on a halftone strip. */}
+      <div className="relative overflow-hidden border-b-2 border-ink">
+        <div aria-hidden className="halftone-green absolute inset-y-0 right-0 w-1/2 opacity-60 [mask-image:linear-gradient(to_left,#000,transparent)]" />
+        <div className="frame relative flex items-end justify-between gap-6 py-10 md:py-14">
+          {/* Sized to its column (the word is ~8.45em wide), so it never runs off the sheet. */}
+          <div className="@container min-w-0 flex-1">
+            <p className="font-display text-[min(10rem,11.6cqw)] font-[900] uppercase leading-[0.82] tracking-[-0.05em] [font-stretch:132%]">
+              <Overprint>SprintZero</Overprint>
+            </p>
           </div>
-          <p className="t-body max-w-sm text-ink-2">
+          <Mark cut="dots" className="hidden h-36 w-auto shrink-0 md:block" />
+        </div>
+      </div>
+
+      <div className="frame grid gap-12 py-14 md:grid-cols-12 md:gap-8">
+        <div className="flex flex-col gap-6 md:col-span-5">
+          <p className="t-body-l max-w-sm text-ink">
             A deployed MVP in one fixed 72-hour sprint. One operator, fixed scope, and you own the code.
           </p>
           <Cta location="footer" variant="line" className="self-start" />

@@ -85,7 +85,7 @@ export default function AboutPage() {
           </div>
         </Block>
 
-        <div className="border-t border-rule-strong pt-10">
+        <div className="border-t-2 border-ink pt-10">
           <Cta location="about" size="lg" full />
         </div>
       </div>

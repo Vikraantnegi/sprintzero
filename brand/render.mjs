@@ -35,8 +35,8 @@ const assets = [
   { file: "end-card.html", name: "05-end-card-1080x1920", w: 1080, h: 1920 },
   { file: "icon.html", name: "06-icon-512", w: 512, h: 512 },
   { file: "icon.html", name: "06-icon-180", w: 180, h: 180 },
-  { file: "icon.html", name: "07-mark-512", w: 512, h: 512, q: { plate: "0" } },
-  { file: "foundations.html", name: "sprintzero-brand-foundations-v1.0", w: 1440, h: 1000, fullPage: true },
+  { file: "icon.html", name: "07-mark-512", w: 512, h: 512, q: { cut: "dots" } },
+  { file: "foundations.html", name: "sprintzero-brand-foundations-v2.0", w: 1440, h: 1000, fullPage: true },
 ];
 
 const themes = typeof flag("theme") === "string" ? [flag("theme")] : ["light", "dark"];
@@ -71,7 +71,8 @@ if (flag("site") || flag("cases")) {
   for (const b of work.builds.filter((x) => x.case)) {
     const hero = manifest[b.id]?.[b.case.hero];
     const img = hero ? pathToFileURL(path.join(root, "public", hero.src)).href : "";
-    const q = new URLSearchParams({ theme: "light", w: "1200", h: "630", name: b.name, time: b.time, kind: b.kind, img });
+    const issue = String(work.builds.indexOf(b) + 1).padStart(2, "0");
+    const q = new URLSearchParams({ theme: "light", w: "1200", h: "630", name: b.name, time: b.time, kind: b.kind, issue, img });
     const page = await b2.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
     await page.goto(`${pathToFileURL(path.join(here, "social", "og-case.html")).href}?${q}`, { waitUntil: "networkidle" });
     await page.waitForFunction(() => window.__brandReady === true, null, { timeout: 30000 });

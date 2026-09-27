@@ -41,11 +41,11 @@ export function SchedulerPanel({ className }: { className?: string }) {
   }, [load]);
 
   return (
-    <div className={cn("flex min-w-0 flex-col border border-rule-strong bg-surface", className)}>
+    <div className={cn("flex min-w-0 flex-col overflow-hidden rounded-[var(--radius-print)] border-2 border-ink bg-bg", className)}>
       {/* The fallback lives up here: nothing sits below the booker, so its growth can't push anything. */}
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-rule-strong px-5 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b-2 border-ink px-5 py-3">
         <p className="t-stamp-s text-ink-3">30 min · video call · Cal.com</p>
-        <a href={CAL_URL} target="_blank" rel="noopener" className="t-small group inline-flex items-center gap-1 text-signal-text">
+        <a href={CAL_URL} target="_blank" rel="noopener" className="t-small group inline-flex items-center gap-1 text-pink-text">
           <span className={underline}>Not loading? Book on Cal.com</span>
           <Outbound />
         </a>
@@ -55,7 +55,7 @@ export function SchedulerPanel({ className }: { className?: string }) {
         {scope && q ? (
           <>
             <p className="t-small truncate text-ink">
-              <span className="t-stamp-s mr-2 text-signal-text">Your scope</span>
+              <span className="t-stamp-s mr-2 text-pink-text">Your scope</span>
               {kind}
               {scope.features.length ? ` + ${scope.features.length} feature${scope.features.length > 1 ? "s" : ""}` : ""} · {q.hours}h ·{" "}
               {q.price ? `$${q.price.toLocaleString("en-US")}` : "more than one sprint"}
@@ -71,7 +71,7 @@ export function SchedulerPanel({ className }: { className?: string }) {
             <p className="t-small truncate text-ink-2">Want a number first?</p>
             {/* Same fixed slot as "Edit", so swapping the text never moves it. */}
             <span className="w-[8.5rem] shrink-0">
-              <Link href="/#pricing" className={`t-small text-signal-text ${underline}`}>
+              <Link href="/#pricing" className={`t-small text-pink-text ${underline}`}>
                 Price your build
               </Link>
             </span>

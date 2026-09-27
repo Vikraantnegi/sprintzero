@@ -21,7 +21,7 @@ const Mail = () => (
 
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="flex flex-col gap-4 border-t border-rule-strong pt-6">
+    <section className="flex flex-col gap-4 border-t-2 border-ink pt-6">
       <h2 className="t-h3 text-ink">{title}</h2>
       <div className="t-body flex flex-col gap-4 text-ink-2">{children}</div>
     </section>

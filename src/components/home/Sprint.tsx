@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { InkNumber, Overprint } from "@/components/brand/Ink";
 import { Cta } from "@/components/site/Cta";
 import { MurmurLink } from "@/components/site/Links";
 import { Section } from "@/components/site/Section";
@@ -17,9 +18,10 @@ function hoursFor(step: SprintStep, groupIndex: number) {
 }
 
 /**
- * The 72-hour ruler. Ticks between the previous fill and the new one light
- * one at a time (12ms apart), so the clock visibly runs forward. The hover
- * band is a full-height element moved with transform only.
+ * The 72-hour ruler, printed: one halftone dot per hour, growing with the hour.
+ * Dots between the previous fill and the new one ink in pink one at a time
+ * (12ms apart), so the clock visibly runs forward. The hover band is a green
+ * screen moved with transform only.
  */
 function Ruler({
   fill,
@@ -32,12 +34,12 @@ function Ruler({
 }) {
   const vertical = orientation === "vertical";
   return (
-    <div className={cn("relative", vertical ? "h-full w-12" : "h-7 w-full")}>
+    <div className={cn("relative", vertical ? "h-full w-10" : "h-6 w-full")}>
       {band ? (
         <span
           aria-hidden
           className={cn(
-            "absolute bg-signal-wash transition-transform duration-[var(--base)] ease-snap",
+            "absolute rounded-full bg-tint-green transition-transform duration-[var(--base)] ease-snap",
             vertical ? "inset-x-0 top-0 h-full origin-top" : "inset-y-0 left-0 w-full origin-left",
           )}
           style={{
@@ -47,23 +49,20 @@ function Ruler({
           }}
         />
       ) : null}
-      <div className={cn("relative flex size-full justify-between", vertical ? "flex-col items-start" : "flex-row items-end")}>
+      <div className={cn("relative flex size-full justify-between", vertical ? "flex-col items-center" : "flex-row items-center")}>
         {Array.from({ length: HOURS + 1 }, (_, h) => {
           const lit = h <= fill.to;
           const rising = h > fill.from && h <= fill.to;
-          const size = h % 24 === 0 ? "full" : h % 6 === 0 ? "mid" : "short";
+          const size = (vertical ? 2.5 : 2) + (h / HOURS) * (vertical ? 5 : 4);
           return (
             <span
               key={h}
               aria-hidden
               className={cn(
-                "block shrink-0 transition-colors duration-[1ms]",
-                vertical ? "h-px" : "w-px",
-                vertical && (size === "full" ? "w-12" : size === "mid" ? "w-7" : "w-4"),
-                !vertical && (size === "full" ? "h-7" : size === "mid" ? "h-4" : "h-2.5"),
-                h === 0 ? "bg-signal" : lit ? "bg-ink" : "bg-rule-strong",
+                "block shrink-0 rounded-full transition-colors duration-[1ms]",
+                h === 0 ? "bg-green" : lit ? "bg-pink" : "bg-rule-strong",
               )}
-              style={{ transitionDelay: rising ? `${(h - fill.from) * 12}ms` : "0ms" }}
+              style={{ width: size, height: size, transitionDelay: rising ? `${(h - fill.from) * 12}ms` : "0ms" }}
             />
           );
         })}
@@ -112,7 +111,7 @@ export function Sprint() {
         {/* Left: title, then the sticky clock (desktop). */}
         <div className="lg:col-span-5">
           <h2 data-reveal className="t-display-l">
-            {sprint.title}
+            <Overprint>{sprint.title}</Overprint>
           </h2>
           <p data-reveal className="t-body-l mt-6 max-w-md text-ink-2">
             {sprint.intro}
@@ -123,13 +122,13 @@ export function Sprint() {
             <div className="flex h-full flex-col justify-between py-1">
               <div>
                 <p className="t-stamp-s text-ink-3">On the clock</p>
-                <p className="t-numeral mt-2 w-[3.2ch] text-ink" aria-hidden>
-                  {readout.padStart(2, "0")}
+                <p className="t-numeral mt-2 w-[3.2ch]" aria-hidden>
+                  <InkNumber value={readout.padStart(2, "0")} />
                   <span className="t-display-m ml-1 text-ink-3">h</span>
                 </p>
               </div>
               <div className="h-16">
-                <p className="t-stamp-s text-signal-text">{activeStep.stamp}</p>
+                <p className="t-stamp-s text-pink-text">{activeStep.stamp}</p>
                 <p className="t-h3 mt-1 text-ink">{activeStep.title}</p>
               </div>
             </div>
@@ -137,10 +136,10 @@ export function Sprint() {
         </div>
 
         {/* Mobile: the same clock as a sticky strip. */}
-        <div className="sticky top-[var(--header)] z-10 -mx-[var(--gutter)] border-y border-rule-strong bg-bg px-[var(--gutter)] py-3 lg:hidden">
+        <div className="sticky top-[var(--header)] z-10 -mx-[var(--gutter)] border-y-2 border-ink bg-bg px-[var(--gutter)] py-3 lg:hidden">
           {/* Fixed columns: changing labels never move each other. */}
           <div className="mb-2 grid grid-cols-[6.5rem_1fr] items-baseline gap-3">
-            <p className="t-stamp-s truncate text-signal-text">{activeStep.stamp}</p>
+            <p className="t-stamp-s truncate text-pink-text">{activeStep.stamp}</p>
             <p className="t-stamp-s truncate text-ink-2">{activeStep.title}</p>
           </div>
           <Ruler fill={fill} band={null} orientation="horizontal" />
@@ -151,7 +150,7 @@ export function Sprint() {
           {sprint.groups.map((g, gi) => (
             <div key={g.label} className={cn(gi > 0 && "mt-14")}>
               <p className="t-stamp-s mb-3 text-ink-3">{g.label}</p>
-              <ol className="border-t border-rule-strong">
+              <ol className="border-t-2 border-ink">
                 {g.steps.map((s) => (
                   <li
                     key={s.id}
@@ -160,10 +159,10 @@ export function Sprint() {
                     onPointerLeave={() => setHover(null)}
                     className={cn(
                       "grid gap-2 border-b border-rule py-6 transition-colors duration-[var(--fast)] sm:grid-cols-[8.5rem_1fr] sm:gap-6 sm:px-3",
-                      (hover === s.id || active === s.id) && "bg-signal-wash",
+                      (hover === s.id || active === s.id) && "bg-tint-green",
                     )}
                   >
-                    <p className={cn("t-stamp pt-1", active === s.id ? "text-signal-text" : "text-ink-3")}>{s.stamp}</p>
+                    <p className={cn("t-stamp pt-1", active === s.id ? "text-pink-text" : "text-ink-3")}>{s.stamp}</p>
                     <div>
                       <h3 className="t-h3 text-ink">{s.title}</h3>
                       <p className="t-body mt-2 max-w-xl text-ink-2">{s.body}</p>

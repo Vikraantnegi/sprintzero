@@ -1,25 +1,26 @@
-import { Archivo, Martian_Mono } from "next/font/google";
+import { Anybody, DM_Mono } from "next/font/google";
 
 /**
- * Two variable families (brand/tokens.json → font). Archivo carries the width
- * axis, so one file does expanded headlines, condensed numerals and body text.
- * Martian Mono is for stamps and timestamps only.
+ * Riso Press type (brand/tokens.json → font). Anybody carries a width axis
+ * from 50 to 150: wide and heavy for headlines, condensed for numerals, normal
+ * for reading. DM Mono does issue numbers, stamps and labels.
  */
-export const fontDisplay = Archivo({
+export const fontDisplay = Anybody({
   variable: "--ff-display",
   subsets: ["latin"],
   axes: ["wdth"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
 /**
- * Stamps are small and decorative, so the mono face is "optional": used if it
+ * Labels are small and decorative, so the mono face is "optional": used if it
  * arrives within ~100ms (preloaded, so usually), otherwise the fallback stays
- * for that view and nothing swaps. Cached for every view after.
+ * for that view and nothing swaps.
  */
-export const fontMono = Martian_Mono({
+export const fontMono = DM_Mono({
   variable: "--ff-mono",
   subsets: ["latin"],
-  axes: ["wdth"],
+  weight: ["400", "500"],
   display: "optional",
 });

@@ -7,22 +7,23 @@
 <script src="../shared/brand.js" defer></script>
 <title>SprintZero · end card</title>
 <style>
+  /* The closing band from the site: pink paper, riso black, a green plate. */
   .artboard { padding: 7vmin; display: flex; flex-direction: column; justify-content: space-between; }
-  .bg-mark { position: absolute; right: -8%; top: 50%; transform: translateY(-50%); height: 130%; opacity: 0.16; }
-  .portrait .bg-mark { right: -30%; height: 90%; }
-  .wordmark { font-size: 5vmin; position: relative; }
-  h1 { font-size: 11vmin; position: relative; }
-  .landscape h1 { font-size: 9.6vmin; }
-  .cta { font-size: 3.6vmin; align-self: flex-start; position: relative; }
-  .url { font-size: 2.4vmin; margin-top: 3vmin; position: relative; }
+  .screen { position: absolute; right: 0; top: 0; bottom: 0; width: 58%; z-index: -1; }
+  .portrait .screen { width: 100%; opacity: .5; }
+  [data-wordmark] { font-size: 4.2vmin; }
+  h1 { font-size: 11.5vmin; }
+  .landscape h1 { font-size: 10vmin; }
+  .cta { font-size: 3.4vmin; }
+  .url { font-size: 2.3vmin; margin-top: 4.2vmin; }
 </style>
 </head>
 <body>
-<div class="artboard signal" data-w="1920" data-h="1080">
-  <span class="bg-mark" data-mark="ticks"></span>
-  <span class="wordmark"><span data-mark="ring"></span>SprintZero <span class="studios">Studios</span></span>
-  <h1 class="display" data-text><span>Clock starts Friday.</span><span>Live by Monday.</span></h1>
-  <div><span class="cta">Book a 30-minute call <span data-arrow></span></span><p class="stamp url">sprint0.trymurmur.studio</p></div>
+<div class="artboard band" data-w="1920" data-h="1080">
+  <div class="ht-green fade-left screen"></div>
+  <span data-wordmark></span>
+  <h1 class="display"><span data-op="0.05em 0.04em" data-text><span class="line">Clock starts Friday.</span><span class="line">Live by Monday.</span></span></h1>
+  <div><span class="cta"><span class="face">Book a 30-minute call <span data-arrow></span></span></span><p class="stamp url">sprint0.trymurmur.studio</p></div>
 </div>
 </body>
 </html>

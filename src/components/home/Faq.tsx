@@ -1,5 +1,6 @@
 "use client";
 
+import { Overprint } from "@/components/brand/Ink";
 import { MurmurLink } from "@/components/site/Links";
 import { Section } from "@/components/site/Section";
 import { track } from "@/lib/analytics";
@@ -14,9 +15,9 @@ export function Faq() {
     <Section id="faq" stamp={faq.stamp}>
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
         <h2 data-reveal className="t-display-l lg:col-span-4">
-          {faq.title}
+          <Overprint>{faq.title}</Overprint>
         </h2>
-        <div className="border-t border-rule-strong lg:col-span-8">
+        <div className="border-t-2 border-ink lg:col-span-8">
           {faq.items.map((item) => (
             <details
               key={item.q}
@@ -25,11 +26,11 @@ export function Faq() {
                 if ((e.currentTarget as HTMLDetailsElement).open) track.faqOpened(item.q);
               }}
             >
-              <summary className="flex cursor-pointer items-start justify-between gap-6 py-5 transition-colors duration-[var(--fast)] hover:text-signal-text md:px-3">
+              <summary className="flex cursor-pointer items-start justify-between gap-6 py-5 transition-colors duration-[var(--fast)] hover:text-pink-text md:px-3">
                 <span className="t-h3">{item.q}</span>
-                <span aria-hidden className="relative mt-2 size-3.5 shrink-0">
-                  <span className="absolute left-0 top-1/2 h-[1.5px] w-full -translate-y-1/2 bg-current" />
-                  <span className="absolute left-1/2 top-0 h-full w-[1.5px] -translate-x-1/2 bg-current transition-transform duration-[var(--base)] ease-snap group-open:scale-y-0" />
+                <span aria-hidden className="relative mt-1.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-pink text-on-ink transition-transform duration-[var(--base)] ease-snap group-open:rotate-90">
+                  <span className="absolute h-[2px] w-2.5 bg-current" />
+                  <span className="absolute h-2.5 w-[2px] bg-current transition-transform duration-[var(--base)] ease-snap group-open:scale-y-0" />
                 </span>
               </summary>
               <div className="pb-7 md:px-3">

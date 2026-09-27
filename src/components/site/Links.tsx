@@ -42,7 +42,7 @@ export function MurmurLink({
       target="_blank"
       rel="noopener"
       onClick={() => track.murmurLinkClicked(location)}
-      className={cn("group inline-flex items-baseline gap-1.5 text-signal-text", className)}
+      className={cn("group inline-flex items-baseline gap-1.5 text-pink-text", className)}
     >
       <span className={underline}>{children}</span>
       <Outbound />

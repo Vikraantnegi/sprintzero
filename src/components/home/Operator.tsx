@@ -1,3 +1,4 @@
+import { Overprint } from "@/components/brand/Ink";
 import { Outbound, underline } from "@/components/site/Links";
 import { Section } from "@/components/site/Section";
 import { operator } from "@/lib/content";
@@ -9,7 +10,7 @@ export function Operator() {
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-6">
           <h2 data-reveal className="t-display-l">
-            {operator.title}
+            <Overprint>{operator.title}</Overprint>
           </h2>
           {operator.body.map((p) => (
             <p key={p} data-reveal className="t-body-l mt-6 max-w-xl text-ink-2">
@@ -27,7 +28,7 @@ export function Operator() {
           </p>
         </div>
 
-        <dl className="grid grid-cols-3 self-end border-t border-rule-strong lg:col-span-5 lg:col-start-8">
+        <dl className="grid grid-cols-3 self-end border-t-2 border-ink lg:col-span-5 lg:col-start-8">
           {operator.facts.map((f, i) => (
             <div
               key={f.label}
@@ -36,7 +37,9 @@ export function Operator() {
               className="flex flex-col-reverse gap-2 border-rule pr-3 pt-5 [&:not(:last-child)]:border-r [&:not(:first-child)]:pl-4"
             >
               <dt className="t-stamp-s text-ink-3">{f.label}</dt>
-              <dd className="t-numeral text-ink">{f.value}</dd>
+              <dd className="t-numeral">
+                <Overprint offset="0.04em 0.03em">{f.value}</Overprint>
+              </dd>
             </div>
           ))}
         </dl>

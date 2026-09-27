@@ -8,17 +8,19 @@
 <title>SprintZero · X header</title>
 <style>
   /* Bottom-left is covered by the profile photo on X: copy sits right of x=520. */
-  .artboard { padding: 56px 64px 44px 520px; display: flex; flex-direction: column; justify-content: space-between; }
-  h1 { font-size: 72px; }
-  [data-ruler] { height: 18px; margin-bottom: 12px; }
+  .artboard { padding: 52px 64px 44px 520px; display: flex; flex-direction: column; justify-content: space-between; }
+  .screen { position: absolute; left: 0; top: 0; bottom: 0; width: 520px; z-index: -1; opacity: .7; -webkit-mask-image: linear-gradient(to right, #000 30%, transparent); mask-image: linear-gradient(to right, #000 30%, transparent); }
+  h1 { font-size: 64px; }
+  [data-dots] { --dh: 11px; margin-bottom: 14px; }
   .row { display: flex; justify-content: space-between; font-size: 14px; }
 </style>
 </head>
 <body>
 <div class="artboard" data-w="1500" data-h="500">
+  <div class="ht-pink screen"></div>
   <p class="stamp dot" style="font-size:14px">SprintZero Studios · 72-hour MVP studio</p>
-  <h1 class="display" data-text><span>Clock starts Friday.</span><span>Live by Monday.</span></h1>
-  <div><div data-ruler></div><div class="row"><span class="stamp">Fixed scope · from $1,500</span><span class="stamp">sprint0.trymurmur.studio</span></div></div>
+  <h1 class="display"><span data-op data-text><span class="line">Clock starts Friday.</span><span class="line">Live by Monday.</span></span></h1>
+  <div><div data-dots></div><div class="row"><span class="stamp">Fixed scope · from $1,500</span><span class="stamp">sprint0.trymurmur.studio</span></div></div>
 </div>
 </body>
 </html>
