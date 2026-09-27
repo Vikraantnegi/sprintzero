@@ -28,6 +28,9 @@ function stageAt(h: number) {
 export function HeroDial() {
   const boxRef = useRef<HTMLDivElement>(null);
   const [hour, setHour] = useState<number | null>(null);
+  // Once scrubbed, the print-in never replays (it would flash every dot faint on pointer leave).
+  const [touched, setTouched] = useState(false);
+  if (hour !== null && !touched) setTouched(true);
 
   const hourFromPoint = (clientX: number, clientY: number) => {
     const r = boxRef.current?.getBoundingClientRect();
@@ -70,7 +73,7 @@ export function HeroDial() {
       aria-valuemax={HOURS}
       aria-valuenow={hour ?? HOURS}
       aria-valuetext={hour === null ? "72 hours on the clock" : `T+${hour} hours: ${stageAt(hour)}`}
-      data-scrub={scrubbing ? "" : undefined}
+      data-touched={touched ? "" : undefined}
       onPointerMove={(e) => {
         if (e.pointerType === "mouse") setHour(hourFromPoint(e.clientX, e.clientY));
       }}

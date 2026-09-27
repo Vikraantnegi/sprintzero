@@ -267,7 +267,7 @@ html.js [data-reveal] {
 }
 
 /* Once someone scrubs the hero dial, the load animation hands over to inline opacity. */
-.dial[data-scrub] .dial-tick {
+.dial[data-touched] .dial-tick {
   animation: none;
 }
 
