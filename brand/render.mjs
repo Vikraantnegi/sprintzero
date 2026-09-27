@@ -5,7 +5,8 @@
  *   npm run brand:render                    # everything, light + dark
  *   npm run brand:render -- --theme light   # one edition
  *   npm run brand:render -- --only og       # names containing "og"
- *   npm run brand:render -- --site          # also install the site's share images and icons
+ *   npm run brand:render -- --site          # also install the site's share images, icons and case OGs
+ *   npm run brand:render -- --only none --cases  # just the case pages' share images
  *
  * Templates: brand/social/*.html. Output: brand/export/<theme>/.
  * Needs Chromium for playwright-core once: `npx playwright-core install chromium`.
@@ -59,6 +60,27 @@ for (const theme of themes) {
   }
 }
 await browser.close();
+
+// One share image per case page (light edition), from src/data/work.json + public/work/manifest.json.
+if (flag("site") || flag("cases")) {
+  const work = JSON.parse(fs.readFileSync(path.join(root, "src", "data", "work.json"), "utf8"));
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, "public", "work", "manifest.json"), "utf8"));
+  const ogDir = path.join(root, "public", "og");
+  fs.mkdirSync(ogDir, { recursive: true });
+  const b2 = await chromium.launch();
+  for (const b of work.builds.filter((x) => x.case)) {
+    const hero = manifest[b.id]?.[b.case.hero];
+    const img = hero ? pathToFileURL(path.join(root, "public", hero.src)).href : "";
+    const q = new URLSearchParams({ theme: "light", w: "1200", h: "630", name: b.name, time: b.time, kind: b.kind, img });
+    const page = await b2.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+    await page.goto(`${pathToFileURL(path.join(here, "social", "og-case.html")).href}?${q}`, { waitUntil: "networkidle" });
+    await page.waitForFunction(() => window.__brandReady === true, null, { timeout: 30000 });
+    await page.screenshot({ path: path.join(ogDir, `work-${b.id}.png`) });
+    await page.close();
+    console.log(`✓ public/og/work-${b.id}.png`);
+  }
+  await b2.close();
+}
 
 if (flag("site")) {
   const light = path.join(here, "export", "light");

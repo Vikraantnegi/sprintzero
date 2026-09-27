@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SprintZero · case OG</title>
+<link rel="stylesheet" href="../shared/brand.css">
+<script src="../shared/marks.js"></script>
+<script>
+  // ?name= ?time= ?kind= ?img= (a file:// or https URL of the case's hero capture)
+  document.addEventListener("DOMContentLoaded", function () {
+    var q = new URLSearchParams(location.search);
+    document.querySelectorAll("[data-param]").forEach(function (el) {
+      var v = q.get(el.dataset.param);
+      if (!v) return;
+      if (el.tagName === "IMG") el.src = v; else el.textContent = v;
+    });
+  });
+</script>
+<script src="../shared/brand.js" defer></script>
+<style>
+  .artboard { padding: 56px 64px 48px; display: grid; grid-template-columns: 1fr 520px; grid-template-rows: auto 1fr auto; column-gap: 48px; }
+  .top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
+  .top .wordmark { font-size: 28px; }
+  .left { display: flex; flex-direction: column; justify-content: center; }
+  h1 { font-size: 92px; }
+  .time { font-size: 88px; margin-top: 18px; }
+  .shot { grid-row: 2; grid-column: 2; align-self: center; border: 1px solid var(--rule-strong); background: var(--surface); }
+  .shot .cap { display: flex; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--rule-strong); font-size: 12px; }
+  .shot img { display: block; width: 100%; height: 300px; object-fit: cover; object-position: top; }
+  .foot { grid-column: 1 / -1; }
+  .foot [data-ruler] { height: 18px; margin-bottom: 12px; }
+  .foot .row { display: flex; justify-content: space-between; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="artboard" data-w="1200" data-h="630">
+  <div class="top">
+    <span class="wordmark"><span data-mark="ring"></span>SprintZero <span class="studios">Studios</span></span>
+    <span class="stamp" style="font-size:14px">Recent build</span>
+  </div>
+  <div class="left">
+    <h1 class="display" data-param="name">Murmur</h1>
+    <p class="numeral time"><span class="stamp" style="font-size:16px;display:block;margin-bottom:6px">MVP in</span><span data-param="time">3 days</span></p>
+  </div>
+  <figure class="shot">
+    <div class="cap"><span class="stamp" data-param="kind">Web app</span><span class="stamp">Real capture</span></div>
+    <img data-param="img" alt="">
+  </figure>
+  <div class="foot">
+    <div data-ruler></div>
+    <div class="row"><span class="stamp dot">72-hour MVP studio</span><span class="stamp">sprint0.trymurmur.studio/work</span></div>
+  </div>
+</div>
+</body>
+</html>

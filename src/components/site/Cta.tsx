@@ -50,10 +50,14 @@ type CtaProps = {
   full?: boolean;
   /** Always fills its container (the sticky bar). */
   fluid?: boolean;
+  /** Defaults to /book; the scope builder adds its scope as a query. */
+  href?: string;
+  /** Runs before navigation (e.g. the scope builder's completion event). */
+  onBeforeNavigate?: () => void;
 };
 
 /** The one CTA. Same label everywhere; every instance reports its location. */
-export function Cta({ location, variant = "solid", size = "md", className, label = CTA_LABEL, full, fluid }: CtaProps) {
+export function Cta({ location, variant = "solid", size = "md", className, label = CTA_LABEL, full, fluid, href = BOOK_PATH, onBeforeNavigate }: CtaProps) {
   const width = {
     lg: "sm:w-[18.5rem]",
     md: "sm:w-[16.75rem]",
@@ -62,8 +66,11 @@ export function Cta({ location, variant = "solid", size = "md", className, label
   const fixed = { lg: "w-[18.5rem]", md: "w-[16.75rem]", sm: "w-[14.75rem]" }[size];
   return (
     <Link
-      href={BOOK_PATH}
-      onClick={() => track.bookCtaClicked(location)}
+      href={href}
+      onClick={() => {
+        onBeforeNavigate?.();
+        track.bookCtaClicked(location);
+      }}
       data-cta={location}
       className={cn(
         // Fixed width with the label anchored left and the dial right, so a font swap moves nothing.

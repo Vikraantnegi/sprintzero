@@ -12,7 +12,8 @@
     "tokens:check": "node brand/build-tokens.mjs --check",
     "brand:render": "node brand/render.mjs",
     "verify": "node scripts/verify.mjs",
-    "check": "npm run tokens:check && npm run typecheck && npm run lint"
+    "check": "npm run tokens:check && npm run typecheck && npm run lint",
+    "capture:work": "node scripts/capture-work.mjs"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",

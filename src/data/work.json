@@ -1,0 +1,230 @@
+{
+  "$comment": "Recent builds. Times are how long the first working version took, as the operator reported them. Images are keys into public/work/manifest.json (npm run capture:work). Foundation numbers come from each run's own data in Murmur (src/content/runs/*.json). Where only the plan is known, the page says so ('What the foundation asked for'), never 'what shipped'.",
+  "builds": [
+    {
+      "id": "murmur",
+      "name": "Murmur",
+      "kind": "Web app",
+      "what": "Talk through an idea, get back a PRD, a brand kit, a tech design and a Jira board.",
+      "time": "3 days",
+      "status": "live",
+      "links": [
+        {
+          "label": "trymurmur.studio",
+          "href": "https://www.trymurmur.studio"
+        },
+        {
+          "label": "app.trymurmur.studio",
+          "href": "https://app.trymurmur.studio"
+        }
+      ],
+      "cover": "site",
+      "case": {
+        "summary": "Murmur turns a spoken idea into a product foundation: a PRD, a brand kit, a tech design, a roadmap, and a Jira board and Confluence space in your own Atlassian site. It's the studio's own product, and the first hour of a SprintZero sprint when a client arrives with a bare idea.",
+        "doesTitle": "What it does",
+        "does": [
+          "Record a voice memo about an idea; it's transcribed and structured",
+          "Live web research becomes a competitor map",
+          "Claude writes the PRD, the brand kit and the engineering brief",
+          "A Jira board and a Confluence space are created in your own Atlassian site",
+          "Most runs finish in under 10 minutes"
+        ],
+        "stack": [
+          "Next.js",
+          "Supabase (auth and data)",
+          "Claude",
+          "Exa (web research)",
+          "AssemblyAI (transcription)",
+          "Jira and Confluence",
+          "Vercel"
+        ],
+        "hero": "site",
+        "gallery": [
+          {
+            "image": "site-phone",
+            "caption": "The site on a phone"
+          },
+          {
+            "image": "app-brand-kit",
+            "caption": "A brand kit from a real run (ShipReel)"
+          },
+          {
+            "image": "app-engineering",
+            "caption": "An engineering brief from a real run (Fin Matter)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "creature-clash",
+      "name": "Creature Clash",
+      "kind": "Mobile game",
+      "what": "A creature battler for phones: catch creatures, then duel on stats and elemental types. Built in React Native.",
+      "time": "2 days",
+      "status": "not-public",
+      "links": [],
+      "cover": "foundation-jira",
+      "case": {
+        "summary": "A creature battler for phones. You start with one companion, catch wild creatures on routes, and duel other trainers by choosing which stat to fight on, with five elemental types that beat and lose to each other. The foundation came from a Murmur run of the same idea; the first working version, built in React Native, took two days.",
+        "doesTitle": "What the foundation asked for",
+        "does": [
+          "Starter creature selection and a first roster",
+          "Wild encounters on route maps, with a catch flow",
+          "A deterministic duel engine: pick the stat category each round",
+          "A five-type matchup matrix (fire, water, grass, electric, rock)",
+          "Unique creature abilities wired into the duel",
+          "Gyms, leaders and badges"
+        ],
+        "stack": [
+          "React Native"
+        ],
+        "hero": "foundation-brand-kit",
+        "note": "No public build yet. A walkthrough recording is coming.",
+        "foundation": {
+          "memo": "2:56",
+          "run": "9m 22s",
+          "epics": 12,
+          "stories": 47,
+          "murmurExample": "creature-clash",
+          "images": [
+            {
+              "image": "foundation-jira",
+              "caption": "The Jira backlog the run created: 47 stories"
+            },
+            {
+              "image": "foundation-brand-kit",
+              "caption": "The brand kit"
+            },
+            {
+              "image": "foundation-engineering",
+              "caption": "The engineering brief"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sukhna-lake-3d",
+      "name": "Sukhna Lake 3D",
+      "kind": "3D in the browser",
+      "what": "A winter-morning jog around Chandigarh's Sukhna Lake, in the browser, built with three.js.",
+      "time": "1 day",
+      "status": "live",
+      "links": [
+        {
+          "label": "sukhna-lake.trymurmur.studio",
+          "href": "https://sukhna-lake.trymurmur.studio"
+        }
+      ],
+      "cover": "promenade",
+      "case": {
+        "summary": "A winter-morning jog along the dam at Sukhna Lake, Chandigarh, built with three.js in a cel-shaded style. The promenade, the lake and the city side come from OpenStreetMap, the hills from elevation data, and the sun rises where and when it really does in mid-January. The first playable version took a day.",
+        "doesTitle": "What's in it now",
+        "does": [
+          "Jog, walk or sit among the morning crowd: joggers, a laughter club, yoga on the grass, a chai stall",
+          "A clock that runs from civil dawn through sunrise and golden hour, with rain and winter fog",
+          "Every sound synthesised in the browser; sit on a bench and a lo-fi loop plays",
+          "Keyboard and mouse controls, zoomable down to first person"
+        ],
+        "stack": [
+          "three.js",
+          "Vite",
+          "OpenStreetMap data",
+          "Elevation data",
+          "Web Audio",
+          "Playwright (visual checks)"
+        ],
+        "hero": "promenade",
+        "timeSlider": {
+          "caption": "The same bench, three times of the same morning. Drag the clock.",
+          "stops": [
+            {
+              "image": "bench-predawn",
+              "label": "Predawn"
+            },
+            {
+              "image": "bench-sunrise",
+              "label": "Sunrise"
+            },
+            {
+              "image": "bench-bright",
+              "label": "Bright morning"
+            }
+          ]
+        },
+        "trailer": {
+          "youtube": "h8QdG8cU2Go",
+          "poster": "overview-sunrise"
+        },
+        "gallery": [
+          {
+            "image": "live",
+            "caption": "The start screen, live"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aawas-3d",
+      "name": "Aawas 3D",
+      "kind": "AI tool, in 3D",
+      "what": "An AI home-design and floor-plan tool: a plot and a family's brief in, a walkable 3D home out.",
+      "time": "2 days",
+      "status": "soon",
+      "links": [],
+      "cover": "foundation-brand-kit",
+      "case": {
+        "summary": "Aawas is for first-time homeowners with a plot: talk through the family's brief and get a walkable 3D home model, with the design reasoning written down, before the first architect meeting. The foundation came from a Murmur run of the idea (named Aavaas there); the first working version took two days.",
+        "doesTitle": "What the foundation asked for",
+        "does": [
+          "A plain-language intake: plot, facing, road width, family and parking",
+          "A Vastu preference: strict, light or none",
+          "Room-by-room floor plans from the BHK count and the plot",
+          "A 2D floor plan export",
+          "A 3D dollhouse model generated from the plan",
+          "Unlimited revisions within the MVP"
+        ],
+        "stack": [],
+        "hero": "foundation-brand-kit",
+        "note": "Live link coming soon.",
+        "foundation": {
+          "memo": "1:57",
+          "run": "7m 42s",
+          "epics": 11,
+          "stories": 39,
+          "murmurExample": "aavaas",
+          "images": [
+            {
+              "image": "foundation-brand-kit",
+              "caption": "The brand kit the run produced"
+            },
+            {
+              "image": "foundation-engineering",
+              "caption": "The engineering brief"
+            },
+            {
+              "image": "foundation-jira",
+              "caption": "The Jira backlog: 39 stories"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "propel",
+      "name": "Propel",
+      "kind": "Web app",
+      "what": "An AI marketing CRM.",
+      "time": "1 week",
+      "status": "live",
+      "links": [
+        {
+          "label": "trypropel.ai",
+          "href": "https://trypropel.ai"
+        }
+      ],
+      "cover": "site",
+      "case": null
+    }
+  ]
+}

@@ -1,10 +1,13 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Outbound, underline } from "@/components/site/Links";
 import { CAL_URL } from "@/lib/booking";
 import { cn } from "@/lib/cn";
+import { KINDS, quote } from "@/lib/scope";
+import { useScopeParam } from "./useScopeParam";
 
 const CalSchedulerEmbed = dynamic(() => import("./CalSchedulerEmbed").then((m) => m.CalSchedulerEmbed), { ssr: false });
 
@@ -16,6 +19,9 @@ const CalSchedulerEmbed = dynamic(() => import("./CalSchedulerEmbed").then((m) =
 export function SchedulerPanel({ className }: { className?: string }) {
   const gateRef = useRef<HTMLDivElement>(null);
   const [load, setLoad] = useState(false);
+  const scope = useScopeParam();
+  const q = scope ? quote(scope) : null;
+  const kind = scope ? KINDS.find((k) => k.id === scope.kind)?.label : null;
 
   useEffect(() => {
     if (load) return;
@@ -43,6 +49,34 @@ export function SchedulerPanel({ className }: { className?: string }) {
           <span className={underline}>Not loading? Book on Cal.com</span>
           <Outbound />
         </a>
+      </div>
+      {/* Always the same height: with or without a scope, nothing below moves. */}
+      <div className="flex h-12 items-center justify-between gap-4 border-b border-rule bg-bg-2 px-5">
+        {scope && q ? (
+          <>
+            <p className="t-small truncate text-ink">
+              <span className="t-stamp-s mr-2 text-signal-text">Your scope</span>
+              {kind}
+              {scope.features.length ? ` + ${scope.features.length} feature${scope.features.length > 1 ? "s" : ""}` : ""} · {q.hours}h ·{" "}
+              {q.price ? `$${q.price.toLocaleString("en-US")}` : "more than one sprint"}
+            </p>
+            <span className="w-[8.5rem] shrink-0">
+              <Link href="/#pricing" className={`t-small text-ink-2 hover:text-ink ${underline}`}>
+                Edit
+              </Link>
+            </span>
+          </>
+        ) : (
+          <>
+            <p className="t-small truncate text-ink-2">Want a number first?</p>
+            {/* Same fixed slot as "Edit", so swapping the text never moves it. */}
+            <span className="w-[8.5rem] shrink-0">
+              <Link href="/#pricing" className={`t-small text-signal-text ${underline}`}>
+                Price your build
+              </Link>
+            </span>
+          </>
+        )}
       </div>
       <div
         ref={gateRef}

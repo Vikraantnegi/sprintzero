@@ -29,14 +29,16 @@ export function MurmurLink({
   location,
   children,
   className,
+  path = "/",
 }: {
   location: CtaLocation;
   children: React.ReactNode;
   className?: string;
+  path?: string;
 }) {
   return (
     <a
-      href={murmurUrl(location)}
+      href={murmurUrl(location, path)}
       target="_blank"
       rel="noopener"
       onClick={() => track.murmurLinkClicked(location)}

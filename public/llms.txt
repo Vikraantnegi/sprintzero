@@ -4,6 +4,10 @@
 
 SprintZero Studios is run by one person, Asuma (@AsumaCodes), who scopes, builds, deploys and hands over every project. Capacity is two to four sprints a month.
 
+## Price
+
+$1,500 for a scope that fits one sprint with room to spare; $2,000 for a full 72-hour sprint; larger scopes are cut to fit or split across sprints on the call. The price is fixed in writing before any payment.
+
 ## How a sprint works
 
 - Before the clock: a 30-minute call about what should ship and whether it fits 72 hours; then the scope and price in writing, and 50% paid against an invoice.
@@ -18,15 +22,15 @@ Most sprints run Friday to Sunday; urgent ones can run midweek. Invoices in USD 
 
 ## Recent builds (time to a working MVP)
 
-- Murmur, 3 days: voice memo to PRD, brand kit, tech design and Jira board. https://www.trymurmur.studio
-- Creature Clash, 2 days: a creature battle game for phones, built in React Native.
-- Sukhna Lake 3D, 1 day: a jog around Chandigarh's Sukhna Lake in the browser, built with three.js. https://sukhna-lake.trymurmur.studio
-- Aawas 3D, 2 days: architecture in 3D, in the browser.
-- Propel, 1 week: an AI marketing CRM. https://trypropel.ai
+- [Murmur](https://sprint0.trymurmur.studio/work/murmur), 3 days: voice memo to PRD, brand kit, tech design and Jira board. Live: https://www.trymurmur.studio
+- [Creature Clash](https://sprint0.trymurmur.studio/work/creature-clash), 2 days: a creature battler for phones, built in React Native from a Murmur foundation (2:56 memo, 9m 22s run, 12 epics, 47 stories). Not public yet.
+- [Sukhna Lake 3D](https://sprint0.trymurmur.studio/work/sukhna-lake-3d), 1 day: a winter-morning jog around Chandigarh's Sukhna Lake in the browser, built with three.js. Live: https://sukhna-lake.trymurmur.studio
+- [Aawas 3D](https://sprint0.trymurmur.studio/work/aawas-3d), 2 days: an AI home-design and floor-plan tool with a walkable 3D model, from a Murmur foundation (1:57 memo, 7m 42s run, 11 epics, 39 stories). Live link soon.
+- Propel, 1 week: an AI marketing CRM. Live: https://trypropel.ai
 
 ## Key pages
 
-- [Home](https://sprint0.trymurmur.studio/): how a sprint runs, recent builds, price, FAQ
+- [Home](https://sprint0.trymurmur.studio/): how a sprint runs, recent builds, a scope builder that prices a build, FAQ
 - [Book a 30-minute call](https://sprint0.trymurmur.studio/book)
 - [About](https://sprint0.trymurmur.studio/about)
 - [Contact](https://sprint0.trymurmur.studio/contact)

@@ -50,9 +50,17 @@
     document.querySelectorAll("[data-arrow]").forEach(function (el) { el.outerHTML = dial(); });
   }
 
+  function imagesReady() {
+    return Promise.all([].slice.call(document.images).map(function (img) {
+      return img.complete ? null : new Promise(function (r) { img.onload = img.onerror = r; });
+    }));
+  }
+
   window.__brandReady = false;
   document.fonts.ready.then(function () {
     hydrate();
+    return imagesReady();
+  }).then(function () {
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { window.__brandReady = true; });
     });

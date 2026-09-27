@@ -49,6 +49,7 @@ Open any template in a browser to tweak it: `brand/social/og.html?theme=dark&w=1
 | `06-icon-512`, `06-icon-180` | square | Ring cut on the ink tile. 180 is `src/app/apple-icon.png`. |
 | `07-mark-512` | 512×512 | Ring cut on the page colour. `public/brand/sprintzero-mark-512.png` (JSON-LD logo). |
 | `sprintzero-brand-foundations-v1.0` | 1440×auto | The reference sheet: mark, colour, type, motif, components, motion, voice. |
+| `public/og/work-<slug>.png` | 1200×630 | One per case page, from `og-case.html`, `src/data/work.json` and the case's hero capture (`--site` or `--cases`). |
 
 ## Rules
 

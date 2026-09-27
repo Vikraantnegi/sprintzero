@@ -18,7 +18,8 @@ npm run dev          # http://localhost:3000
 | `npm run check` | Generated tokens up to date, `tsc`, `eslint`. Run before every commit. |
 | `npm run build` | Production build. |
 | `npm run tokens` | `brand/tokens.json` → `brand/shared/tokens.css`, the mark SVGs and the favicon. |
-| `npm run brand:render` | Renders the brand templates to PNG (`brand/export/`). `-- --site` also installs the share images and icons. |
+| `npm run brand:render` | Renders the brand templates to PNG (`brand/export/`). `-- --site` also installs the share images, icons and the case pages' OG images (`public/og/`). |
+| `npm run capture:work` | Real screens of the work: live sites through a privacy gate, plus screens from other repos. Writes `public/work/` and its manifest. Look at every new image before committing it. |
 | `npm run verify` | Playwright: every page × 1440/390 × Day/Night shift. Layout shift, LCP, console errors, overflow, full-page screenshots in `.verify/`. `-- --base <url>`, `-- --slow` for throttled font-swap checks. |
 
 ## Where things live
@@ -30,6 +31,8 @@ src/components/home/   the home page sections
 src/components/site/   header, footer, CTA, sticky CTA, rail, observers
 src/components/book/   the Cal.com scheduler
 src/lib/content.ts     all page copy (every claim is one the operator confirmed)
+src/data/work.json     the builds: times, links, case-page content, which captures to show
+src/lib/scope.ts       the scope builder's rules (hours per choice, where the price lands)
 src/lib/site.ts        identity, price, CTA label, Murmur links with UTMs
 src/lib/analytics.ts   explicit PostHog events and first-touch attribution
 scripts/verify.mjs     the Playwright verification

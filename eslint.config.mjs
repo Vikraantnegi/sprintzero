@@ -16,6 +16,7 @@ const eslintConfig = defineConfig([
     ".lighthouse-local/**",
     "lh/**",
     ".verify/**",
+    ".next-verify/**",
     "brand/export/**",
   ]),
 ]);

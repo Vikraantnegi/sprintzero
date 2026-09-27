@@ -11,19 +11,29 @@ The revamp lives on `sprintzero-revamp`. Production stays on the old site until 
 - [x] Zero layout shift on every page except /book (Cal's own iframe: 0.0001 desktop, 0.001 mobile)
 - [x] Murmur → SprintZero UTMs: [asumacodes/murmur#5](https://github.com/asumacodes/murmur/pull/5) (targets `fix/pre-launch`)
 
-## Round 2 (next)
+## Round 2 (27 September 2026, branch `sprintzero-revamp-round-2`)
 
-- [ ] **Scope builder**, "Fill the 72 hours": pick what must ship, watch it fill the 72-hour ruler, get a price. Needs the pricing rules: what lands at $1,500, what at $2,000, what spills into a second sprint, and INR prices.
-- [ ] Pre-fill the Cal booking with the builder's result. Needs the identifier of the "What do you want shipped?" booking question in Cal.
-- [ ] **Work captures**: `scripts/capture-work.mjs` (Playwright, with a privacy gate like Murmur's `capture-runs.mjs`) for Murmur (site and app), Sukhna Lake 3D and Propel. Creature Clash needs a screen recording from a device or the Claude Design file. Aawas 3D once its link is live.
-- [ ] Case pages `/work/[slug]` with their own OG images, and add them to the sitemap.
-- [ ] Decide the overrun policy (the idea on the table: 5% off per late day if the scope didn't change) before it goes in the FAQ.
-- [ ] One-line description of Aawas 3D (the site says "Architecture in 3D, in the browser" for now).
+- [x] **Scope builder**, "Fill the 72 hours" (Price section): choices lay out on the 72-hour clock, split-flap hours and price, over-budget hatching, a sticky readout on phones. The result rides to /book (`?scope=`) and pre-fills Cal's "What do you want shipped?" and title fields.
+- [x] **Interactive hero dial**: scrub the clock (mouse, tap or arrow keys); the centre names the sprint stage.
+- [x] **Work captures**: `npm run capture:work` (live sites with a privacy gate, plus Murmur run screens and Sukhna renders). Every image was reviewed by eye before commit.
+- [x] **Work section**: a ruled list with a sticky preview frame (desktop), images inline (mobile).
+- [x] **Case pages** `/work/murmur`, `/work/creature-clash`, `/work/sukhna-lake-3d`, `/work/aawas-3d`, with per-case OG images, JSON-LD, sitemap and llms.txt entries. Sukhna has a time-of-day slider and a click-to-load trailer.
+
+## Round 2: to confirm
+
+- [ ] **Scope rules** (`src/lib/scope.ts`): the hour estimates per choice, the 8-hour ship block, and the split ($1,500 up to 56 hours, $2,000 up to 72, over 72 = cut or a second sprint). All drafts.
+- [ ] **Creature Clash and Aawas**: the case pages say each MVP was built from the Murmur run of the same idea. Confirm that's how it went. Their "what the foundation asked for" lists come from the runs' Jira boards and PRDs, not from what shipped.
+- [ ] **Aawas 3D** one-liner: "An AI home-design and floor-plan tool: a plot and a family's brief in, a walkable 3D home out." (from the run's PRD).
+- [ ] INR prices for the builder, if INR should show next to USD.
+- [ ] The overrun policy (5% off per late day if the scope didn't change?) before it goes in the FAQ.
+- [ ] Flip `MURMUR_EXAMPLES_LIVE` in `src/lib/work.ts` once Murmur's `/examples/*` pages are live (doors-open, 1 October), so the case pages link to each run.
+- [ ] Recapture Murmur's site after doors-open (`npm run capture:work -- --only murmur`); its hero changes.
+- [ ] Creature Clash: a walkthrough recording (device capture) for its case page. Aawas 3D: the live link, then `capture:work` for it.
 
 ## Before launch
 
 - [ ] **Cal.com**: upload `brand/export/light/01-avatar-1000x1000.png` as the profile photo, set brand colour `#2B3FF2`, and check the event's location. The booker shows **Cal Video**; if calls should be Google Meet, change the event's location. The site says "video call" either way.
-- [ ] **PostHog** (project 243020, EU): confirm `NEXT_PUBLIC_POSTHOG_KEY` / `NEXT_PUBLIC_POSTHOG_HOST` are set for Production on Vercel. Build the funnel: `$pageview` → `book_cta_clicked` → `book_page_viewed` → `scheduler_loaded` → `discovery_call_booked`. The old event `cta_clicked` is now `book_cta_clicked`; update any saved insights.
+- [ ] **PostHog** (project 243020, EU): confirm `NEXT_PUBLIC_POSTHOG_KEY` / `NEXT_PUBLIC_POSTHOG_HOST` are set for Production on Vercel. Build the funnel: `$pageview` → `book_cta_clicked` → `book_page_viewed` → `scheduler_loaded` → `discovery_call_booked`. A second funnel for the scope builder: `scope_builder_started` → `scope_builder_completed` → `book_page_viewed` (`has_scope = true`) → `discovery_call_booked`. The old event `cta_clicked` is now `book_cta_clicked`; update any saved insights.
 - [ ] **Legal**: /privacy is still the August draft (KAN-78). It now also discloses the first-touch cookie (`sz_ft`) and the theme preference.
 - [ ] **Search Console**: submit `https://sprint0.trymurmur.studio/sitemap.xml` after deploy; request indexing for `/` and `/book`.
 - [ ] Merge the Murmur UTM PR with doors-open.

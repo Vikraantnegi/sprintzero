@@ -21,7 +21,10 @@ const opt = (name, fallback) => {
 };
 const base = opt("base", "http://localhost:3100");
 const out = opt("out", ".verify");
-const pages = opt("pages", "/,/book,/about,/contact,/privacy,/does-not-exist").split(",");
+const pages = opt(
+  "pages",
+  "/,/book,/book?scope=saas~auth.payments~idea,/work/murmur,/work/creature-clash,/work/sukhna-lake-3d,/work/aawas-3d,/about,/contact,/privacy,/does-not-exist",
+).split(",");
 const widths = opt("widths", "1440,390").split(",").map(Number);
 const themes = opt("themes", "light,dark").split(",");
 const slow = args.includes("--slow");
@@ -110,7 +113,7 @@ for (const width of widths) {
         shifts: window.__shifts,
         overflow: document.documentElement.scrollWidth - window.innerWidth,
       }));
-      const name = `${p === "/" ? "home" : p.replace(/^\//, "").replace(/\//g, "-")}-${width}-${theme}`;
+      const name = `${p === "/" ? "home" : p.replace(/^\//, "").replace(/[/?=~.]/g, "-")}-${width}-${theme}`;
       if (shots) {
         // Full-page captures stitch the page, which misplaces fixed bars; hide the sticky CTA there
         // and show it in a separate mid-page viewport shot on mobile instead.

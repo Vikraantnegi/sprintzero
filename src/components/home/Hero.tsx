@@ -1,57 +1,7 @@
-import { markGeometry } from "@brand/geometry.mjs";
 import { Cta } from "@/components/site/Cta";
-import { hero, work } from "@/lib/content";
-
-/**
- * The hero dial: the mark at full size. Its 72 ticks fill one at a time on
- * load (pure CSS, see .dial-tick) while the centre counts 00 → 72.
- * Absolutely positioned labels, so nothing here can shift the layout.
- */
-function Dial() {
-  const g = markGeometry({ ticks: 72 });
-  const pct = (x: number, y: number) => ({ left: `${(x / g.width) * 100}%`, top: `${(y / g.height) * 100}%` });
-  const d24 = g.ticks[24];
-  const d48 = g.ticks[48];
-  return (
-    <div className="relative mx-auto aspect-[100/128] h-[248px] text-ink sm:h-[320px] lg:h-[min(520px,62svh)]">
-      <svg viewBox={`0 0 ${g.width} ${g.height}`} className="absolute inset-0 size-full overflow-visible" aria-hidden>
-        {g.ticks.map((t) => (
-          <line
-            key={t.i}
-            x1={t.x1}
-            y1={t.y1}
-            x2={t.x2}
-            y2={t.y2}
-            className="dial-tick"
-            stroke={t.kind === "start" ? "var(--signal)" : "currentColor"}
-            strokeWidth={t.kind === "start" ? g.stroke * 1.5 : g.stroke}
-            style={{ "--i": t.i } as React.CSSProperties}
-          />
-        ))}
-      </svg>
-
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-center">
-        <p className="t-numeral dial-count w-[0.9em] text-left text-ink" aria-hidden />
-        <p className="t-stamp-s text-ink-3">
-          <span className="sr-only">72 </span>hours on the clock
-        </p>
-      </div>
-
-      <p className="t-stamp-s absolute -translate-x-1/2 -translate-y-[170%] whitespace-nowrap text-signal-text" style={pct(50, 0)}>
-        T+00 · start
-      </p>
-      <p className="t-stamp-s absolute translate-x-3 -translate-y-1/2 whitespace-nowrap text-ink-2" style={pct(d24.x2, d24.y2)}>
-        T+24
-      </p>
-      <p
-        className="t-stamp-s absolute -translate-x-[calc(100%+12px)] -translate-y-1/2 whitespace-nowrap text-ink-2"
-        style={pct(d48.x2, d48.y2)}
-      >
-        T+48
-      </p>
-    </div>
-  );
-}
+import { HeroDial } from "./HeroDial";
+import { hero } from "@/lib/content";
+import { builds } from "@/lib/work";
 
 export function Hero() {
   return (
@@ -97,7 +47,7 @@ export function Hero() {
         </div>
 
         <div className="flex items-center justify-center pt-8 lg:col-span-5 lg:pt-6">
-          <Dial />
+          <HeroDial />
         </div>
       </div>
 
@@ -108,7 +58,7 @@ export function Hero() {
             Recent builds
           </p>
           <ul className="grid sm:grid-cols-5">
-            {work.builds.map((b) => (
+            {builds.map((b) => (
               <li key={b.id} className="border-rule max-sm:[&:not(:first-child)]:border-t sm:border-r">
                 <a
                   href={`#work-${b.id}`}

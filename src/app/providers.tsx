@@ -13,7 +13,7 @@ function PageViews() {
     if (!pathname || !posthog.__loaded) return;
     const search = searchParams?.toString();
     track.pageViewed(`${window.location.origin}${pathname}${search ? `?${search}` : ""}`);
-    if (pathname === "/book") track.bookPageViewed();
+    if (pathname === "/book") track.bookPageViewed({ has_scope: Boolean(searchParams?.get("scope")) });
   }, [pathname, searchParams]);
 
   return null;

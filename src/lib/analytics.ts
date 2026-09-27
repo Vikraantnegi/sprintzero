@@ -8,6 +8,8 @@ import posthog from "posthog-js";
  * Funnel, in order:
  *   $pageview → section_viewed → book_cta_clicked (cta_location)
  *   → book_page_viewed → scheduler_loaded → discovery_call_booked
+ * Scope builder: scope_builder_started → scope_builder_completed (on its CTA,
+ *   with kind, features, hours, price, verdict) → the same booking steps.
  * Side paths: murmur_link_clicked, work_link_clicked, faq_opened, theme_changed.
  */
 
@@ -50,7 +52,9 @@ export const track = {
   workLinkClicked: (build: string, href: string) => capture("work_link_clicked", { build, href }),
   faqOpened: (question: string) => capture("faq_opened", { question }),
   themeChanged: (theme: "light" | "dark") => capture("theme_changed", { theme }),
-  bookPageViewed: () => capture("book_page_viewed"),
+  scopeStarted: (kind: string) => capture("scope_builder_started", { kind }),
+  scopeCompleted: (props: Props) => capture("scope_builder_completed", props),
+  bookPageViewed: (props?: Props) => capture("book_page_viewed", props),
   schedulerLoaded: () => capture("scheduler_loaded"),
   callBooked: (props: Props) => capture("discovery_call_booked", props),
 };
