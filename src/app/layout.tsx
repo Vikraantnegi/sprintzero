@@ -1,46 +1,64 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Footer } from "@/components/site/Footer";
+import { Header } from "@/components/site/Header";
+import { Observers } from "@/components/site/Observers";
+import { Rail } from "@/components/site/Rail";
+import { StickyCta } from "@/components/site/StickyCta";
+import { OrganizationJsonLd } from "@/components/seo/JsonLd";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { fontDisplay, fontMono } from "./fonts";
 import { PostHogProvider } from "./providers";
-import { JsonLd } from "@/components/seo/JsonLd";
-import { SITE_BRAND, SITE_URL } from "@/lib/site";
-import { fontBody, fontDisplay, fontMono } from "./fonts";
 import "./globals.css";
 
 const DESCRIPTION =
-  "A 72-hour software studio. You bring the idea; one operator hands back a deployed, working MVP.";
+  "A one-operator studio that builds and deploys your MVP in a fixed 72-hour sprint. Bring an idea or a plan. Fixed scope, from $1,500. You own the code, infra and keys.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: SITE_BRAND,
-    template: `%s · ${SITE_BRAND}`,
-  },
+  title: { default: `${SITE_NAME} · MVP development in 72 hours`, template: `%s · ${SITE_NAME}` },
   description: DESCRIPTION,
-  openGraph: {
-    type: "website",
-    siteName: SITE_BRAND,
-    title: SITE_BRAND,
-    description: DESCRIPTION,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_BRAND,
-    description: DESCRIPTION,
-  },
+  applicationName: SITE_NAME,
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_IN", description: DESCRIPTION },
+  twitter: { card: "summary_large_image", description: DESCRIPTION },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ECEEEA" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D0F14" },
+  ],
+};
+
+/**
+ * Runs before first paint: marks JS as available (so reveal motion can hide
+ * below-the-fold content) and applies a saved theme with no flash. If the app
+ * never hydrates, the js class is removed after 4s so nothing stays hidden.
+ */
+const HEAD_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('sz-theme');if(t==='dark'||t==='light')d.dataset.theme=t}catch(e){}setTimeout(function(){if(!window.__szReady)d.classList.remove('js')},4000)})();`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      className={`${fontDisplay.variable} ${fontBody.variable} ${fontMono.variable} h-full antialiased`}
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${fontDisplay.variable} ${fontMono.variable}`}
     >
-      <body className="flex min-h-full flex-col bg-bg font-body text-text">
-        <JsonLd />
-        <PostHogProvider>{children}</PostHogProvider>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
+      </head>
+      <body className="min-h-svh bg-bg font-display text-ink">
+        <OrganizationJsonLd />
+        <PostHogProvider>
+          <Header />
+          <Rail />
+          <main id="main" className="pt-[var(--header)]">
+            {children}
+          </main>
+          <Footer />
+          <StickyCta />
+          <Observers />
+        </PostHogProvider>
       </body>
     </html>
   );

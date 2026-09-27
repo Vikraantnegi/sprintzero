@@ -1,12 +1,37 @@
 # SprintZero Studios
 
-Next.js App Router + Tailwind CSS + TypeScript + Framer Motion.
+The site for SprintZero Studios, a one-operator studio that builds and deploys an MVP in a fixed 72-hour sprint. Live at [sprint0.trymurmur.studio](https://sprint0.trymurmur.studio).
+
+Next.js 16 (App Router), React 19, Tailwind CSS v4, TypeScript. No motion library: CSS and small observers do the motion. Cal.com for booking, PostHog (EU) for analytics.
 
 ## Getting started
 
 ```bash
 npm install
-npm run dev
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run check` | Generated tokens up to date, `tsc`, `eslint`. Run before every commit. |
+| `npm run build` | Production build. |
+| `npm run tokens` | `brand/tokens.json` → `brand/shared/tokens.css`, the mark SVGs and the favicon. |
+| `npm run brand:render` | Renders the brand templates to PNG (`brand/export/`). `-- --site` also installs the share images and icons. |
+| `npm run verify` | Playwright: every page × 1440/390 × Day/Night shift. Layout shift, LCP, console errors, overflow, full-page screenshots in `.verify/`. `-- --base <url>`, `-- --slow` for throttled font-swap checks. |
+
+## Where things live
+
+```
+brand/                 brand kit and its tokens (see brand/README.md)
+src/app/               routes, metadata, robots, sitemap, share images
+src/components/home/   the home page sections
+src/components/site/   header, footer, CTA, sticky CTA, rail, observers
+src/components/book/   the Cal.com scheduler
+src/lib/content.ts     all page copy (every claim is one the operator confirmed)
+src/lib/site.ts        identity, price, CTA label, Murmur links with UTMs
+src/lib/analytics.ts   explicit PostHog events and first-touch attribution
+scripts/verify.mjs     the Playwright verification
+NEXT_STEPS.md          what's left before and after launch
+```

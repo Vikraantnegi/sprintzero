@@ -1,100 +1,41 @@
 import type { Metadata } from "next";
-import { Grain } from "@/components/foundation";
-import {
-  LenisProvider,
-  MarketingShell,
-  Section,
-} from "@/components/layout";
-import {
-  Hero,
-  HowWeWork,
-  Pricing,
-  Questions,
-  RecentBuild,
-  TheInternalEngine,
-  TheStack,
-  WhatWeBuild,
-} from "@/components/sections";
-import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
-import { BrandStrip, Footer } from "@/components/ui";
-import { SITE_BRAND } from "@/lib/site";
+import { Closing } from "@/components/home/Closing";
+import { Faq } from "@/components/home/Faq";
+import { Gap } from "@/components/home/Gap";
+import { Hero } from "@/components/home/Hero";
+import { Operator } from "@/components/home/Operator";
+import { Pricing } from "@/components/home/Pricing";
+import { Sprint } from "@/components/home/Sprint";
+import { Work } from "@/components/home/Work";
+import { FaqJsonLd, ServiceJsonLd } from "@/components/seo/JsonLd";
+import { SITE_NAME } from "@/lib/site";
 
-const TITLE = `${SITE_BRAND} · MVP development in 72 hours`;
+const TITLE = `${SITE_NAME} · MVP development in 72 hours`;
 const DESCRIPTION =
-  "MVP development in 72 hours from a one-operator software studio in India. You bring the idea; you get a deployed, working MVP. Fixed scope, from $1,500, and you own the code.";
+  "A one-operator studio that builds and deploys your MVP in a fixed 72-hour sprint. Bring a bare idea or a finished plan. Fixed scope, $1,500 to $2,000, and you own the code, infra and keys.";
 
-// Nested openGraph/twitter objects replace (not merge with) the layout's,
-// so type/siteName/card must be restated here.
+// Nested openGraph/twitter objects replace the layout's, so restate them in full.
 export const metadata: Metadata = {
-  title: {
-    absolute: TITLE,
-  },
+  title: { absolute: TITLE },
   description: DESCRIPTION,
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    siteName: SITE_BRAND,
-    url: "/",
-    title: TITLE,
-    description: DESCRIPTION,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-  },
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName: SITE_NAME, url: "/", title: TITLE, description: DESCRIPTION, locale: "en_IN" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
 export default function Home() {
   return (
     <>
+      <ServiceJsonLd />
       <FaqJsonLd />
-      {/* ONE global grain — shell level only */}
-      <Grain />
-      <LenisProvider>
-        <MarketingShell>
-          <main>
-            {/* 00 — Hero + BrandStrip */}
-            <Section id="hero" hero bleed={<BrandStrip />}>
-              <Hero />
-            </Section>
-
-            <Section id="what-we-build">
-              <WhatWeBuild />
-            </Section>
-
-            <Section id="how-we-work">
-              <HowWeWork />
-            </Section>
-
-            <Section id="the-internal-engine">
-              <TheInternalEngine />
-            </Section>
-
-            <Section id="the-stack">
-              <TheStack />
-            </Section>
-
-            <Section id="recent-build">
-              <RecentBuild />
-            </Section>
-
-            <Section id="questions">
-              <Questions />
-            </Section>
-
-            <Section id="pricing">
-              <Pricing />
-            </Section>
-
-            <Section terminal className="!pt-0 !pb-0">
-              <Footer />
-            </Section>
-          </main>
-        </MarketingShell>
-      </LenisProvider>
+      <Hero />
+      <Gap />
+      <Sprint />
+      <Work />
+      <Pricing />
+      <Operator />
+      <Faq />
+      <Closing />
     </>
   );
 }

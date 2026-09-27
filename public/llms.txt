@@ -1,20 +1,36 @@
-SprintZero Studio
-A one-operator software studio that ships deployed MVPs in 72-hour sprints. Fixed scope, fixed price from $1,500, and the client owns the repo, keys, and brand kit.
-SprintZero Studio is run by a single operator. Every sprint starts with the studio's own pipeline (Murmur), which turns an idea into a product foundation (PRD, architecture, brand, task board) in under ten minutes. The rest of the 72 hours is human-led build work.
-How a sprint works
+# SprintZero Studios
 
-* Day 0 (0–24h): discovery call, idea to foundation via the pipeline, scope locked, clock starts.
-* Day 1–2 (24–72h): architecture, brand, UI, and a real build with a daily build link.
-* Day 3 (72h): deployed to production, repo and keys transferred, walkthrough recording.
-* 30 days of post-launch support (bug fixes and questions on what shipped) is included.
+> A one-operator studio in Chandigarh, India, that builds and deploys a working MVP in one fixed 72-hour sprint. Fixed scope, $1,500 to $2,000 per sprint. The client owns the code, the infrastructure and the keys.
 
-Key pages
+SprintZero Studios is run by one person, Asuma (@AsumaCodes), who scopes, builds, deploys and hands over every project. Capacity is two to four sprints a month.
 
-* [Home](https://sprint0.trymurmur.studio/): what the studio builds, how a sprint works, pricing, FAQ
-* [Book a discovery call](https://sprint0.trymurmur.studio/book)
-* [About](https://sprint0.trymurmur.studio/about)
-* [Contact](https://sprint0.trymurmur.studio/contact)
+## How a sprint works
 
-Related
+- Before the clock: a 30-minute call about what should ship and whether it fits 72 hours; then the scope and price in writing, and 50% paid against an invoice.
+- T+00h: the clock starts. A client with a bare idea gets a foundation from Murmur (a PRD, a brand kit, a tech design and a Jira board); a client with their own plan starts from it.
+- T+00 to 24h: architecture, data model, auth and the deploy pipeline. A build link is shared on day one and updated daily.
+- T+24 to 60h: the core flows, built for real rather than mocked, tested against real user paths.
+- T+60 to 72h: production deploy, final pass, walkthrough recording.
+- T+72h: the repo, infrastructure and keys transfer to the client; the second 50% is invoiced.
+- After: 30 days of support on what shipped. New features and later support are quoted separately.
 
-* [Murmur](https://www.trymurmur.studio/): the voice-to-project-foundation product that runs the first step of every sprint
+Most sprints run Friday to Sunday; urgent ones can run midweek. Invoices in USD or INR.
+
+## Recent builds (time to a working MVP)
+
+- Murmur, 3 days: voice memo to PRD, brand kit, tech design and Jira board. https://www.trymurmur.studio
+- Creature Clash, 2 days: a creature battle game for phones, built in React Native.
+- Sukhna Lake 3D, 1 day: a jog around Chandigarh's Sukhna Lake in the browser, built with three.js. https://sukhna-lake.trymurmur.studio
+- Aawas 3D, 2 days: architecture in 3D, in the browser.
+- Propel, 1 week: an AI marketing CRM. https://trypropel.ai
+
+## Key pages
+
+- [Home](https://sprint0.trymurmur.studio/): how a sprint runs, recent builds, price, FAQ
+- [Book a 30-minute call](https://sprint0.trymurmur.studio/book)
+- [About](https://sprint0.trymurmur.studio/about)
+- [Contact](https://sprint0.trymurmur.studio/contact)
+
+## Related
+
+- [Murmur](https://www.trymurmur.studio/): turns a spoken idea into a product foundation (PRD, brand kit, tech design, Jira board). SprintZero builds from that foundation.

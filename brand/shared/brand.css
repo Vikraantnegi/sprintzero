@@ -1,0 +1,174 @@
+/*
+ * SprintZero brand templates: shared styles. Tokens come from tokens.css
+ * (generated from tokens.json); fonts load from Google Fonts at render time.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=block");
+@import url("./tokens.css");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--family-display);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* One artboard per template, sized by ?w=&h= (brand.js sets --w/--h). */
+.artboard {
+  position: relative;
+  width: var(--w, 1200px);
+  height: var(--h, 630px);
+  overflow: hidden;
+  background: var(--bg);
+}
+.artboard.signal {
+  background: var(--signal);
+  color: var(--signal-ink);
+  --ink: var(--signal-ink);
+  --ink-2: rgba(255, 255, 255, 0.82);
+  --ink-3: rgba(255, 255, 255, 0.66);
+  --rule: rgba(255, 255, 255, 0.24);
+  --rule-strong: rgba(255, 255, 255, 0.5);
+}
+
+.display {
+  font-weight: 780;
+  font-stretch: 116%;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+}
+.display span {
+  display: block;
+}
+.numeral {
+  font-weight: 700;
+  font-stretch: 68%;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+.body {
+  font-weight: 420;
+  font-stretch: 100%;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.stamp {
+  font-family: var(--family-mono);
+  font-weight: 500;
+  font-stretch: 87.5%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.stamp.dot::before {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.8em;
+  background: var(--signal);
+  vertical-align: 0.1em;
+}
+.signal .stamp.dot::before {
+  background: var(--signal-ink);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+  font-weight: 800;
+  font-stretch: 118%;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.wordmark [data-mark] {
+  height: 1.18em;
+}
+.wordmark .studios {
+  font-family: var(--family-mono);
+  font-size: 0.34em;
+  font-weight: 500;
+  font-stretch: 87.5%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-top: 0.3em;
+}
+
+[data-mark] {
+  display: inline-block;
+  color: var(--ink);
+}
+[data-mark] svg {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  background: var(--signal);
+  color: var(--signal-ink);
+  font-weight: 640;
+  font-stretch: 104%;
+  padding: 0.95em 1.3em;
+  line-height: 1;
+}
+.signal .cta {
+  background: var(--signal-ink);
+  color: var(--signal);
+}
+.cta svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.rule {
+  border-top: 1px solid var(--rule-strong);
+}
+
+/* The 72-hour ruler: brand.js fills [data-ruler] with 73 ticks. */
+[data-ruler] {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+[data-ruler] i {
+  display: block;
+  width: 1px;
+  background: var(--ink);
+}
+[data-ruler] i.hour {
+  height: 36%;
+  opacity: 0.5;
+}
+[data-ruler] i.six {
+  height: 62%;
+}
+[data-ruler] i.day {
+  height: 100%;
+}
+[data-ruler] i.start {
+  background: var(--signal-text);
+  width: 3px;
+}
+.signal [data-ruler] i.start {
+  background: var(--signal-ink);
+}
+
+/* On a signal band the mark goes all white: the band is the signal. */
+.signal [data-mark] {
+  --signal: var(--signal-ink);
+  color: var(--signal-ink);
+}

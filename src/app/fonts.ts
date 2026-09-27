@@ -1,25 +1,25 @@
-import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import { Archivo, Martian_Mono } from "next/font/google";
 
-// Fraunces variable + opsz axis (weight range 300–700 via variable font).
-// next/font: axes require weight nonexistent or "variable" — not a fixed array.
-export const fontDisplay = Fraunces({
-  variable: "--font-display",
+/**
+ * Two variable families (brand/tokens.json → font). Archivo carries the width
+ * axis, so one file does expanded headlines, condensed numerals and body text.
+ * Martian Mono is for stamps and timestamps only.
+ */
+export const fontDisplay = Archivo({
+  variable: "--ff-display",
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
+  axes: ["wdth"],
   display: "swap",
 });
 
-export const fontBody = Inter({
-  variable: "--font-body",
+/**
+ * Stamps are small and decorative, so the mono face is "optional": used if it
+ * arrives within ~100ms (preloaded, so usually), otherwise the fallback stays
+ * for that view and nothing swaps. Cached for every view after.
+ */
+export const fontMono = Martian_Mono({
+  variable: "--ff-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-export const fontMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
+  axes: ["wdth"],
+  display: "optional",
 });

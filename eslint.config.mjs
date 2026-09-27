@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local artifacts: Lighthouse runs, verify screenshots, rendered brand exports.
+    ".lighthouse-local/**",
+    "lh/**",
+    ".verify/**",
+    "brand/export/**",
   ]),
 ]);
 

@@ -3,43 +3,28 @@
 import { Suspense, useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import posthog from "posthog-js";
-import { capture } from "@/lib/analytics";
+import { registerFirstTouch, track } from "@/lib/analytics";
 
-const PAGEVIEW_PATHS = new Set(["/", "/book", "/privacy"]);
-
-function PostHogPageView() {
+function PageViews() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    if (!pathname || !PAGEVIEW_PATHS.has(pathname)) return;
-    if (!posthog.__loaded) return;
-
+    if (!pathname || !posthog.__loaded) return;
     const search = searchParams?.toString();
-    const url = search
-      ? `${window.location.origin}${pathname}?${search}`
-      : `${window.location.origin}${pathname}`;
-
-    capture("$pageview", { $current_url: url });
-
-    if (pathname === "/book") {
-      capture("book_page_viewed");
-    }
+    track.pageViewed(`${window.location.origin}${pathname}${search ? `?${search}` : ""}`);
+    if (pathname === "/book") track.bookPageViewed();
   }, [pathname, searchParams]);
 
   return null;
 }
 
-type PostHogProviderProps = {
-  children: React.ReactNode;
-};
-
 /**
- * PostHog init — locked gating must match /privacy:
- * EU host, respect_dnt, person_profiles identified_only, no consent banner.
- * Pageviews mount only after init so nothing captures before the provider is ready.
+ * PostHog (separate project from Murmur, EU host). Matches /privacy:
+ * Do-Not-Track on means nothing loads; profiles only for people who book;
+ * no autocapture, no surveys, no recordings, no consent banner (KAN-78).
  */
-export function PostHogProvider({ children }: PostHogProviderProps) {
+export function PostHogProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -49,11 +34,20 @@ export function PostHogProvider({ children }: PostHogProviderProps) {
 
     posthog.init(key, {
       api_host: host,
-      respect_dnt: true, // DNT on → capture nothing
+      respect_dnt: true,
       person_profiles: "identified_only",
-      capture_pageview: false, // App Router: manual
-      // consent banner pending KAN-78 — DNT is the interim gate
-      loaded: () => setReady(true),
+      autocapture: false,
+      capture_pageview: false,
+      capture_pageleave: true,
+      capture_dead_clicks: false,
+      capture_performance: false,
+      disable_surveys: true,
+      disable_session_recording: true,
+      cross_subdomain_cookie: false,
+      loaded: () => {
+        registerFirstTouch();
+        setReady(true);
+      },
     });
   }, []);
 
@@ -61,7 +55,7 @@ export function PostHogProvider({ children }: PostHogProviderProps) {
     <>
       {ready ? (
         <Suspense fallback={null}>
-          <PostHogPageView />
+          <PageViews />
         </Suspense>
       ) : null}
       {children}
