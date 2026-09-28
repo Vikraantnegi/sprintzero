@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../../brand/shared/tokens.css";
+@import "./font-fallbacks.css";
 
 /* Dark edition is opt-in via the theme toggle (html[data-theme="dark"]). */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
