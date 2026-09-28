@@ -53,21 +53,22 @@ Round 2 read too close to the operator's portfolio (same palette, same component
 - [x] **Privacy page** rewritten to match the code (28 September): explicit events only, Do-Not-Track and Global Privacy Control switch analytics off entirely (now enforced: PostHog isn't started and `sz_ft` isn't set), each cookie and storage key listed, Cal.com, Google (Meet, YouTube trailer on play), Resend. Not legal advice.
 - [x] **Cookie banner** (28 September): devices on a European time zone choose before analytics start (nothing stored or sent until "Allow analytics"); "Cookie settings" in every footer reopens the choice, and turning analytics off deletes their cookies. Rules in `src/lib/consent.ts`; check it with `npm run verify -- --tz Europe/Berlin`.
 - [x] **Search Console**: the property exists; after this deploys, resubmit `https://sprint0.trymurmur.studio/sitemap.xml` (it now lists the case pages) and request indexing for `/` and `/book`.
-- [ ] Merge the Murmur UTM PR with doors-open.
+- [x] Merge the Murmur UTM PR with doors-open. (Merged.)
 - [ ] Profiles: upload the avatar, X header and LinkedIn banner from `brand/export/light/`.
 
 ## Launch day
 
 - [x] Merge `sprintzero-revamp`, check the Vercel production deploy.
 - [x] `npm run verify -- --base https://sprint0.trymurmur.studio` (every page × 1440/390 × both editions; exits 1 on any shift, overflow or console error).
-- [ ] Share-card check: X showed the card it cached from the old site (old title, no image). The live tags and image are correct (Twitterbot gets a 200 PNG); X refreshes its cache within about a week, or post the URL with a query string (`?v=2`) to get a fresh card now. LinkedIn: re-scrape at linkedin.com/post-inspector.
-- [ ] Book a test call end to end and confirm `discovery_call_booked` lands in PostHog with first-touch properties.
+- [x] Share-card check: X showed the card it cached from the old site (old title, no image). The live tags and image are correct (Twitterbot gets a 200 PNG); X refreshes its cache within about a week, or post the URL with a query string (`?v=2`) to get a fresh card now. LinkedIn: re-scrape at linkedin.com/post-inspector. LinkedIn shows the new card (28 September).
+- [x] Book a test call end to end and confirm `discovery_call_booked` lands in PostHog with first-touch properties. Done 28 September: book_page_viewed → scheduler_loaded → discovery_call_booked, with ft_utm_source=test and the booking's ID and slot.
 
 ## Decisions and later
 
 - Domain: staying on `sprint0.trymurmur.studio` for now. Moving means updating `SITE_URL` (`src/lib/site.ts`), redirects, Cal, Murmur's links and Search Console.
 - Testimonials: none yet. Add only with written consent, quoted exactly.
-- Project films: a Remotion motion kit patterned on Murmur's (`src/motion/kit`), themed from `brand/tokens.json`, ending on `05-end-card-*`.
+- [x] **Launch film** (28 September): `motion/` (Remotion). 45 s, 16:9 and 9:16, from real captures of the site with arrows, stamps and captions, a license-free placeholder beat, ending on the pink band. Swap in a licensed track at `motion/public/audio/bed.mp3` when there is one.
+- Project films: a case film per build on the same kit (`motion/src/kit`), ending on `05-end-card-*`.
 - VibeGraph will take over brand kits for client work; until then the client brand kit comes from Murmur.
 
 ## Environment

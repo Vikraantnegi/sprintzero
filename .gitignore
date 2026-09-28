@@ -42,3 +42,7 @@ yarn-error.log*
 next-env.d.ts
 .verify/
 /.next-*/
+
+# launch film: captures, the music bed, brand copies and renders are generated (npm run motion:*)
+/motion/public/
+/motion/out/
