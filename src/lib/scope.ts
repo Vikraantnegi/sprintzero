@@ -1,9 +1,11 @@
 /**
  * The scope builder's rules: hours per choice and where the price lands.
  *
- * DRAFT (round 2): these hour estimates and thresholds are a proposal for the
- * operator to correct. Change them here and everything else follows: the
- * ruler, the price, the booking prefill and the analytics.
+ * Confirmed by the operator (28 September 2026): the hours per choice, the
+ * 8-hour ship block, the $1,500 / $2,000 split at 56 hours, and "more than one
+ * sprint" past 72 (the call decides: cut to fit or two sprints). Change them
+ * here and everything else follows: the ruler, the price, the booking prefill
+ * and the analytics.
  */
 import { PRICE } from "@/lib/site";
 

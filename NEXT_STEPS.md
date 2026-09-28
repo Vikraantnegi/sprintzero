@@ -36,7 +36,7 @@ Round 2 read too close to the operator's portfolio (same palette, same component
 
 ## Round 2: to confirm
 
-- [ ] **Scope rules** (`src/lib/scope.ts`): the hour estimates per choice, the 8-hour ship block, and the split ($1,500 up to 56 hours, $2,000 up to 72, over 72 = cut or a second sprint). All drafts.
+- [x] **Scope rules** (`src/lib/scope.ts`) confirmed as drafted (28 September): the hours per choice, the 8-hour ship block, $1,500 up to 56 hours, $2,000 up to 72, over 72 = "more than one sprint" (cut or two sprints, decided on the call).
 - [x] **Creature Clash and Aawas** were built from their Murmur runs (confirmed 28 September).
 - [x] **Aawas 3D** one-liner, from the operator (em dash removed, per the copy rules).
 - [x] **INR** = USD × 90: ₹1,35,000 / ₹1,80,000. Shown under the price in the scope builder, in the Price copy, the FAQ, llms.txt and a second JSON-LD Offer.
@@ -47,7 +47,7 @@ Round 2 read too close to the operator's portfolio (same palette, same component
 
 ## Before launch
 
-- [ ] **Cal.com**: upload `brand/export/light/01-avatar-1000x1000.png` as the profile photo, set brand colour `#FF48B0` (dark `#FF5CBA`), and check the event's location. The booker shows **Cal Video**; if calls should be Google Meet, change the event's location. The site says "video call" either way.
+- [ ] **Cal.com**: upload `brand/export/light/01-avatar-1000x1000.png` (the slashed zero) as the profile photo and set brand colour `#FF48B0` (dark `#FF5CBA`). Location: Google Meet is added; remove Cal Video from the discovery call's locations so bookers aren't asked to choose (and set Meet as the default conferencing app). The site says "video call" either way.
 - [ ] **PostHog** (project 243020, EU): confirm `NEXT_PUBLIC_POSTHOG_KEY` / `NEXT_PUBLIC_POSTHOG_HOST` are set for Production on Vercel. Build the funnel: `$pageview` → `book_cta_clicked` → `book_page_viewed` → `scheduler_loaded` → `discovery_call_booked`. A second funnel for the scope builder: `scope_builder_started` → `scope_builder_completed` → `book_page_viewed` (`has_scope = true`) → `discovery_call_booked`. The old event `cta_clicked` is now `book_cta_clicked`; update any saved insights.
 - [ ] **Legal**: /privacy is still the August draft (KAN-78). It now also discloses the first-touch cookie (`sz_ft`) and the theme preference.
 - [ ] **Search Console**: submit `https://sprint0.trymurmur.studio/sitemap.xml` after deploy; request indexing for `/` and `/book`.
