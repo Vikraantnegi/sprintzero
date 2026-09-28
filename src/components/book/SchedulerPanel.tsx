@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Outbound, underline } from "@/components/site/Links";
 import { CAL_URL } from "@/lib/booking";
 import { cn } from "@/lib/cn";
-import { KINDS, quote } from "@/lib/scope";
+import { kindsLabel, quote } from "@/lib/scope";
 import { useScopeParam } from "./useScopeParam";
 
 const CalSchedulerEmbed = dynamic(() => import("./CalSchedulerEmbed").then((m) => m.CalSchedulerEmbed), { ssr: false });
@@ -21,7 +21,7 @@ export function SchedulerPanel({ className }: { className?: string }) {
   const [load, setLoad] = useState(false);
   const scope = useScopeParam();
   const q = scope ? quote(scope) : null;
-  const kind = scope ? KINDS.find((k) => k.id === scope.kind)?.label : null;
+  const kind = scope ? kindsLabel(scope) : null;
 
   useEffect(() => {
     if (load) return;

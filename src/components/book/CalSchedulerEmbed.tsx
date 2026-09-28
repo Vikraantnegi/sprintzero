@@ -1,12 +1,12 @@
 "use client";
 
 import Cal, { getCalApi } from "@calcom/embed-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import tokens from "@brand/tokens.json";
 import { identify, track } from "@/lib/analytics";
 import { CAL_LINK } from "@/lib/booking";
 import { cn } from "@/lib/cn";
-import { describe, KINDS } from "@/lib/scope";
+import { describe, kindsLabel } from "@/lib/scope";
 import { useScopeParam } from "./useScopeParam";
 
 const NAMESPACE = "book";
@@ -52,12 +52,14 @@ const FIELD_TITLE = "title";
 export function CalSchedulerEmbed() {
   const [theme, setTheme] = useState<Theme>(currentTheme);
   const [ready, setReady] = useState(false);
+  // Cal can say "ready" more than once per visit; the funnel step counts once.
+  const loadedTracked = useRef(false);
   const scope = useScopeParam();
   // Prefill the booking form with the scope builder's result, if one came along.
   const prefill: Record<string, string> = scope
     ? {
         [FIELD_SHIPPED]: describe(scope),
-        [FIELD_TITLE]: `72-hour sprint: ${KINDS.find((k) => k.id === scope.kind)?.label ?? "MVP"}`,
+        [FIELD_TITLE]: `72-hour sprint: ${kindsLabel(scope)}`,
       }
     : {};
 
@@ -90,6 +92,8 @@ export function CalSchedulerEmbed() {
 
       const onReady = () => {
         setReady(true);
+        if (loadedTracked.current) return;
+        loadedTracked.current = true;
         track.schedulerLoaded();
       };
       const onBooked = (e: {
