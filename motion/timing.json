@@ -1,0 +1,17 @@
+{
+  "$comment": "The launch film's scene lengths, in beats. The music bed (make-bed.mjs) reads the same file, so every cut lands on a beat. 120 BPM at 30 fps: one beat is 15 frames; 90 beats is 45 s.",
+  "bpm": 120,
+  "fps": 30,
+  "scenes": [
+    { "id": "hook", "beats": 8 },
+    { "id": "hero", "beats": 10 },
+    { "id": "gap", "beats": 8 },
+    { "id": "sprint", "beats": 10 },
+    { "id": "work", "beats": 10 },
+    { "id": "scope", "beats": 14 },
+    { "id": "book", "beats": 10 },
+    { "id": "theme", "beats": 6 },
+    { "id": "brand", "beats": 6 },
+    { "id": "end", "beats": 8 }
+  ]
+}

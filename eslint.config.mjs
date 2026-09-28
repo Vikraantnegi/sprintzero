@@ -18,6 +18,9 @@ const eslintConfig = defineConfig([
     ".verify/**",
     ".next-verify/**",
     "brand/export/**",
+    // Launch film: captures, the bed and renders are generated.
+    "motion/public/**",
+    "motion/out/**",
   ]),
 ]);
 

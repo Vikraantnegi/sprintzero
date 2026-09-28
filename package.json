@@ -13,8 +13,13 @@
     "fonts": "node scripts/font-fallbacks.mjs",
     "brand:render": "node brand/render.mjs",
     "verify": "node scripts/verify.mjs",
-    "check": "npm run tokens:check && npm run typecheck && npm run lint",
-    "capture:work": "node scripts/capture-work.mjs"
+    "check": "npm run tokens:check && npm run typecheck && npm run motion:typecheck && npm run lint",
+    "capture:work": "node scripts/capture-work.mjs",
+    "motion:capture": "node motion/capture.mjs",
+    "motion:bed": "node motion/make-bed.mjs",
+    "motion:studio": "node motion/prepare.mjs && remotion studio motion/src/index.ts --public-dir motion/public",
+    "motion:render": "node motion/prepare.mjs && node motion/render.mjs",
+    "motion:typecheck": "tsc --noEmit -p motion"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",
@@ -24,6 +29,11 @@
     "react-dom": "19.2.4"
   },
   "devDependencies": {
+    "@fontsource-variable/anybody": "5.3.0",
+    "@fontsource/dm-mono": "5.3.0",
+    "@remotion/bundler": "4.0.529",
+    "@remotion/cli": "4.0.529",
+    "@remotion/renderer": "4.0.529",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -31,6 +41,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.12",
     "playwright-core": "^1.63.0",
+    "remotion": "4.0.529",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
