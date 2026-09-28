@@ -10,6 +10,7 @@ import {
   DEFAULT_SCOPE,
   encodeScope,
   FEATURES,
+  HOURLY,
   KINDS,
   PLANS,
   quote,
@@ -17,7 +18,7 @@ import {
   type Choice,
   type Scope,
 } from "@/lib/scope";
-import { BOOK_PATH, inr } from "@/lib/site";
+import { BOOK_PATH, inr, PRICE } from "@/lib/site";
 
 /** How each block prints on the clock: a green halftone, solid green, pink, and ink for the ship block. */
 const TONE: Record<Block["tone"], string> = {
@@ -30,7 +31,7 @@ const TONE: Record<Block["tone"], string> = {
 const VERDICT = {
   room: "Fits one sprint, with room to spare.",
   full: "Fills one sprint. Priced at the top of the range.",
-  over: "More than one sprint. On the call we cut it to fit, or plan a second sprint.",
+  over: "On the call we cut it to fit, or plan a second sprint.",
 } as const;
 
 function Chip({
@@ -89,8 +90,8 @@ export function ScopeBuilder() {
   };
 
   const domain = Math.max(CLOCK, q.hours);
-  // Same shape as "$1,500" so the board never changes width; blanked when it doesn't fit one sprint.
-  const priceText = q.price ? `$${q.price.toLocaleString("en-US")}` : "$–,–––";
+  // Past 72 hours this is an estimate; it keeps the "$1,500" shape, so the board never changes width.
+  const priceText = `$${q.estimate.toLocaleString("en-US")}`;
   const hoursText = String(Math.min(q.hours, 999)).padStart(2, "0");
   const href = `${BOOK_PATH}?scope=${encodeURIComponent(encodeScope(scope))}`;
 
@@ -108,6 +109,7 @@ export function ScopeBuilder() {
             <span className="t-stamp-s ml-1.5 text-ink-3">/{CLOCK}h</span>
           </p>
           <p className="t-display-m text-ink tabular-nums [font-stretch:68%]">
+            {q.price ? null : <span className="t-stamp-s mr-1.5 text-ink-3">est.</span>}
             <Readout value={priceText} />
           </p>
         </div>
@@ -189,11 +191,11 @@ export function ScopeBuilder() {
                 </p>
               </div>
               <div>
-                <p className="t-stamp-s text-ink-3">Price</p>
+                <p className="t-stamp-s text-ink-3">{q.price ? "Price" : "Estimate"}</p>
                 <p className="t-numeral mt-1 text-ink">
-                  <Readout value={priceText} label={q.price ? `${priceText} for one sprint` : "More than one sprint"} />
+                  <Readout value={priceText} label={q.price ? `${priceText} for one sprint` : `About ${priceText}, an estimate`} />
                 </p>
-                <p className="t-stamp-s mt-1.5 h-[1.3em] text-ink-3">{q.price ? `${inr(q.price)} in INR` : "More than one sprint"}</p>
+                <p className="t-stamp-s mt-1.5 h-[1.3em] text-ink-3">{q.price ? `${inr(q.price)} in INR` : `≈ ${inr(q.estimate)} in INR`}</p>
               </div>
             </div>
 
@@ -257,7 +259,9 @@ export function ScopeBuilder() {
             </div>
 
             <p className="t-body mt-6 min-h-[3.2em] font-[560] text-ink" aria-live="polite">
-              {q.over ? `Over by ${q.over} hours. ` : null}
+              {q.over
+                ? `Over by ${q.over} hours. Estimate: $${PRICE.max.toLocaleString("en-US")} for the sprint + ${q.over}h at $${HOURLY}/h. `
+                : null}
               {VERDICT[q.verdict]}
             </p>
 
@@ -287,6 +291,7 @@ export function ScopeBuilder() {
                     plan: scope.plan,
                     hours: q.hours,
                     price: q.price,
+                    estimate: q.estimate,
                     verdict: q.verdict,
                   })
                 }

@@ -185,7 +185,7 @@ export const faq: { stamp: string; title: string; items: Faq[] } = {
     },
     {
       q: "How is the price set?",
-      a: `By scope. A 72-hour MVP costs $1,500 to $2,000 (${PRICE_INR.label}): $1,500 when it fits with room to spare, $2,000 for a full sprint. The scope builder on this page gives you a draft number in a few taps; the real one is fixed in writing before you pay. You pay half to start and half on delivery, invoiced in USD or INR.`,
+      a: `By scope. A 72-hour MVP costs $1,500 to $2,000 (${PRICE_INR.label}): $1,500 when it fits with room to spare, $2,000 for a full sprint. The scope builder on this page gives you a draft number in a few taps. Past 72 hours it estimates the extra at the sprint's own rate, about $28 an hour, and the call decides whether to cut it to fit or plan a second sprint. The real price is fixed in writing before you pay. You pay half to start and half on delivery, invoiced in USD or INR.`,
     },
     {
       q: "What if it isn't done in 72 hours?",

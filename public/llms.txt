@@ -6,7 +6,7 @@ SprintZero Studios is run by one person, Asuma (@AsumaCodes), who scopes, builds
 
 ## Price
 
-$1,500 for a scope that fits one sprint with room to spare; $2,000 for a full 72-hour sprint; larger scopes are cut to fit or split across sprints on the call. The price is fixed in writing before any payment. Invoiced in USD, or in INR at ₹90 to the dollar. If the agreed scope isn't live at 72 hours and the scope hasn't changed, work continues at no extra cost and the delivery invoice drops 5% per day late, up to 25%.
+$1,500 for a scope that fits one sprint with room to spare; $2,000 for a full 72-hour sprint; larger scopes are cut to fit or split across sprints on the call (the scope builder estimates them at $2,000 plus about $28 for each hour past 72). The price is fixed in writing before any payment. Invoiced in USD, or in INR at ₹90 to the dollar. If the agreed scope isn't live at 72 hours and the scope hasn't changed, work continues at no extra cost and the delivery invoice drops 5% per day late, up to 25%.
 
 ## How a sprint works
 

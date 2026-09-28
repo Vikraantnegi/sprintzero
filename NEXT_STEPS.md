@@ -48,9 +48,10 @@ Round 2 read too close to the operator's portfolio (same palette, same component
 ## Before launch
 
 - [ ] **Cal.com**: upload `brand/export/light/01-avatar-1000x1000.png` (the slashed zero) as the profile photo and set brand colour `#FF48B0` (dark `#FF5CBA`). Location: Google Meet is added; remove Cal Video from the discovery call's locations so bookers aren't asked to choose (and set Meet as the default conferencing app). The site says "video call" either way.
-- [ ] **PostHog** (project 243020, EU): confirm `NEXT_PUBLIC_POSTHOG_KEY` / `NEXT_PUBLIC_POSTHOG_HOST` are set for Production on Vercel. Build the funnel: `$pageview` → `book_cta_clicked` → `book_page_viewed` → `scheduler_loaded` → `discovery_call_booked`. A second funnel for the scope builder: `scope_builder_started` → `scope_builder_completed` → `book_page_viewed` (`has_scope = true`) → `discovery_call_booked`. The old event `cta_clicked` is now `book_cta_clicked`; update any saved insights.
-- [ ] **Legal**: /privacy is still the August draft (KAN-78). It now also discloses the first-touch cookie (`sz_ft`) and the theme preference.
-- [ ] **Search Console**: submit `https://sprint0.trymurmur.studio/sitemap.xml` after deploy; request indexing for `/` and `/book`.
+- [x] **PostHog** (project 243020, EU): keys set on Vercel (confirmed 28 September; the local `.env.local` key is empty, so analytics never start in local dev).
+- [ ] **PostHog funnels**: build the funnel: `$pageview` → `book_cta_clicked` → `book_page_viewed` → `scheduler_loaded` → `discovery_call_booked`. A second funnel for the scope builder: `scope_builder_started` → `scope_builder_completed` → `book_page_viewed` (`has_scope = true`) → `discovery_call_booked`. The old event `cta_clicked` is now `book_cta_clicked`; update any saved insights.
+- [x] **Privacy page** rewritten to match the code (28 September): explicit events only, Do-Not-Track and Global Privacy Control switch analytics off entirely (now enforced: PostHog isn't started and `sz_ft` isn't set), each cookie and storage key listed, Cal.com, Google (Meet, YouTube trailer on play), Resend. Not legal advice: the open legal question is whether EU visitors need a consent banner for the analytics cookie.
+- [ ] **Search Console**: the property exists; after this deploys, resubmit `https://sprint0.trymurmur.studio/sitemap.xml` (it now lists the case pages) and request indexing for `/` and `/book`.
 - [ ] Merge the Murmur UTM PR with doors-open.
 - [ ] Profiles: upload the avatar, X header and LinkedIn banner from `brand/export/light/`.
 

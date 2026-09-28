@@ -62,7 +62,7 @@ export function SchedulerPanel({ className }: { className?: string }) {
               <span className="t-stamp-s mr-2 text-pink-text">Your scope</span>
               {kind}
               {scope.features.length ? ` + ${scope.features.length} feature${scope.features.length > 1 ? "s" : ""}` : ""} · {q.hours}h ·{" "}
-              {q.price ? `$${q.price.toLocaleString("en-US")}` : "more than one sprint"}
+              {q.price ? `$${q.price.toLocaleString("en-US")}` : `about $${q.estimate.toLocaleString("en-US")} (estimate)`}
             </p>
             <span className="w-[8.5rem] shrink-0">
               <Link href="/#pricing" className={`t-small text-ink-2 hover:text-ink ${underline}`}>
