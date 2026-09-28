@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mark } from "@/components/brand/Mark";
 import { CHANNELS, CONTACT_EMAIL, OPERATOR_HANDLE, OPERATOR_LEGAL_NAME, OPERATOR_LOCATION } from "@/lib/site";
+import { CookieSettingsButton } from "./ConsentBanner";
 import { Cta } from "./Cta";
 import { MurmurLink, Outbound, underline } from "./Links";
 import { ThemeToggle } from "./ThemeToggle";
@@ -80,10 +81,11 @@ export function Footer() {
         <p className="t-stamp-s text-ink-3">
           {OPERATOR_LEGAL_NAME} · {OPERATOR_LOCATION}
         </p>
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <Link href="/privacy" className={`t-stamp-s text-ink-3 hover:text-ink ${underline}`}>
             Privacy
           </Link>
+          <CookieSettingsButton className={`t-stamp-s text-ink-3 hover:text-ink ${underline}`} />
           <ThemeToggle />
         </div>
       </div>

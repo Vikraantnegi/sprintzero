@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ConsentBanner } from "@/components/site/ConsentBanner";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { Observers } from "@/components/site/Observers";
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </main>
           <Footer />
           <StickyCta />
+          <ConsentBanner />
           <Observers />
         </PostHogProvider>
       </body>

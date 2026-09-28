@@ -48,9 +48,10 @@ Round 2 read too close to the operator's portfolio (same palette, same component
 ## Before launch
 
 - [ ] **Cal.com**: upload `brand/export/light/01-avatar-1000x1000.png` (the slashed zero) as the profile photo and set brand colour `#FF48B0` (dark `#FF5CBA`). Location: Google Meet is added; remove Cal Video from the discovery call's locations so bookers aren't asked to choose (and set Meet as the default conferencing app). The site says "video call" either way.
-- [x] **PostHog** (project 243020, EU): keys set on Vercel (confirmed 28 September; the local `.env.local` key is empty, so analytics never start in local dev).
-- [ ] **PostHog funnels**: build the funnel: `$pageview` → `book_cta_clicked` → `book_page_viewed` → `scheduler_loaded` → `discovery_call_booked`. A second funnel for the scope builder: `scope_builder_started` → `scope_builder_completed` → `book_page_viewed` (`has_scope = true`) → `discovery_call_booked`. The old event `cta_clicked` is now `book_cta_clicked`; update any saved insights.
-- [x] **Privacy page** rewritten to match the code (28 September): explicit events only, Do-Not-Track and Global Privacy Control switch analytics off entirely (now enforced: PostHog isn't started and `sz_ft` isn't set), each cookie and storage key listed, Cal.com, Google (Meet, YouTube trailer on play), Resend. Not legal advice: the open legal question is whether EU visitors need a consent banner for the analytics cookie.
+- [x] **PostHog** (project 245914 "Default project" in the SprintZero org, EU; the live site's key matches it): keys set on Vercel (confirmed 28 September; the local `.env.local` key is empty, so analytics never start in local dev).
+- [x] **PostHog funnels** (28 September): dashboard "SprintZero site" (https://eu.posthog.com/project/245914/dashboard/979752) with "Site → booked call" ($pageview → book_cta_clicked → book_page_viewed → scheduler_loaded → discovery_call_booked) and "Scope builder → booked call" (scope_builder_started → scope_builder_completed → book_page_viewed with has_scope → discovery_call_booked), 14-day window. The starter dashboard's "Visit to interaction" funnel used autocapture, which is off now.
+- [x] **Privacy page** rewritten to match the code (28 September): explicit events only, Do-Not-Track and Global Privacy Control switch analytics off entirely (now enforced: PostHog isn't started and `sz_ft` isn't set), each cookie and storage key listed, Cal.com, Google (Meet, YouTube trailer on play), Resend. Not legal advice.
+- [x] **Cookie banner** (28 September): devices on a European time zone choose before analytics start (nothing stored or sent until "Allow analytics"); "Cookie settings" in every footer reopens the choice, and turning analytics off deletes their cookies. Rules in `src/lib/consent.ts`; check it with `npm run verify -- --tz Europe/Berlin`.
 - [ ] **Search Console**: the property exists; after this deploys, resubmit `https://sprint0.trymurmur.studio/sitemap.xml` (it now lists the case pages) and request indexing for `/` and `/book`.
 - [ ] Merge the Murmur UTM PR with doors-open.
 - [ ] Profiles: upload the avatar, X header and LinkedIn banner from `brand/export/light/`.
@@ -73,5 +74,5 @@ Round 2 read too close to the operator's portfolio (same palette, same component
 
 | Variable | Where | Notes |
 |---|---|---|
-| `NEXT_PUBLIC_POSTHOG_KEY` | Vercel (Production, Preview) | Project 243020 |
+| `NEXT_PUBLIC_POSTHOG_KEY` | Vercel (Production, Preview) | Project 245914 (key starts `phc_qXSs`) |
 | `NEXT_PUBLIC_POSTHOG_HOST` | Vercel (Production, Preview) | `https://eu.i.posthog.com` |
