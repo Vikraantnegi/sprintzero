@@ -1,0 +1,120 @@
+{
+  "murmur": {
+    "site": {
+      "src": "/work/murmur/site.jpg",
+      "width": 1600,
+      "height": 1000,
+      "source": "https://www.trymurmur.studio/"
+    },
+    "site-phone": {
+      "src": "/work/murmur/site-phone.jpg",
+      "width": 780,
+      "height": 1688,
+      "source": "https://www.trymurmur.studio/"
+    },
+    "app-brand-kit": {
+      "src": "/work/murmur/app-brand-kit.jpg",
+      "width": 1600,
+      "height": 2000,
+      "source": "murmur/public/runs/shipreel/brand.jpg"
+    },
+    "app-engineering": {
+      "src": "/work/murmur/app-engineering.jpg",
+      "width": 1600,
+      "height": 2000,
+      "source": "murmur/public/runs/fin-matter/engineering.jpg"
+    }
+  },
+  "sukhna-lake-3d": {
+    "live": {
+      "src": "/work/sukhna-lake-3d/live.jpg",
+      "width": 1600,
+      "height": 1000,
+      "source": "https://sukhna-lake.trymurmur.studio/"
+    },
+    "promenade": {
+      "src": "/work/sukhna-lake-3d/promenade.jpg",
+      "width": 1200,
+      "height": 675,
+      "source": "sukhna-lake-3d-jogging/docs/shots/cmp-r2-bright.jpg"
+    },
+    "overview-sunrise": {
+      "src": "/work/sukhna-lake-3d/overview-sunrise.jpg",
+      "width": 1200,
+      "height": 675,
+      "source": "sukhna-lake-3d-jogging/docs/shots/cmp-overview-sunrise.jpg"
+    },
+    "bench-predawn": {
+      "src": "/work/sukhna-lake-3d/bench-predawn.jpg",
+      "width": 1200,
+      "height": 675,
+      "source": "sukhna-lake-3d-jogging/docs/shots/cmp-bench-predawn.jpg"
+    },
+    "bench-sunrise": {
+      "src": "/work/sukhna-lake-3d/bench-sunrise.jpg",
+      "width": 1200,
+      "height": 675,
+      "source": "sukhna-lake-3d-jogging/docs/shots/cmp-bench-sunrise.jpg"
+    },
+    "bench-bright": {
+      "src": "/work/sukhna-lake-3d/bench-bright.jpg",
+      "width": 1200,
+      "height": 675,
+      "source": "sukhna-lake-3d-jogging/docs/shots/cmp-bench-bright.jpg"
+    }
+  },
+  "propel": {
+    "site": {
+      "src": "/work/propel/site.jpg",
+      "width": 1600,
+      "height": 1000,
+      "source": "https://trypropel.ai/"
+    },
+    "site-phone": {
+      "src": "/work/propel/site-phone.jpg",
+      "width": 780,
+      "height": 1688,
+      "source": "https://trypropel.ai/"
+    }
+  },
+  "creature-clash": {
+    "foundation-jira": {
+      "src": "/work/creature-clash/foundation-jira.jpg",
+      "width": 1398,
+      "height": 2183,
+      "source": "murmur/public/runs/creature-clash/jira.jpg"
+    },
+    "foundation-brand-kit": {
+      "src": "/work/creature-clash/foundation-brand-kit.jpg",
+      "width": 1600,
+      "height": 2000,
+      "source": "murmur/public/runs/creature-clash/brand.jpg"
+    },
+    "foundation-engineering": {
+      "src": "/work/creature-clash/foundation-engineering.jpg",
+      "width": 1600,
+      "height": 2000,
+      "source": "murmur/public/runs/creature-clash/engineering.jpg"
+    }
+  },
+  "aawas-3d": {
+    "foundation-brand-kit": {
+      "src": "/work/aawas-3d/foundation-brand-kit.jpg",
+      "width": 1600,
+      "height": 2000,
+      "source": "murmur/public/runs/aavaas/brand.jpg"
+    },
+    "foundation-engineering": {
+      "src": "/work/aawas-3d/foundation-engineering.jpg",
+      "width": 1600,
+      "height": 2000,
+      "source": "murmur/public/runs/aavaas/engineering.jpg"
+    },
+    "foundation-jira": {
+      "src": "/work/aawas-3d/foundation-jira.jpg",
+      "width": 1398,
+      "height": 2183,
+      "source": "murmur/public/runs/aavaas/jira.jpg"
+    }
+  }
+}

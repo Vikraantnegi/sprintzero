@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SprintZero · brand foundations</title>
+<link rel="stylesheet" href="../shared/brand.css">
+<script src="../shared/marks.js"></script>
+<script src="../shared/brand.js" defer></script>
+<style>
+  .artboard { height: auto; min-height: var(--h); padding: 72px 80px 96px; }
+  section { border-top: 2px solid var(--ink); padding-top: 22px; margin-top: 72px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; }
+  section > h2 { font-family: var(--family-mono); font-size: 13px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); display: flex; gap: 10px; align-items: baseline; }
+  section > h2::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--pink); flex: none; }
+  .lead { font-size: 21px; max-width: 62ch; }
+  .head { display: flex; justify-content: space-between; align-items: center; }
+  .head [data-wordmark] { font-size: 34px; }
+  .title { font-size: 168px; margin-top: 64px; }
+  .grid { display: grid; gap: 24px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); }
+  .tile { border: 2px solid var(--ink); border-radius: var(--radius-print); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .cap, .spec { font-family: var(--family-mono); font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); }
+  .mark-xl { height: 300px; } .mark-m { height: 120px; } .mark-s { height: 40px; } .mark-xs { height: 16px; }
+  .tile-m, .tile-s, .tile-xs { flex: none; } .tile-m { width: 132px; height: 132px; border-radius: 22px; overflow: hidden; } .tile-s { width: 32px; height: 32px; border-radius: 6px; overflow: hidden; } .tile-xs { width: 16px; height: 16px; border-radius: 3px; overflow: hidden; }
+  .tile-m [data-mark], .tile-s [data-mark], .tile-xs [data-mark] { display: block; width: 100%; height: 100%; }
+  .on-band { background: var(--pink); color: #19171a; --ink-3: rgba(25, 23, 26, 0.72); padding: 18px 20px; border-radius: 4px; }
+  .ed { padding: 24px; background: var(--bg); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--radius-print); }
+  .ed + .ed { margin-top: 20px; }
+  .sw-row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; }
+  .sw { height: 84px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--rule); }
+  .sw-row p { font-family: var(--family-mono); font-size: 11px; margin-top: 8px; color: var(--ink-2); line-height: 1.5; }
+  .ed .spec { margin-bottom: 14px; }
+  .over { position: relative; height: 84px; }
+  .over i { position: absolute; width: 64%; height: 64%; border-radius: 50%; }
+  .over i.g { left: 4%; top: 4%; background: var(--green); }
+  .over i.p { right: 4%; bottom: 4%; background: var(--pink); mix-blend-mode: var(--blend); }
+  ul.rules { list-style: none; display: grid; gap: 10px; font-size: 17px; }
+  ul.rules li { display: flex; gap: 12px; color: var(--ink-2); line-height: 1.45; }
+  ul.rules li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-top: .5em; flex: none; }
+  ul.rules.no li::before { background: var(--pink); }
+  .ht { height: 120px; border-radius: 4px; }
+  .ramp [data-dots] { --dh: 16px; }
+  .ramp-labels { display: flex; justify-content: space-between; margin-top: 12px; }
+  .sheet { border: 2px solid var(--ink); border-radius: var(--radius-print); background: var(--bg); position: relative; }
+  .sheet::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--tint-pink); transform: translate(8px, 8px); z-index: -1; }
+  .sheet-head { display: flex; justify-content: space-between; border-bottom: 2px solid var(--ink); padding: 12px 18px; }
+  .sheet .inner { padding: 22px 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--ink); border-radius: var(--radius-print); padding: 8px 12px; font-weight: 700; font-size: 14px; font-stretch: 105%; }
+  .chip.on { background: var(--pink); color: var(--on-ink); }
+  .chip small { font-family: var(--family-mono); font-weight: 500; font-size: 11px; opacity: .8; }
+  .zine { background: var(--tint-pink); border: 2px solid var(--ink); padding: 14px 14px 18px; transform: rotate(-1.2deg); position: relative; }
+  .zine .riso { height: 170px; border: 2px solid var(--ink); background: var(--tint-pink); overflow: hidden; }
+  .zine .riso img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; filter: grayscale(1) contrast(1.2) brightness(1.02); mix-blend-mode: var(--blend); }
+  .zine h3 { font-size: 30px; margin-top: 12px; }
+  .zine .rubber { margin-top: 12px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="artboard" data-w="1440" data-h="1000">
+  <div class="head">
+    <span data-wordmark></span>
+    <p class="stamp" style="font-size:13px">Brand foundations · v2.1 · September 2026</p>
+  </div>
+  <h1 class="display title"><span>Riso Press.</span></h1>
+  <p class="body lead" style="margin-top:32px">A small print shop that ships on a deadline. Two spot inks, fluorescent pink and riso green, printed flat on paper: halftone dots, duotone photos, crooked rubber stamps, zine pages. Type prints in one solid ink. Every sprint is an issue: printed Friday, in your hands Monday.</p>
+
+  <section>
+    <h2>The mark</h2>
+    <div class="grid g3">
+      <div class="tile" style="grid-row: span 2; align-items:center; justify-content:center"><span class="mark-xl" data-mark="zero"></span><p class="cap">The slashed zero · pink on paper</p></div>
+      <div class="tile"><div style="display:flex; align-items:flex-end; gap:18px"><span class="tile-m"><span data-mark="tile"></span></span><span class="tile-s"><span data-mark="tile"></span></span><span class="tile-xs"><span data-mark="tile"></span></span></div><p class="cap">Tile · avatars, app icons, favicon · 132, 32, 16px</p></div>
+      <div class="tile" style="gap:16px"><span data-wordmark style="font-size:22px"></span><span class="on-band band"><span data-wordmark style="font-size:22px"></span></span><p class="cap">Lockup · on paper and on the pink band</p></div>
+      <div class="tile" style="grid-column: span 2"><ul class="rules"><li>The zero from code fonts: a stadium with a slash through it, so it can't be read as the letter O. SprintZero, spelled the way developers write it.</li><li>One solid ink: pink on paper, pink on the riso-black tile, riso black on the pink band. Clear space: half the zero's width.</li><li>Never outline, rotate, double or offset it, and never put it in a circle.</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Colour</h2>
+    <div>
+      <div class="ed" data-theme="light">
+        <p class="spec">Day print · white paper · inks multiply · the primary edition</p>
+        <div class="sw-row">
+          <div><div class="sw" style="background:var(--bg)"></div><p>paper<br><span data-hex="--bg"></span></p></div>
+          <div><div class="sw" style="background:var(--ink)"></div><p>ink<br><span data-hex="--ink"></span></p></div>
+          <div><div class="sw" style="background:var(--pink)"></div><p>pink<br><span data-hex="--pink"></span></p></div>
+          <div><div class="sw" style="background:var(--green)"></div><p>green<br><span data-hex="--green"></span></p></div>
+          <div><div class="over"><i class="g"></i><i class="p"></i></div><p>overprint<br><span data-hex="--overprint"></span></p></div>
+          <div><div class="sw" style="background:var(--tint-pink)"></div><p>tint-pink<br><span data-hex="--tint-pink"></span></p></div>
+          <div><div class="sw" style="background:var(--tint-green)"></div><p>tint-green<br><span data-hex="--tint-green"></span></p></div>
+          <div><div class="sw" style="background:var(--pink-text)"></div><p>pink-text · 5.7:1<br><span data-hex="--pink-text"></span></p></div>
+        </div>
+      </div>
+      <div class="ed" data-theme="dark">
+        <p class="spec">Night print · charcoal paper · inks screen, so overlaps go light</p>
+        <div class="sw-row">
+          <div><div class="sw" style="background:var(--bg)"></div><p>paper<br><span data-hex="--bg"></span></p></div>
+          <div><div class="sw" style="background:var(--ink)"></div><p>ink<br><span data-hex="--ink"></span></p></div>
+          <div><div class="sw" style="background:var(--pink)"></div><p>pink<br><span data-hex="--pink"></span></p></div>
+          <div><div class="sw" style="background:var(--green)"></div><p>green<br><span data-hex="--green"></span></p></div>
+          <div><div class="over"><i class="g"></i><i class="p"></i></div><p>overprint<br><span data-hex="--overprint"></span></p></div>
+          <div><div class="sw" style="background:var(--tint-pink)"></div><p>tint-pink<br><span data-hex="--tint-pink"></span></p></div>
+          <div><div class="sw" style="background:var(--tint-green)"></div><p>tint-green<br><span data-hex="--tint-green"></span></p></div>
+          <div><div class="sw" style="background:var(--pink-text)"></div><p>pink-text<br><span data-hex="--pink-text"></span></p></div>
+        </div>
+      </div>
+      <ul class="rules" style="margin-top:24px"><li>Pink is the action: the CTA, the mark, the playhead. Green is structure: the plate under buttons, bars, highlights. Headlines print in ink.</li><li>Pink and green never set small text; use their -text variants. One full pink band per page, at most.</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Type</h2>
+    <div class="grid" style="gap:28px">
+      <div><p class="display" style="font-size:96px"><span>Clock starts Friday.</span></p><p class="spec" style="margin-top:14px">Anybody · width 120 · weight 900 · tracking −0.045em · headlines, one solid ink</p></div>
+      <div class="grid g2" style="align-items:end">
+        <div><p class="numeral" style="font-size:132px"><span>72h $1,500</span></p><p class="spec" style="margin-top:14px">Anybody · width 62 · weight 900 · tabular · numerals</p></div>
+        <div><p class="body" style="font-size:20px;color:var(--ink)">One operator builds it, deploys it, and hands you the code, the infrastructure and the keys.</p><p class="spec" style="margin-top:14px">Anybody · width 100 · weight 400 · body</p></div>
+      </div>
+      <div><p class="stamp" style="font-size:15px;color:var(--ink)">T+24–60H · Build · 50% on delivery</p><p class="spec" style="margin-top:12px">DM Mono · weight 500 · +0.04em · uppercase · stamps and timestamps only</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Print</h2>
+    <div class="grid g3" style="align-items:start">
+      <div class="grid" style="gap:12px"><div class="ht ht-pink"></div><div class="ht ht-green" style="height:60px"></div><p class="cap">Halftone screens · real dots, never a gradient wash</p></div>
+      <div class="grid" style="gap:18px; align-content:start; justify-items:start"><span class="rubber" style="font-size:22px">MVP in 2 days</span><span class="rubber" style="font-size:16px;transform:rotate(4deg)">Real capture</span><p class="cap">Rubber stamps · mono, boxed, a little crooked · they land with a thud</p></div>
+      <div class="zine"><div class="riso"><img src="../../public/work/sukhna-lake-3d/promenade.jpg" alt=""></div><h3 class="display" style="font-stretch:115%"><span>Sukhna Lake 3D</span></h3><span class="rubber">MVP in 1 day</span></div>
+    </div>
+    <div></div>
+    <div class="ramp">
+      <div data-dots></div>
+      <div class="ramp-labels"><span class="stamp" style="color:var(--pink-text)">T+00 · clock starts</span><span class="stamp">T+24</span><span class="stamp">T+48</span><span class="stamp">T+72 · handover</span></div>
+      <ul class="rules" style="margin-top:24px"><li>The 72-hour ruler is a halftone ramp: one dot per hour, day boundaries in pink. It shows real sprint stages, never a fake countdown.</li><li>Captures print as duotones: a grayscale proof multiplied into a tint. The full-colour print fades in on hover.</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Components</h2>
+    <div class="grid g2" style="align-items:start">
+      <div class="grid" style="gap:22px; justify-items:start">
+        <span class="cta" style="font-size:17px"><span class="face">Book a 30-minute call <span data-arrow></span></span></span>
+        <span class="cta line" style="font-size:17px"><span class="face">Book a 30-minute call <span data-arrow></span></span></span>
+        <div class="chips"><span class="chip on">SaaS web app <small>30H</small></span><span class="chip">AI tool <small>30H</small></span><span class="chip">Payments <small>8H</small></span></div>
+        <p class="spec">One CTA label everywhere. 6px corners, never a pill. The face sits on a green plate and presses into it on hover.</p>
+      </div>
+      <div class="sheet">
+        <div class="sheet-head"><span class="spec" style="color:var(--ink)">Order slip · draft</span><span class="spec">Fixed in writing before you pay</span></div>
+        <div class="inner"><p class="numeral" style="font-size:72px"><span>$1,500–2,000</span></p><ul class="rules" style="margin-top:18px;font-size:15px"><li>The MVP, built and deployed to production</li><li>The repo, infrastructure and keys, transferred to you</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Motion</h2>
+    <ul class="rules"><li>Print, not flow. Stamps land with a small thud; pages lift and straighten; numbers drop into their cells.</li><li>Only transform and opacity animate, so the layout never shifts. The hero paints on the first frame.</li><li>prefers-reduced-motion: everything lands in its final state at once.</li></ul>
+  </section>
+
+  <section>
+    <h2>Voice</h2>
+    <div class="grid g2">
+      <ul class="rules"><li>Plain and specific: hours, prices, what's handed over.</li><li>Every number is real: build times, capacity (two to four sprints a month), the price range.</li><li>First person is the operator, Asuma. Never a pretend team.</li></ul>
+      <ul class="rules no"><li>No em dashes. No "unlock", "elevate", "seamless", "leverage".</li><li>No invented testimonials, logos, metrics or scarcity.</li><li>Never: gradients, glows, glass, blobs, pill buttons, doubled or misregistered type, film grain, blue, emoji, stock icons.</li></ul>
+    </div>
+  </section>
+</div>
+</body>
+</html>

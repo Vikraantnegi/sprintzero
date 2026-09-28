@@ -1,25 +1,26 @@
-import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import { Anybody, DM_Mono } from "next/font/google";
 
-// Fraunces variable + opsz axis (weight range 300–700 via variable font).
-// next/font: axes require weight nonexistent or "variable" — not a fixed array.
-export const fontDisplay = Fraunces({
-  variable: "--font-display",
+/**
+ * Riso Press type (brand/tokens.json → font). Anybody carries a width axis
+ * from 50 to 150: wide and heavy for headlines, condensed for numerals, normal
+ * for reading. DM Mono does issue numbers, stamps and labels.
+ *
+ * Both faces are "optional": used if they arrive within ~100ms (they're
+ * preloaded, so usually), otherwise the fallback stays for that view and
+ * nothing swaps. A swap re-wraps the wide headlines, which moves everything
+ * under them, and no fallback can match a width axis on every platform.
+ * Upright only: no italic is set anywhere, so it isn't shipped.
+ */
+export const fontDisplay = Anybody({
+  variable: "--ff-display",
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-  display: "swap",
+  axes: ["wdth"],
+  display: "optional",
 });
 
-export const fontBody = Inter({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-export const fontMono = JetBrains_Mono({
-  variable: "--font-mono",
+export const fontMono = DM_Mono({
+  variable: "--ff-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
-  display: "swap",
+  display: "optional",
 });

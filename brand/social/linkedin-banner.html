@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../shared/brand.css">
+<script src="../shared/marks.js"></script>
+<script src="../shared/brand.js" defer></script>
+<title>SprintZero · LinkedIn banner</title>
+<style>
+  /* The profile photo covers the left: copy starts at x=560. */
+  .artboard { padding: 44px 64px 34px 560px; display: flex; flex-direction: column; justify-content: space-between; }
+  .screen { position: absolute; left: 0; top: 0; bottom: 0; width: 560px; z-index: -1; opacity: .7; -webkit-mask-image: linear-gradient(to right, #000 30%, transparent); mask-image: linear-gradient(to right, #000 30%, transparent); }
+  h1 { font-size: 60px; }
+  [data-dots] { --dh: 9px; margin-bottom: 10px; }
+  .row { display: flex; justify-content: space-between; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="artboard" data-w="1584" data-h="396">
+  <div class="ht-pink screen"></div>
+  <p class="stamp dot" style="font-size:13px">SprintZero Studios · 72-hour MVP studio</p>
+  <h1 class="display"><span data-text><span class="line">Clock starts Friday.</span><span class="line">Live by Monday.</span></span></h1>
+  <div><div data-dots></div><div class="row"><span class="stamp">Fixed scope · from $1,500</span><span class="stamp">sprint0.trymurmur.studio</span></div></div>
+</div>
+</body>
+</html>

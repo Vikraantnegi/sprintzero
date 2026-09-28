@@ -1,0 +1,141 @@
+"use client";
+
+import Cal, { getCalApi } from "@calcom/embed-react";
+import { useEffect, useState } from "react";
+import tokens from "@brand/tokens.json";
+import { identify, track } from "@/lib/analytics";
+import { CAL_LINK } from "@/lib/booking";
+import { cn } from "@/lib/cn";
+import { describe, KINDS } from "@/lib/scope";
+import { useScopeParam } from "./useScopeParam";
+
+const NAMESPACE = "book";
+type Theme = "light" | "dark";
+
+/** Cal's CSS variables from our tokens, per edition. */
+function calVars(edition: Theme) {
+  const c = tokens.color[edition];
+  return {
+    "cal-brand": c.pink.$value,
+    "cal-brand-emphasis": c.green.$value,
+    "cal-brand-text": c["on-ink"].$value,
+    "cal-bg": c.surface.$value,
+    "cal-bg-emphasis": c["bg-2"].$value,
+    "cal-bg-subtle": c.bg.$value,
+    "cal-bg-muted": c.bg.$value,
+    "cal-text": c.ink.$value,
+    "cal-text-emphasis": c.ink.$value,
+    "cal-text-subtle": c["ink-2"].$value,
+    "cal-text-muted": c["ink-3"].$value,
+    "cal-border": c["rule-strong"].$value,
+    "cal-border-subtle": c.rule.$value,
+    "cal-border-booker": "transparent",
+    "cal-border-booker-width": "0px",
+    "cal-radius": "6px",
+    "cal-radius-md": "6px",
+  };
+}
+
+const currentTheme = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+
+/** Cal booking-question identifiers (read from the live form). */
+const FIELD_SHIPPED = "What-do-you-want-shipped";
+const FIELD_TITLE = "title";
+
+/**
+ * The heavy part of /book, loaded only after SchedulerPanel's gate.
+ * Follows the page's day/night theme, pre-fills the booking form from the
+ * scope builder, and reports scheduler_loaded and discovery_call_booked.
+ * Cal stays hidden until it says it's ready: its own spinner moves as the
+ * iframe settles, so ours holds the place instead (same spot as the gate's).
+ */
+export function CalSchedulerEmbed() {
+  const [theme, setTheme] = useState<Theme>(currentTheme);
+  const [ready, setReady] = useState(false);
+  const scope = useScopeParam();
+  // Prefill the booking form with the scope builder's result, if one came along.
+  const prefill: Record<string, string> = scope
+    ? {
+        [FIELD_SHIPPED]: describe(scope),
+        [FIELD_TITLE]: `72-hour sprint: ${KINDS.find((k) => k.id === scope.kind)?.label ?? "MVP"}`,
+      }
+    : {};
+
+  // If Cal never says it's ready, show whatever it has after 20s (the Cal.com link is up top too).
+  useEffect(() => {
+    const t = window.setTimeout(() => setReady(true), 20000);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    const mo = new MutationObserver(() => setTheme(currentTheme()));
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => mo.disconnect();
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    let off: (() => void) | undefined;
+
+    (async () => {
+      const cal = await getCalApi({ namespace: NAMESPACE });
+      if (cancelled) return;
+
+      cal("ui", {
+        theme,
+        hideEventTypeDetails: false,
+        styles: { branding: { brandColor: tokens.color[theme].pink.$value } },
+        cssVarsPerTheme: { light: calVars("light"), dark: calVars("dark") },
+      });
+
+      const onReady = () => {
+        setReady(true);
+        track.schedulerLoaded();
+      };
+      const onBooked = (e: {
+        detail: { data: { uid?: string; startTime?: string; endTime?: string; eventTypeId?: number | null; status?: string } };
+      }) => {
+        const d = e.detail.data;
+        if (d.uid) identify(d.uid);
+        track.callBooked({
+          booking_uid: d.uid,
+          start_time: d.startTime,
+          end_time: d.endTime,
+          event_type_id: d.eventTypeId ?? undefined,
+          status: d.status,
+        });
+      };
+
+      cal("on", { action: "linkReady", callback: onReady });
+      cal("on", { action: "bookingSuccessfulV2", callback: onBooked });
+      off = () => {
+        cal("off", { action: "linkReady", callback: onReady });
+        cal("off", { action: "bookingSuccessfulV2", callback: onBooked });
+      };
+    })();
+
+    return () => {
+      cancelled = true;
+      off?.();
+    };
+  }, [theme]);
+
+  return (
+    <div className="relative min-h-[600px]">
+      {/* A fixed box at the top, like the gate's: Cal growing underneath can't move the label. */}
+      {ready ? null : (
+        <div className="absolute inset-x-0 top-0 flex h-[600px] items-center justify-center" aria-busy="true">
+          <p className="t-stamp-s text-ink-3">Loading the calendar</p>
+        </div>
+      )}
+      <div className={cn("transition-opacity duration-[var(--base)]", ready ? "opacity-100" : "invisible opacity-0")}>
+        <Cal
+          namespace={NAMESPACE}
+          calLink={CAL_LINK}
+          config={{ theme, layout: "month_view", ...prefill }}
+          style={{ width: "100%", height: "100%", overflow: "auto" }}
+        />
+      </div>
+    </div>
+  );
+}

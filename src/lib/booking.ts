@@ -1,27 +1,24 @@
-/**
- * Booking page config — edit copy and Cal link here.
- *
- * TODO: Replace CAL_LINK with the real Cal.com username/event slug
- * (e.g. "your-username/discovery") once the event exists.
- */
-export const CAL_LINK = "sprintzero/discovery";
+import { PRICE } from "@/lib/site";
 
+/** Cal.com event (30 minutes). The event itself is configured in Cal. */
+export const CAL_LINK = "sprintzero/discovery";
 export const CAL_URL = `https://cal.com/${CAL_LINK}`;
 
-export const bookingCopy = {
-  sectionNumber: "08",
-  sectionName: "BOOK A SPRINT",
-  headlineLine1: "Book the call.",
-  headlineLine2: "Start the clock.",
-  body: "A 30-minute discovery call. You bring the idea; we scope the sprint and confirm the 72-hour window. No pressure, no obligation: if it's not a fit, you'll know on the call.",
+export const booking = {
+  stamp: "Book",
+  title: "Book a 30-minute call.",
+  body: "Pick a time. You'll talk to the person who would build it, and leave knowing whether your idea fits 72 hours and what it would cost.",
   covers: [
-    "What you want shipped, and whether 72 hours is realistic for it",
-    "The fixed scope and the $1,500 floor",
-    "How handoff works: repo, keys, brand kit",
-    "When the next sprint window opens",
+    "What you want shipped, and whether it fits 72 hours",
+    "What's in scope and what isn't",
+    `The price, somewhere in the ${PRICE.label} range`,
+    "The next open start slot",
   ],
-  /** Quiet logistics — real facts, not filler. Soft confirm (no hard SLA). */
-  metaLines: ["30 min · Google Meet · We confirm by email"],
-  whatHappensNext:
-    "You book → you get a Meet link → we scope the sprint on the call.",
+  bring:
+    "An idea is enough. A PRD, designs or a Jira board help if you have them. Nothing to prepare beyond that.",
+  after: [
+    "Scope and price arrive in writing",
+    "You pay 50% against an invoice",
+    "The clock starts on the slot you pick",
+  ],
 } as const;

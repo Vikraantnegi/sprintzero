@@ -1,0 +1,239 @@
+/*
+ * SprintZero brand templates (Riso Press): shared styles. Tokens come from
+ * tokens.css (generated from tokens.json); fonts load from Google Fonts at
+ * render time. Mirrors the site's riso utilities in src/app/globals.css.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&family=DM+Mono:wght@400;500&display=block");
+@import url("./tokens.css");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--family-display);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* One artboard per template, sized by ?w=&h= (brand.js sets --w/--h). */
+.artboard {
+  position: relative;
+  isolation: isolate;
+  width: var(--w, 1200px);
+  height: var(--h, 630px);
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* The pink band: fluorescent pink paper, riso black text, a green plate that
+   multiplies in either edition (same as the site's closing band). */
+.artboard.band {
+  background: var(--pink);
+  color: #19171a;
+  --ink: #19171a;
+  --ink-2: #19171a;
+  --ink-3: rgba(25, 23, 26, 0.72);
+  --rule-strong: rgba(25, 23, 26, 0.5);
+  --band-plate: #00a95c;
+}
+
+/* ---------- Type ---------- */
+
+.display {
+  font-weight: 900;
+  font-stretch: 120%;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+.display .line {
+  display: block;
+}
+.numeral {
+  font-weight: 900;
+  font-stretch: 62%;
+  letter-spacing: -0.02em;
+  line-height: 0.86;
+  font-variant-numeric: tabular-nums;
+}
+.body {
+  font-weight: 400;
+  font-stretch: 100%;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.stamp {
+  font-family: var(--family-mono);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.stamp.dot::before {
+  content: "";
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin-right: 0.8em;
+  border-radius: 50%;
+  background: var(--pink);
+  vertical-align: 0.02em;
+}
+.band .stamp.dot::before {
+  background: #19171a;
+}
+
+/* ---------- Print ---------- */
+
+/* Halftone screens: real dots, never a gradient wash. */
+.ht-pink {
+  background-image: radial-gradient(var(--pink) 32%, transparent 34%);
+  background-size: 9px 9px;
+}
+.ht-green {
+  background-image: radial-gradient(var(--green) 32%, transparent 34%);
+  background-size: 9px 9px;
+}
+.band .ht-green {
+  background-image: radial-gradient(var(--band-plate) 34%, transparent 36%);
+  background-size: 14px 14px;
+  mix-blend-mode: multiply;
+}
+.fade-left {
+  -webkit-mask-image: linear-gradient(to left, #000 20%, transparent);
+  mask-image: linear-gradient(to left, #000 20%, transparent);
+}
+
+/* ---------- The mark and wordmark ---------- */
+
+[data-mark] {
+  display: inline-block;
+}
+[data-mark] svg {
+  display: block;
+  height: 100%;
+  width: auto;
+  overflow: visible;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  line-height: 1;
+}
+.wordmark [data-mark] {
+  height: 1.15em;
+}
+.wordmark .word {
+  font-weight: 900;
+  font-stretch: 138%;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+/* On the pink band the zero prints in riso black. */
+.band [data-mark="zero"] {
+  --pink: #19171a;
+}
+.wordmark .studios {
+  font-family: var(--family-mono);
+  font-size: 0.4em;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-top: 0.15em;
+}
+
+/* ---------- Components ---------- */
+
+/* The printed CTA: the face sits on a green plate, 6px corners, never a pill. */
+.cta {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  border-radius: var(--radius-print);
+}
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--green);
+  transform: translate(0.25em, 0.25em);
+  z-index: -1;
+}
+.cta .face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4em;
+  border-radius: inherit;
+  background: var(--pink);
+  color: var(--on-ink);
+  font-weight: 800;
+  font-stretch: 110%;
+  letter-spacing: -0.01em;
+  padding: 0.95em 1.2em;
+  line-height: 1;
+}
+.cta.line .face {
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.cta.inverse .face,
+.band .cta .face {
+  background: #19171a;
+  color: #fff;
+}
+.cta svg {
+  width: 1.05em;
+  height: 1.05em;
+}
+
+/* A rubber stamp: mono, boxed, crooked. */
+.rubber {
+  display: inline-block;
+  font-family: var(--family-mono);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pink-text);
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  padding: 0.35em 0.6em;
+  transform: rotate(-6deg);
+}
+
+.rule {
+  border-top: 2px solid var(--ink);
+}
+
+/* The 72-hour dot ruler: brand.js fills [data-dots] with 72 dots on a halftone
+   ramp (small at T+00, full at T+72); the start and the day boundaries print pink. */
+[data-dots] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--dh, 14px);
+}
+[data-dots] i {
+  display: block;
+  flex: none;
+  width: calc(var(--dh, 14px) * var(--s));
+  height: calc(var(--dh, 14px) * var(--s));
+  border-radius: 50%;
+  background: var(--green);
+}
+[data-dots] i.day {
+  background: var(--pink);
+}
+.band [data-dots] i {
+  background: #19171a;
+}
