@@ -29,8 +29,13 @@ export type CtaLocation =
   | "not_found"
   | (string & {});
 
+/**
+ * Loaded, and not opted out. With Do-Not-Track on, respect_dnt opts PostHog out
+ * but it still reports itself loaded, so check both: nothing is captured and
+ * no first-touch cookie is set for those visitors.
+ */
 function ready(): boolean {
-  return typeof window !== "undefined" && posthog.__loaded === true;
+  return typeof window !== "undefined" && posthog.__loaded === true && !posthog.has_opted_out_capturing();
 }
 
 export function capture(event: string, properties?: Props): void {

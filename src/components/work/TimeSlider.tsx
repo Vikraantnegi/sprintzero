@@ -23,10 +23,10 @@ export function TimeSlider({
   const nearest = Math.round(pos);
 
   return (
-    <figure className="border border-rule-strong bg-surface">
-      <figcaption className="flex items-center justify-between gap-4 border-b border-rule-strong px-4 py-2.5">
+    <figure className="overflow-hidden rounded-[var(--radius-print)] border-2 border-ink bg-bg">
+      <figcaption className="flex items-center justify-between gap-4 border-b-2 border-ink px-4 py-2.5">
         <span className="t-stamp-s text-ink-2">{caption}</span>
-        <span className="t-stamp-s w-[8.5rem] text-right text-signal-text">{stops[nearest].label}</span>
+        <span className="t-stamp-s w-[8.5rem] text-right text-pink-text">{stops[nearest].label}</span>
       </figcaption>
       <div className="relative aspect-[16/9] overflow-hidden bg-bg-2">
         {stops.map((s, i) => (

@@ -34,7 +34,7 @@ export default function ContactPage() {
 
       <div className="mt-16 flex flex-col gap-14">
         <Block title="Email">
-          <a href={`mailto:${CONTACT_EMAIL}`} className={`t-display-m break-all text-ink hover:text-signal-text ${underline}`}>
+          <a href={`mailto:${CONTACT_EMAIL}`} className={`t-display-m break-all text-ink hover:text-pink-text ${underline}`}>
             {CONTACT_EMAIL}
           </a>
         </Block>

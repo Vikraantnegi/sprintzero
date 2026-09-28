@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Cta } from "@/components/site/Cta";
-import { SplitFlap } from "@/components/site/SplitFlap";
+import { Readout } from "@/components/brand/Readout";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import {
@@ -10,6 +10,7 @@ import {
   DEFAULT_SCOPE,
   encodeScope,
   FEATURES,
+  HOURLY,
   KINDS,
   PLANS,
   quote,
@@ -17,19 +18,20 @@ import {
   type Choice,
   type Scope,
 } from "@/lib/scope";
-import { BOOK_PATH } from "@/lib/site";
+import { BOOK_PATH, inr, PRICE } from "@/lib/site";
 
+/** How each block prints on the clock: a green halftone, solid green, pink, and ink for the ship block. */
 const TONE: Record<Block["tone"], string> = {
-  plan: "bg-ink-3",
-  core: "bg-ink",
-  feature: "bg-ink-2",
-  ship: "bg-signal",
+  plan: "halftone-green bg-tint-green",
+  core: "bg-green",
+  feature: "bg-pink",
+  ship: "bg-ink",
 };
 
 const VERDICT = {
   room: "Fits one sprint, with room to spare.",
   full: "Fills one sprint. Priced at the top of the range.",
-  over: "More than one sprint. On the call we cut it to fit, or plan a second sprint.",
+  over: "On the call we cut it to fit, or plan a second sprint.",
 } as const;
 
 function Chip({
@@ -51,8 +53,8 @@ function Chip({
       onClick={onClick}
       title={choice.note}
       className={cn(
-        "group inline-flex h-10 items-center gap-2.5 border px-3.5 text-left transition-[background-color,color,border-color,transform] duration-[var(--fast)] ease-snap active:scale-[0.97]",
-        on ? "border-ink bg-ink text-bg" : "border-rule-strong text-ink hover:border-ink",
+        "group inline-flex h-10 items-center gap-2.5 rounded-[var(--radius-print)] border-2 border-ink px-3.5 text-left transition-[background-color,color,transform] duration-[var(--fast)] ease-snap active:scale-[0.96]",
+        on ? "bg-pink text-on-ink" : "bg-bg text-ink hover:bg-tint-pink",
       )}
     >
       <span
@@ -60,11 +62,11 @@ function Chip({
         className={cn(
           "size-2 shrink-0 transition-transform duration-[var(--fast)]",
           role === "radio" ? "rounded-full" : "",
-          on ? "scale-100 bg-signal" : "scale-75 border border-ink-3",
+          on ? "scale-100 bg-ink" : "scale-75 border-2 border-ink-3",
         )}
       />
-      <span className="t-small font-[560]">{choice.label}</span>
-      <span className={cn("t-stamp-s", on ? "text-bg/70" : "text-ink-3")}>{choice.hours ? `${choice.hours}h` : "0h"}</span>
+      <span className="t-small font-[650]">{choice.label}</span>
+      <span className={cn("t-stamp-s", on ? "text-on-ink" : "text-ink-3")}>{choice.hours ? `${choice.hours}h` : "0h"}</span>
     </button>
   );
 }
@@ -72,7 +74,7 @@ function Chip({
 /**
  * "Fill the 72 hours": choose what has to work on day three, watch it lay out
  * on the clock, get the price. The result rides into /book (and Cal's form)
- * as ?scope=. Blocks move with transform only; readouts are split-flaps.
+ * as ?scope=. Blocks move with transform only; readouts re-register like ink.
  */
 export function ScopeBuilder() {
   const [scope, setScope] = useState<Scope>(DEFAULT_SCOPE);
@@ -88,8 +90,8 @@ export function ScopeBuilder() {
   };
 
   const domain = Math.max(CLOCK, q.hours);
-  // Same shape as "$1,500" so the board never changes width; blanked when it doesn't fit one sprint.
-  const priceText = q.price ? `$${q.price.toLocaleString("en-US")}` : "$–,–––";
+  // Past 72 hours this is an estimate; it keeps the "$1,500" shape, so the board never changes width.
+  const priceText = `$${q.estimate.toLocaleString("en-US")}`;
   const hoursText = String(Math.min(q.hours, 999)).padStart(2, "0");
   const href = `${BOOK_PATH}?scope=${encodeURIComponent(encodeScope(scope))}`;
 
@@ -97,17 +99,18 @@ export function ScopeBuilder() {
     <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
       {/* Phones: the readouts ride under the header while choosing (the sheet is further down). */}
       <div
-        className="sticky top-[var(--header)] z-10 -mx-[var(--gutter)] border-y border-rule-strong bg-bg px-[var(--gutter)] py-3 lg:hidden"
+        className="sticky top-[var(--header)] z-10 -mx-[var(--gutter)] border-y-2 border-ink bg-bg px-[var(--gutter)] py-3 lg:hidden"
         aria-hidden
       >
         <div className="flex items-baseline justify-between">
-          {/* Numeral cut (width 68): the split-flap cells are sized for it. */}
+          {/* Numeral cut (width 68): the ink cells are sized for it. */}
           <p className="t-display-m text-ink tabular-nums [font-stretch:68%]">
-            <SplitFlap value={hoursText} />
+            <Readout value={hoursText} />
             <span className="t-stamp-s ml-1.5 text-ink-3">/{CLOCK}h</span>
           </p>
           <p className="t-display-m text-ink tabular-nums [font-stretch:68%]">
-            <SplitFlap value={priceText} />
+            {q.price ? null : <span className="t-stamp-s mr-1.5 text-ink-3">est.</span>}
+            <Readout value={priceText} />
           </p>
         </div>
         <div className="relative mt-2 h-1.5 overflow-hidden bg-bg-2">
@@ -168,125 +171,133 @@ export function ScopeBuilder() {
       </div>
 
       {/* The sheet */}
-      <div className="border border-rule-strong bg-surface lg:col-span-7">
-        <div className="flex items-center justify-between border-b border-rule-strong px-5 py-3 md:px-7">
-          <p className="t-stamp-s text-ink-3">Scope sheet · draft</p>
-          <p className="t-stamp-s text-ink-3">Fixed in writing before you pay</p>
-        </div>
-
-        <div className="px-5 pb-7 pt-6 md:px-7">
-          {/* Readouts: fixed cells, so changing numbers never move anything. */}
-          <div className="grid grid-cols-2 gap-6">
-            <div>
-              <p className="t-stamp-s text-ink-3">On the clock</p>
-              <p className="t-numeral mt-1 text-ink">
-                <SplitFlap value={hoursText} label={`${q.hours} of ${CLOCK} hours`} />
-                <span className="t-display-m ml-1 text-ink-3">/{CLOCK}h</span>
-              </p>
-            </div>
-            <div>
-              <p className="t-stamp-s text-ink-3">Price</p>
-              <p className="t-numeral mt-1 text-ink">
-                <SplitFlap value={priceText} label={q.price ? `${priceText} for one sprint` : "More than one sprint"} />
-              </p>
-            </div>
+      {/* The order slip, on a pink plate out of register. */}
+      <div className="relative isolate lg:col-span-7">
+        <div aria-hidden className="absolute inset-0 -z-10 translate-x-2 translate-y-2 rounded-[var(--radius-print)] bg-tint-pink" />
+        <div className="rounded-[var(--radius-print)] border-2 border-ink bg-bg">
+          <div className="flex items-center justify-between border-b-2 border-ink px-5 py-3 md:px-7">
+            <p className="t-stamp-s text-ink">Order slip · draft</p>
+            <p className="t-stamp-s text-ink-3">Fixed in writing before you pay</p>
           </div>
 
-          {/*
-            The clock: 72 ticks over a track of blocks laid out with transform only.
-            Past 72 hours the whole track rescales to the estimate, T+72 stays marked,
-            and everything after it is hatched.
-          */}
-          <div className="mt-8" aria-hidden>
-            <div
-              className="flex h-3 origin-left items-end justify-between transition-transform duration-[var(--slow)] ease-settle"
-              style={{ transform: `scaleX(${CLOCK / domain})` }}
-            >
-              {Array.from({ length: CLOCK + 1 }, (_, h) => (
-                <span
-                  key={h}
-                  className={cn("w-px bg-rule-strong", h % 24 === 0 ? "h-3 bg-ink" : h % 6 === 0 ? "h-2" : "h-1")}
-                />
-              ))}
+          <div className="px-5 pb-7 pt-6 md:px-7">
+            {/* Readouts: fixed cells, so changing numbers never move anything. */}
+            <div className="grid grid-cols-2 gap-6">
+              <div>
+                <p className="t-stamp-s text-ink-3">On the clock</p>
+                <p className="t-numeral mt-1 text-ink">
+                  <Readout value={hoursText} label={`${q.hours} of ${CLOCK} hours`} />
+                  <span className="t-display-m ml-1 text-ink-3">/{CLOCK}h</span>
+                </p>
+              </div>
+              <div>
+                <p className="t-stamp-s text-ink-3">{q.price ? "Price" : "Estimate"}</p>
+                <p className="t-numeral mt-1 text-ink">
+                  <Readout value={priceText} label={q.price ? `${priceText} for one sprint` : `About ${priceText}, an estimate`} />
+                </p>
+                <p className="t-stamp-s mt-1.5 h-[1.3em] text-ink-3">{q.price ? `${inr(q.price)} in INR` : `≈ ${inr(q.estimate)} in INR`}</p>
+              </div>
             </div>
-            <div className="relative mt-1 h-9 overflow-hidden bg-bg-2 [container-type:inline-size]">
-              {q.blocks.map((b) => (
+
+            {/*
+              The clock: 72 ticks over a track of blocks laid out with transform only.
+              Past 72 hours the whole track rescales to the estimate, T+72 stays marked,
+              and everything after it is hatched.
+            */}
+            <div className="mt-8" aria-hidden>
+              <div
+                className="flex h-3 origin-left items-end justify-between transition-transform duration-[var(--slow)] ease-settle"
+                style={{ transform: `scaleX(${CLOCK / domain})` }}
+              >
+                {Array.from({ length: CLOCK + 1 }, (_, h) => (
+                  <span
+                    key={h}
+                    className={cn("w-px bg-rule-strong", h % 24 === 0 ? "h-3 bg-ink" : h % 6 === 0 ? "h-2" : "h-1")}
+                  />
+                ))}
+              </div>
+              <div className="relative mt-1 h-9 overflow-hidden rounded-[3px] border-2 border-ink bg-bg-2 [container-type:inline-size]">
+                {q.blocks.map((b) => (
+                  <span
+                    key={b.id}
+                    className={cn(
+                      "absolute inset-y-0 left-0 w-full origin-left border-r-2 border-bg transition-transform duration-[var(--slow)] ease-settle",
+                      TONE[b.tone],
+                    )}
+                    style={{ transform: `translateX(${(b.start / domain) * 100}%) scaleX(${b.hours / domain})` }}
+                  />
+                ))}
                 <span
-                  key={b.id}
-                  className={cn(
-                    "absolute inset-y-0 left-0 w-full origin-left border-r border-surface transition-transform duration-[var(--slow)] ease-settle",
-                    TONE[b.tone],
-                  )}
-                  style={{ transform: `translateX(${(b.start / domain) * 100}%) scaleX(${b.hours / domain})` }}
-                />
-              ))}
-              <span
-                className="hatch absolute inset-y-0 left-0 w-full origin-left transition-[transform,opacity] duration-[var(--slow)] ease-settle"
-                style={{
-                  opacity: q.over ? 1 : 0,
-                  transform: `translateX(${(CLOCK / domain) * 100}%) scaleX(${(domain - CLOCK) / domain || 0.001})`,
-                }}
-              />
-              <span
-                className="absolute inset-y-[-4px] left-0 w-[2px] bg-ink transition-[transform,opacity] duration-[var(--slow)] ease-settle"
-                style={{ opacity: q.over ? 1 : 0, transform: `translateX(calc(${(CLOCK / domain) * 100}cqw - 1px))` }}
-              />
-            </div>
-            <div className="relative mt-2 h-4 [container-type:inline-size]">
-              {[0, 24, 48, 72].map((h) => (
-                <span
-                  key={h}
-                  className={cn(
-                    "t-stamp-s absolute top-0 whitespace-nowrap transition-transform duration-[var(--slow)] ease-settle",
-                    h === 0 ? "text-signal-text" : h === CLOCK && q.over ? "text-ink" : "text-ink-3",
-                  )}
+                  className="hatch absolute inset-y-0 left-0 w-full origin-left transition-[transform,opacity] duration-[var(--slow)] ease-settle"
                   style={{
-                    left: 0,
-                    transform: `translateX(calc(${(h / domain) * 100}cqw - ${h === 0 ? 0 : h === CLOCK && !q.over ? 100 : 50}%))`,
+                    opacity: q.over ? 1 : 0,
+                    transform: `translateX(${(CLOCK / domain) * 100}%) scaleX(${(domain - CLOCK) / domain || 0.001})`,
                   }}
-                >
-                  T+{String(h).padStart(2, "0")}
-                </span>
-              ))}
+                />
+                <span
+                  className="absolute inset-y-[-4px] left-0 w-[2px] bg-ink transition-[transform,opacity] duration-[var(--slow)] ease-settle"
+                  style={{ opacity: q.over ? 1 : 0, transform: `translateX(calc(${(CLOCK / domain) * 100}cqw - 1px))` }}
+                />
+              </div>
+              <div className="relative mt-2 h-4 [container-type:inline-size]">
+                {[0, 24, 48, 72].map((h) => (
+                  <span
+                    key={h}
+                    className={cn(
+                      "t-stamp-s absolute top-0 whitespace-nowrap transition-transform duration-[var(--slow)] ease-settle",
+                      h === 0 ? "text-pink-text" : h === CLOCK && q.over ? "text-ink" : "text-ink-3",
+                    )}
+                    style={{
+                      left: 0,
+                      transform: `translateX(calc(${(h / domain) * 100}cqw - ${h === 0 ? 0 : h === CLOCK && !q.over ? 100 : 50}%))`,
+                    }}
+                  >
+                    T+{String(h).padStart(2, "0")}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
 
-          <p className="t-body mt-6 min-h-[3.2em] font-[560] text-ink" aria-live="polite">
-            {q.over ? `Over by ${q.over} hours. ` : null}
-            {VERDICT[q.verdict]}
-          </p>
+            <p className="t-body mt-6 min-h-[3.2em] font-[560] text-ink" aria-live="polite">
+              {q.over
+                ? `Over by ${q.over} hours. Estimate: $${PRICE.max.toLocaleString("en-US")} for the sprint + ${q.over}h at $${HOURLY}/h. `
+                : null}
+              {VERDICT[q.verdict]}
+            </p>
 
-          <ul className="mt-4 border-t border-rule">
-            {q.blocks.map((b) => (
-              <li key={b.id} className="t-small flex items-center justify-between gap-4 border-b border-rule py-2">
-                <span className="flex items-center gap-3 text-ink-2">
-                  <span aria-hidden className={cn("h-2.5 w-4 shrink-0", TONE[b.tone])} />
-                  {b.label}
-                </span>
-                <span className="t-stamp-s text-ink-3">{b.hours}h</span>
-              </li>
-            ))}
-          </ul>
+            <ul className="mt-4 border-t border-rule">
+              {q.blocks.map((b) => (
+                <li key={b.id} className="t-small flex items-center justify-between gap-4 border-b border-rule py-2">
+                  <span className="flex items-center gap-3 text-ink-2">
+                    <span aria-hidden className={cn("h-2.5 w-4 shrink-0", TONE[b.tone])} />
+                    {b.label}
+                  </span>
+                  <span className="t-stamp-s text-ink-3">{b.hours}h</span>
+                </li>
+              ))}
+            </ul>
 
-          <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <Cta
-              location="scope"
-              size="lg"
-              full
-              href={href}
-              onBeforeNavigate={() =>
-                track.scopeCompleted({
-                  kind: scope.kind,
-                  features: scope.features.join(","),
-                  feature_count: scope.features.length,
-                  plan: scope.plan,
-                  hours: q.hours,
-                  price: q.price,
-                  verdict: q.verdict,
-                })
-              }
-            />
-            <p className="t-small max-w-[15rem] text-ink-3">Your choices go with you to the booking form.</p>
+            <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <Cta
+                location="scope"
+                size="lg"
+                full
+                href={href}
+                onBeforeNavigate={() =>
+                  track.scopeCompleted({
+                    kind: scope.kind,
+                    features: scope.features.join(","),
+                    feature_count: scope.features.length,
+                    plan: scope.plan,
+                    hours: q.hours,
+                    price: q.price,
+                    estimate: q.estimate,
+                    verdict: q.verdict,
+                  })
+                }
+              />
+              <p className="t-small max-w-[15rem] text-ink-3">Your choices go with you to the booking form.</p>
+            </div>
           </div>
         </div>
       </div>

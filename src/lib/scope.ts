@@ -1,9 +1,12 @@
 /**
  * The scope builder's rules: hours per choice and where the price lands.
  *
- * DRAFT (round 2): these hour estimates and thresholds are a proposal for the
- * operator to correct. Change them here and everything else follows: the
- * ruler, the price, the booking prefill and the analytics.
+ * Confirmed by the operator (28 September 2026): the hours per choice, the
+ * 8-hour ship block, the $1,500 / $2,000 split at 56 hours, and "more than one
+ * sprint" past 72 (the call decides: cut to fit or two sprints), shown with an
+ * estimate at the sprint's own hourly rate. Change them
+ * here and everything else follows: the ruler, the price, the booking prefill
+ * and the analytics.
  */
 import { PRICE } from "@/lib/site";
 
@@ -12,6 +15,8 @@ export const CLOCK = 72;
 export const SHIP_HOURS = 8;
 /** At or under this many hours, the sprint is priced at the floor. */
 export const FLOOR_UP_TO = 56;
+/** Past 72 hours, the estimate adds the extra hours at the sprint's own rate: $2,000 / 72h ≈ $28. */
+export const HOURLY = Math.round(PRICE.max / CLOCK);
 
 export type Choice = { id: string; label: string; hours: number; note?: string };
 
@@ -52,7 +57,10 @@ export type Quote = {
   hours: number;
   fits: boolean;
   over: number;
+  /** The fixed price when it fits one sprint; null past 72 hours. */
   price: number | null;
+  /** What to show: the price, or past 72 hours an estimate ($2,000 + extra hours × HOURLY, to the nearest $50). */
+  estimate: number;
   verdict: "room" | "full" | "over";
 };
 
@@ -78,7 +86,8 @@ export function quote(scope: Scope): Quote {
   const over = Math.max(0, hours - CLOCK);
   const verdict = hours <= FLOOR_UP_TO ? "room" : hours <= CLOCK ? "full" : "over";
   const price = verdict === "room" ? PRICE.min : verdict === "full" ? PRICE.max : null;
-  return { blocks, hours, fits: over === 0, over, price, verdict };
+  const estimate = price ?? Math.round((PRICE.max + over * HOURLY) / 50) * 50;
+  return { blocks, hours, fits: over === 0, over, price, estimate, verdict };
 }
 
 /** Plain-text scope for the booking form and the URL. */
@@ -86,7 +95,9 @@ export function describe(scope: Scope, q = quote(scope)) {
   const kind = KINDS.find((k) => k.id === scope.kind)?.label ?? scope.kind;
   const feats = FEATURES.filter((f) => scope.features.includes(f.id)).map((f) => f.label.toLowerCase());
   const plan = PLANS.find((p) => p.id === scope.plan)?.label ?? scope.plan;
-  const price = q.price ? `$${q.price.toLocaleString("en-US")}` : "more than one sprint";
+  const price = q.price
+    ? `$${q.price.toLocaleString("en-US")}`
+    : `about $${q.estimate.toLocaleString("en-US")} (more than one sprint: an estimate)`;
   return `${kind}${feats.length ? ` with ${feats.join(", ")}` : ""}. Starting from: ${plan.toLowerCase()}. Estimate: ${q.hours} of ${CLOCK} hours, ${price}. (From the scope builder on sprint0.trymurmur.studio)`;
 }
 

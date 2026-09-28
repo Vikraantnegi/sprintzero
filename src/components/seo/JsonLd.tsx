@@ -5,6 +5,7 @@ import {
   CONTACT_EMAIL,
   OPERATOR_LEGAL_NAME,
   PRICE,
+  PRICE_INR,
   SITE_NAME,
   SITE_URL,
 } from "@/lib/site";
@@ -55,21 +56,21 @@ export function ServiceJsonLd() {
           "One operator builds and deploys a working MVP in a fixed 72-hour sprint, from a bare idea or an existing plan. The code, infrastructure and keys are handed over, with 30 days of support.",
         provider: { "@id": ORG_ID },
         areaServed: { "@type": "Place", name: "Worldwide" },
-        offers: {
+        offers: [PRICE, PRICE_INR].map((p) => ({
           "@type": "Offer",
           url: `${SITE_URL}${BOOK_PATH}`,
-          priceCurrency: PRICE.currency,
-          price: PRICE.min,
+          priceCurrency: p.currency,
+          price: p.min,
           priceSpecification: {
             "@type": "PriceSpecification",
-            priceCurrency: PRICE.currency,
-            minPrice: PRICE.min,
-            maxPrice: PRICE.max,
+            priceCurrency: p.currency,
+            minPrice: p.min,
+            maxPrice: p.max,
           },
           availability: "https://schema.org/InStock",
           itemOffered: { "@type": "Service", name: "72-hour MVP sprint" },
           description: pricing.included.join("; "),
-        },
+        })),
       }}
     />
   );

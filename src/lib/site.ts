@@ -20,6 +20,16 @@ export const PRICE = {
   short: "from $1,500",
 } as const;
 
+/** INR is the USD price × 90 (the operator's rate), in Indian digit grouping. */
+export const INR_PER_USD = 90;
+export const inr = (usd: number) => `₹${(usd * INR_PER_USD).toLocaleString("en-IN")}`;
+export const PRICE_INR = {
+  currency: "INR",
+  min: PRICE.min * INR_PER_USD,
+  max: PRICE.max * INR_PER_USD,
+  label: `${inr(PRICE.min)} to ${inr(PRICE.max)}`,
+} as const;
+
 /** Real capacity, from the operator: two to three a month, four at most. */
 export const CAPACITY = "two to four sprints a month";
 

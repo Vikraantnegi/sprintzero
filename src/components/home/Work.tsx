@@ -1,28 +1,79 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { RisoImage } from "@/components/brand/RisoImage";
 import { Section } from "@/components/site/Section";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import { work } from "@/lib/content";
 import { buildHref, builds, workImage, type Build } from "@/lib/work";
 
-const coverCaption = (b: Build) => (b.cover.startsWith("foundation") ? "Foundation · Murmur run" : "Live");
+/** Each issue sits a little crooked on the wall; hover straightens it. */
+const TILT = [-1.4, 0.9, -0.7, 1.2, -1];
+
+function Issue({ b, i }: { b: Build; i: number }) {
+  const href = buildHref(b) ?? "#";
+  const external = !b.case;
+  const cover = workImage(b.id, b.cover);
+  const ink = i % 2 === 0 ? "pink" : "green";
+  const inner = (
+    <>
+      <div className="flex items-baseline justify-between gap-3 px-5 pt-4">
+        <p className="t-stamp text-ink">No. {String(i + 1).padStart(2, "0")}</p>
+        <p className="t-stamp-s text-ink-2">{b.kind}</p>
+      </div>
+      <div className="mx-5 mt-3 border-2 border-ink">
+        <RisoImage
+          image={cover}
+          alt={`${b.name}${b.cover.startsWith("foundation") ? ", from its Murmur foundation run" : ""}`}
+          sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 92vw"
+          ink={ink}
+          className="aspect-[4/3]"
+        />
+      </div>
+      <div className="relative px-5 pb-6 pt-5">
+        <h3 className="t-display-m">
+          {b.name}
+        </h3>
+        <p className="t-small mt-2 max-w-[34ch] text-ink-2">{b.what}</p>
+        <div className="mt-5 flex items-end justify-between">
+          <span
+            className="stamp-land t-stamp inline-block rounded-[var(--radius-print)] border-2 border-pink-text px-2.5 py-1 text-pink-text"
+            style={{ "--stamp-rot": `${i % 2 ? 3 : -4}deg` } as React.CSSProperties}
+          >
+            MVP in {b.time}
+          </span>
+          <span aria-hidden className="text-ink transition-transform duration-[var(--base)] ease-snap group-hover:translate-x-1">
+            <svg viewBox="0 0 16 16" className="size-5">
+              <path d={external ? "M4 12L12 4M6 4h6v6" : "M2 8h11M9 4l4 4-4 4"} fill="none" stroke="currentColor" strokeWidth="2" />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </>
+  );
+  const cls = cn(
+    "group block h-full border-2 border-ink transition-transform duration-[var(--slow)] ease-settle [transform:rotate(var(--tilt))] hover:[transform:translateY(-4px)] focus-visible:[transform:none]",
+    ink === "pink" ? "bg-tint-pink" : "bg-tint-green",
+  );
+  const style = { "--tilt": `${TILT[i % TILT.length]}deg` } as React.CSSProperties;
+  return external ? (
+    <a href={href} target="_blank" rel="noopener" className={cls} style={style} onClick={() => track.workLinkClicked(b.id, href)}>
+      {inner}
+    </a>
+  ) : (
+    <Link href={href} className={cls} style={style} onClick={() => track.workLinkClicked(b.id, href)}>
+      {inner}
+    </Link>
+  );
+}
 
 /**
- * Recent builds. Desktop: a ruled list beside a sticky preview frame that swaps
- * to the hovered or focused build (crossfade plus a short slide in the
- * direction you're moving; transform and opacity only). Mobile: each row
- * carries its own image. Rows open the case page, or the live product.
+ * Recent builds as a zine wall: each build is an issue with a riso-duotone
+ * cover (full colour on hover), its MVP time as a rubber stamp, and a
+ * slight tilt that straightens when you point at it. Transform and opacity only.
  */
 export function Work() {
-  const [active, setActive] = useState(0);
-  const focus = (i: number) => setActive(i);
-
-  const current = builds[active];
-
   return (
     <Section id="work" stamp={work.stamp}>
       <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
@@ -34,113 +85,19 @@ export function Work() {
         </p>
       </div>
 
-      <div className="mt-14 grid gap-8 lg:grid-cols-12">
-        <ol className="border-t border-rule-strong lg:col-span-7">
-          {builds.map((b, i) => {
-            const href = buildHref(b) ?? "#";
-            const external = !b.case;
-            const cover = workImage(b.id, b.cover);
-            const inner = (
-              <>
-                <div className="relative mb-5 aspect-[16/10] overflow-hidden border border-rule bg-bg-2 lg:hidden">
-                  <Image
-                    src={cover.src}
-                    alt={`${b.name}: ${coverCaption(b).toLowerCase()}`}
-                    fill
-                    sizes="(max-width: 1024px) 92vw, 1px"
-                    className="object-cover object-top"
-                  />
-                </div>
-                <div className="grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-4 gap-y-2 sm:grid-cols-[3rem_1fr_7rem_1.5rem]">
-                  <p className="t-stamp-s text-ink-3">{String(i + 1).padStart(2, "0")}</p>
-                  <div>
-                    <h3 className="t-display-m text-ink transition-transform duration-[var(--base)] ease-snap group-hover:translate-x-1">
-                      {b.name}
-                    </h3>
-                    <p className="t-small mt-2 max-w-md text-ink-2">{b.what}</p>
-                  </div>
-                  <p className="text-right sm:text-left">
-                    <span className="t-stamp-s block text-ink-3">MVP in</span>
-                    <span className="t-display-m text-ink [font-stretch:80%]">{b.time}</span>
-                  </p>
-                  <span
-                    aria-hidden
-                    className="hidden size-6 items-center justify-center self-center text-ink-3 transition-transform duration-[var(--base)] ease-snap group-hover:translate-x-1 group-hover:text-signal-text sm:flex"
-                  >
-                    <svg viewBox="0 0 16 16" className="size-4">
-                      <path
-                        d={external ? "M4 12L12 4M6 4h6v6" : "M2 8h11M9 4l4 4-4 4"}
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                      />
-                    </svg>
-                  </span>
-                </div>
-              </>
-            );
-            const rowClass = cn(
-              "group block border-b border-rule py-7 transition-colors duration-[var(--fast)] lg:px-3",
-              active === i ? "lg:bg-signal-wash" : "hover:bg-signal-wash",
-            );
-            return (
-              <li
-                key={b.id}
-                id={`work-${b.id}`}
-                data-reveal
-                style={{ "--reveal-i": i } as React.CSSProperties}
-                className="scroll-mt-[calc(var(--header)+24px)]"
-                onPointerEnter={() => focus(i)}
-                onFocusCapture={() => focus(i)}
-              >
-                {external ? (
-                  <a href={href} target="_blank" rel="noopener" className={rowClass} onClick={() => track.workLinkClicked(b.id, href)}>
-                    {inner}
-                  </a>
-                ) : (
-                  <Link href={href} className={rowClass} onClick={() => track.workLinkClicked(b.id, href)}>
-                    {inner}
-                  </Link>
-                )}
-              </li>
-            );
-          })}
-        </ol>
-
-        {/* The preview frame (desktop). All covers stacked; only the active one is opaque. */}
-        <div className="hidden lg:col-span-5 lg:block">
-          <figure className="sticky top-[calc(var(--header)+40px)] border border-rule-strong bg-surface" aria-hidden>
-            <figcaption className="flex items-center justify-between border-b border-rule-strong px-4 py-2.5">
-              <span className="t-stamp-s text-ink-2">{current.name}</span>
-              <span className="t-stamp-s text-ink-3">{coverCaption(current)}</span>
-            </figcaption>
-            <div className="relative aspect-[16/11] overflow-hidden bg-bg-2">
-              {builds.map((b, i) => {
-                const cover = workImage(b.id, b.cover);
-                const state = i === active ? "on" : "off";
-                return (
-                  <div
-                    key={b.id}
-                    className="absolute inset-0 transition-[opacity,transform] duration-[var(--slow)] ease-snap"
-                    style={{
-                      opacity: state === "on" ? 1 : 0,
-                      // Builds above the active one wait just above, builds below just below:
-                      // moving down the list, the new image rises into place; moving up, it drops.
-                      transform: state === "on" ? "translateY(0)" : `translateY(${i < active ? -14 : 14}px)`,
-                    }}
-                  >
-                    <Image src={cover.src} alt="" fill sizes="(min-width: 1024px) 34vw, 1px" className="object-cover object-top" />
-                  </div>
-                );
-              })}
-            </div>
-            <div className="flex items-center justify-between px-4 py-3">
-              <span className="t-stamp-s text-ink-3">{current.kind}</span>
-              <span className="t-stamp-s text-ink-2">MVP in {current.time}</span>
-            </div>
-          </figure>
-        </div>
-      </div>
+      <ol className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-12">
+        {builds.map((b, i) => (
+          <li
+            key={b.id}
+            id={`work-${b.id}`}
+            data-reveal
+            style={{ "--reveal-i": i % 3 } as React.CSSProperties}
+            className="scroll-mt-[calc(var(--header)+24px)]"
+          >
+            <Issue b={b} i={i} />
+          </li>
+        ))}
+      </ol>
     </Section>
   );
 }

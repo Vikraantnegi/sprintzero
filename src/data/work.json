@@ -168,13 +168,13 @@
       "id": "aawas-3d",
       "name": "Aawas 3D",
       "kind": "AI tool, in 3D",
-      "what": "An AI home-design and floor-plan tool: a plot and a family's brief in, a walkable 3D home out.",
+      "what": "A browser app where an Indian family speaks their plot and household into a walkable 3D house model they can argue with.",
       "time": "2 days",
       "status": "soon",
       "links": [],
       "cover": "foundation-brand-kit",
       "case": {
-        "summary": "Aawas is for first-time homeowners with a plot: talk through the family's brief and get a walkable 3D home model, with the design reasoning written down, before the first architect meeting. The foundation came from a Murmur run of the idea (named Aavaas there); the first working version took two days.",
+        "summary": "A browser-based app where an Indian family speaks their plot and household into a walkable 3D house model they can argue with. It's the step before the architect, and one that catalog pickers and menu-driven AI generators don't offer. The foundation came from a Murmur run of the idea (named Aavaas there); the first working version took two days.",
         "doesTitle": "What the foundation asked for",
         "does": [
           "A plain-language intake: plot, facing, road width, family and parking",

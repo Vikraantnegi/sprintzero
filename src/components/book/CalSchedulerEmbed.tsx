@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import tokens from "@brand/tokens.json";
 import { identify, track } from "@/lib/analytics";
 import { CAL_LINK } from "@/lib/booking";
+import { cn } from "@/lib/cn";
 import { describe, KINDS } from "@/lib/scope";
 import { useScopeParam } from "./useScopeParam";
 
@@ -15,9 +16,9 @@ type Theme = "light" | "dark";
 function calVars(edition: Theme) {
   const c = tokens.color[edition];
   return {
-    "cal-brand": c.signal.$value,
-    "cal-brand-emphasis": c.ink.$value,
-    "cal-brand-text": c["signal-ink"].$value,
+    "cal-brand": c.pink.$value,
+    "cal-brand-emphasis": c.green.$value,
+    "cal-brand-text": c["on-ink"].$value,
     "cal-bg": c.surface.$value,
     "cal-bg-emphasis": c["bg-2"].$value,
     "cal-bg-subtle": c.bg.$value,
@@ -30,8 +31,8 @@ function calVars(edition: Theme) {
     "cal-border-subtle": c.rule.$value,
     "cal-border-booker": "transparent",
     "cal-border-booker-width": "0px",
-    "cal-radius": "0px",
-    "cal-radius-md": "2px",
+    "cal-radius": "6px",
+    "cal-radius-md": "6px",
   };
 }
 
@@ -45,9 +46,12 @@ const FIELD_TITLE = "title";
  * The heavy part of /book, loaded only after SchedulerPanel's gate.
  * Follows the page's day/night theme, pre-fills the booking form from the
  * scope builder, and reports scheduler_loaded and discovery_call_booked.
+ * Cal stays hidden until it says it's ready: its own spinner moves as the
+ * iframe settles, so ours holds the place instead (same spot as the gate's).
  */
 export function CalSchedulerEmbed() {
   const [theme, setTheme] = useState<Theme>(currentTheme);
+  const [ready, setReady] = useState(false);
   const scope = useScopeParam();
   // Prefill the booking form with the scope builder's result, if one came along.
   const prefill: Record<string, string> = scope
@@ -56,6 +60,12 @@ export function CalSchedulerEmbed() {
         [FIELD_TITLE]: `72-hour sprint: ${KINDS.find((k) => k.id === scope.kind)?.label ?? "MVP"}`,
       }
     : {};
+
+  // If Cal never says it's ready, show whatever it has after 20s (the Cal.com link is up top too).
+  useEffect(() => {
+    const t = window.setTimeout(() => setReady(true), 20000);
+    return () => window.clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     const mo = new MutationObserver(() => setTheme(currentTheme()));
@@ -74,11 +84,14 @@ export function CalSchedulerEmbed() {
       cal("ui", {
         theme,
         hideEventTypeDetails: false,
-        styles: { branding: { brandColor: tokens.color[theme].signal.$value } },
+        styles: { branding: { brandColor: tokens.color[theme].pink.$value } },
         cssVarsPerTheme: { light: calVars("light"), dark: calVars("dark") },
       });
 
-      const onReady = () => track.schedulerLoaded();
+      const onReady = () => {
+        setReady(true);
+        track.schedulerLoaded();
+      };
       const onBooked = (e: {
         detail: { data: { uid?: string; startTime?: string; endTime?: string; eventTypeId?: number | null; status?: string } };
       }) => {
@@ -108,11 +121,21 @@ export function CalSchedulerEmbed() {
   }, [theme]);
 
   return (
-    <Cal
-      namespace={NAMESPACE}
-      calLink={CAL_LINK}
-      config={{ theme, layout: "month_view", ...prefill }}
-      style={{ width: "100%", height: "100%", overflow: "auto" }}
-    />
+    <div className="relative min-h-[600px]">
+      {/* A fixed box at the top, like the gate's: Cal growing underneath can't move the label. */}
+      {ready ? null : (
+        <div className="absolute inset-x-0 top-0 flex h-[600px] items-center justify-center" aria-busy="true">
+          <p className="t-stamp-s text-ink-3">Loading the calendar</p>
+        </div>
+      )}
+      <div className={cn("transition-opacity duration-[var(--base)]", ready ? "opacity-100" : "invisible opacity-0")}>
+        <Cal
+          namespace={NAMESPACE}
+          calLink={CAL_LINK}
+          config={{ theme, layout: "month_view", ...prefill }}
+          style={{ width: "100%", height: "100%", overflow: "auto" }}
+        />
+      </div>
+    </div>
   );
 }

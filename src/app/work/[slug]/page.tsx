@@ -53,8 +53,8 @@ function Figure({
 }) {
   const img = workImage(build, image);
   return (
-    <figure className="border border-rule-strong bg-surface">
-      <figcaption className="flex items-center justify-between gap-4 border-b border-rule-strong px-4 py-2.5">
+    <figure className="overflow-hidden rounded-[var(--radius-print)] border-2 border-ink bg-bg">
+      <figcaption className="flex items-center justify-between gap-4 border-b-2 border-ink px-4 py-2.5">
         <span className="t-stamp-s text-ink-2">{caption}</span>
         <span className="t-stamp-s shrink-0 text-ink-3">{img.source.startsWith("http") ? "Live capture" : "Real capture"}</span>
       </figcaption>
@@ -107,8 +107,8 @@ export default async function WorkPage({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <article data-section={`work-${b.id}`} data-label={b.name} className="frame pb-24 pt-10 md:pt-14">
-        <nav aria-label="Breadcrumb" className="t-stamp flex items-center gap-3 text-ink-2">
-          <span className="size-1.5 bg-signal" aria-hidden />
+        <nav aria-label="Breadcrumb" className="t-stamp flex items-center gap-3 text-ink">
+          <span className="size-2.5 rounded-full bg-pink" aria-hidden />
           <Link href="/#work" className={`hover:text-ink ${underline}`}>
             Recent builds
           </Link>
@@ -117,10 +117,12 @@ export default async function WorkPage({ params }: Props) {
 
         <header className="mt-6 grid gap-8 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
-            <h1 className="t-display-xl">{b.name}</h1>
+            <h1 className="t-display-xl">
+              {b.name}
+            </h1>
             <p className="t-body-l mt-6 max-w-2xl text-ink-2">{c.summary}</p>
           </div>
-          <dl className="grid grid-cols-2 content-end gap-x-6 gap-y-5 border-t border-rule-strong pt-5 lg:col-span-4 lg:col-start-9">
+          <dl className="grid grid-cols-2 content-end gap-x-6 gap-y-5 border-t-2 border-ink pt-5 lg:col-span-4 lg:col-start-9">
             <div className="col-span-2">
               <dt className="t-stamp-s text-ink-3">MVP in</dt>
               <dd className="t-numeral text-ink">{b.time}</dd>
@@ -158,7 +160,7 @@ export default async function WorkPage({ params }: Props) {
           />
         </div>
 
-        <section className="mt-16 grid gap-12 border-t border-rule-strong pt-8 md:grid-cols-12 md:gap-8">
+        <section className="mt-16 grid gap-12 border-t-2 border-ink pt-8 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-7">
             <h2 className="t-stamp mb-5 text-ink-3">{c.doesTitle}</h2>
             <ul className="flex flex-col gap-3">
@@ -195,10 +197,12 @@ export default async function WorkPage({ params }: Props) {
         ) : null}
 
         {c.foundation ? (
-          <section className="mt-20 border-t border-rule-strong pt-8">
+          <section className="mt-20 border-t-2 border-ink pt-8">
             <div className="grid gap-8 lg:grid-cols-12">
               <div className="lg:col-span-5">
-                <h2 className="t-display-m">The foundation</h2>
+                <h2 className="t-display-m">
+                  The foundation
+                </h2>
                 <p className="t-body mt-4 text-ink-2">
                   A Murmur run of the idea: a voice memo in, and back out a PRD, a competitor map, a brand kit, an engineering brief,
                   and a Jira board and Confluence space. These numbers come from the run itself.
@@ -209,16 +213,16 @@ export default async function WorkPage({ params }: Props) {
                   </MurmurLink>
                 ) : null}
               </div>
-              <dl className="grid grid-cols-2 gap-px self-start border border-rule-strong bg-rule-strong sm:grid-cols-4 lg:col-span-7">
+              <dl className="grid grid-cols-2 gap-[2px] self-start overflow-hidden rounded-[var(--radius-print)] border-2 border-ink bg-ink sm:grid-cols-4 lg:col-span-7">
                 {[
                   { k: "Voice memo", v: c.foundation.memo },
                   { k: "Murmur run", v: c.foundation.run },
                   { k: "Epics", v: String(c.foundation.epics) },
                   { k: "Stories", v: String(c.foundation.stories) },
                 ].map((f) => (
-                  <div key={f.k} className="flex flex-col-reverse gap-1 bg-surface p-4">
-                    <dt className="t-stamp-s text-ink-3">{f.k}</dt>
-                    <dd className="t-display-m text-ink [font-stretch:80%]">{f.v}</dd>
+                  <div key={f.k} className="flex flex-col-reverse gap-1 bg-tint-green p-4">
+                    <dt className="t-stamp-s text-ink-2">{f.k}</dt>
+                    <dd className="t-display-m text-ink [font-stretch:70%]">{f.v}</dd>
                   </div>
                 ))}
               </dl>
@@ -253,7 +257,7 @@ export default async function WorkPage({ params }: Props) {
           </section>
         ) : null}
 
-        <nav aria-label="Next build" className="mt-20 border-t border-rule-strong pt-6">
+        <nav aria-label="Next build" className="mt-20 border-t-2 border-ink pt-6">
           <Link href={`/work/${next.id}`} className="group flex items-baseline justify-between gap-6">
             <span>
               <span className="t-stamp-s block text-ink-3">Next build</span>

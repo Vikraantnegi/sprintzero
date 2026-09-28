@@ -17,7 +17,7 @@ export function Pricing() {
 
       <ScopeBuilder />
 
-      <div className="mt-14 grid gap-10 border-t border-rule-strong pt-8 md:grid-cols-12 md:gap-8">
+      <div className="mt-16 grid gap-10 border-t-2 border-ink pt-8 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-6">
           <p className="t-stamp-s mb-4 text-ink-3">Every sprint includes</p>
           <ul className="flex flex-col gap-3">
@@ -34,7 +34,7 @@ export function Pricing() {
           <ul className="flex flex-col gap-3">
             {pricing.terms.map((item) => (
               <li key={item} className="t-body flex gap-3 text-ink-2">
-                <TickBullet className="bg-ink-3" />
+                <TickBullet className="bg-pink" />
                 {item}
               </li>
             ))}

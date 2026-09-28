@@ -12,8 +12,8 @@ import type { WorkImage } from "@/lib/work";
 export function Trailer({ id, poster, title }: { id: string; poster: WorkImage; title: string }) {
   const [playing, setPlaying] = useState(false);
   return (
-    <figure className="border border-rule-strong bg-surface">
-      <figcaption className="flex items-center justify-between border-b border-rule-strong px-4 py-2.5">
+    <figure className="overflow-hidden rounded-[var(--radius-print)] border-2 border-ink bg-bg">
+      <figcaption className="flex items-center justify-between border-b-2 border-ink px-4 py-2.5">
         <span className="t-stamp-s text-ink-2">Trailer</span>
         <span className="t-stamp-s text-ink-3">YouTube</span>
       </figcaption>
@@ -29,7 +29,7 @@ export function Trailer({ id, poster, title }: { id: string; poster: WorkImage; 
         ) : (
           <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0" aria-label={`Play: ${title}`}>
             <Image src={poster.src} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover opacity-90" />
-            <span className="absolute left-1/2 top-1/2 flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-signal text-signal-ink transition-transform duration-[var(--base)] ease-snap group-hover:scale-105">
+            <span className="absolute left-1/2 top-1/2 flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[var(--radius-print)] bg-pink text-on-ink shadow-[4px_4px_0_0_var(--green)] transition-transform duration-[var(--base)] ease-snap group-hover:scale-105">
               <svg viewBox="0 0 16 16" className="ml-1 size-7" aria-hidden>
                 <path d="M4 2.5v11l9-5.5z" fill="currentColor" />
               </svg>
