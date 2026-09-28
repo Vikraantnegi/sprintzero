@@ -1,11 +1,13 @@
 /*
  * SprintZero brand runtime for the templates (classic script, works on file://).
- * - ?theme=light|dark    sets <html data-theme> (light is the primary edition)
+ * - ?theme=light|dark    sets <html data-theme> (day print is the primary edition)
  * - ?w=&h=               artboard size (else the artboard's data-w/data-h)
- * - ?text=               overrides [data-text] (simple HTML allowed: <br>, <span>)
- * - [data-mark="ticks"]  the 72-tick mark; [data-mark="ring"] the small cut (from marks.js)
- * - [data-ruler]         the 72-hour ruler: 73 ticks, day boundaries tallest
- * - [data-arrow]         the CTA's small dial
+ * - ?text=               overrides [data-text] (simple HTML allowed: <br>, <span class="line">)
+ * - [data-mark="zero"]   the slashed zero; [data-mark="tile"] the zero on the riso-black tile (from marks.js)
+ * - [data-wordmark]      the wordmark: the zero, SPRINTZERO, "Studios"
+ * - [data-dots]          the 72-hour dot ruler
+ * - [data-arrow]         the CTA arrow
+ * - [data-hex="--token"] prints the token's value as resolved on that element
  * Sets window.__brandReady = true once fonts are loaded and everything is drawn.
  */
 (function () {
@@ -21,38 +23,48 @@
     document.documentElement.classList.add(h > w ? "portrait" : w > h ? "landscape" : "square");
   }
 
-  function dial() {
-    var n = 12, out = "";
-    for (var i = 0; i < n; i++) {
-      var a = -Math.PI / 2 + (i / n) * Math.PI * 2;
-      var x = 10 + 6.2 * Math.cos(a), y = 10 + 8 * Math.sin(a);
-      var nx = Math.cos(a), ny = Math.sin(a) * (6.2 / 8), l = Math.hypot(nx, ny);
-      nx /= l; ny /= l;
-      out += '<line x1="' + (x - nx * 1.6).toFixed(2) + '" y1="' + (y - ny * 1.6).toFixed(2) + '" x2="' + (x + nx * 1.6).toFixed(2) + '" y2="' + (y + ny * 1.6).toFixed(2) + '" stroke="currentColor" stroke-width="1.5"/>';
-    }
-    return '<svg viewBox="0 0 20 20" aria-hidden="true">' + out + "</svg>";
-  }
+  var ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 
   function hydrate() {
     var text = params.get("text");
     if (text) document.querySelectorAll("[data-text]").forEach(function (el) { el.innerHTML = text; });
+
+    document.querySelectorAll("[data-wordmark]").forEach(function (el) {
+      el.classList.add("wordmark");
+      el.innerHTML =
+        '<span data-mark="zero"></span>' +
+        '<span class="word">SprintZero</span>' +
+        (el.dataset.wordmark === "bare" ? "" : '<span class="studios">Studios</span>');
+    });
     document.querySelectorAll("[data-mark]").forEach(function (el) {
-      el.innerHTML = el.dataset.mark === "ticks" ? window.SZ_MARKS.mark72 : window.SZ_MARKS.ring;
+      el.innerHTML = el.dataset.mark === "tile" ? window.SZ_MARKS.tile : window.SZ_MARKS.zero;
     });
-    document.querySelectorAll("[data-ruler]").forEach(function (el) {
-      var html = "";
-      for (var h = 0; h <= 72; h++) {
-        var kind = h === 0 ? "day start" : h % 24 === 0 ? "day" : h % 6 === 0 ? "six" : "hour";
-        html += '<i class="' + kind + '"></i>';
+    document.querySelectorAll("[data-dots]").forEach(function (el) {
+      var out = "";
+      for (var i = 0; i < 72; i++) {
+        var day = i % 24 === 0;
+        var s = i === 0 ? 1 : 0.3 + 0.62 * (i / 71);
+        out += '<i class="' + (day ? "day" : "") + '" style="--s:' + s.toFixed(3) + '"></i>';
       }
-      el.innerHTML = html;
+      el.innerHTML = out;
     });
-    document.querySelectorAll("[data-arrow]").forEach(function (el) { el.outerHTML = dial(); });
+    document.querySelectorAll("[data-arrow]").forEach(function (el) { el.outerHTML = ARROW; });
+    document.querySelectorAll("[data-hex]").forEach(function (el) {
+      el.textContent = getComputedStyle(el).getPropertyValue(el.dataset.hex).trim().toUpperCase();
+    });
+  }
+
+  function imagesReady() {
+    return Promise.all([].slice.call(document.images).map(function (img) {
+      return img.complete ? null : new Promise(function (r) { img.onload = img.onerror = r; });
+    }));
   }
 
   window.__brandReady = false;
   document.fonts.ready.then(function () {
     hydrate();
+    return document.fonts.ready;
+  }).then(imagesReady).then(function () {
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { window.__brandReady = true; });
     });

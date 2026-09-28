@@ -1,6 +1,6 @@
 # Next steps: launch the SprintZero revamp
 
-The revamp lives on `sprintzero-revamp`. Production stays on the old site until this merges.
+The revamp lives on `sprintzero-revamp`, with each later round stacked on the one before (`-round-2`, `-round-3`). Production stays on the old site until they merge.
 
 ## Where things stand (round 1, 27 September 2026)
 
@@ -11,21 +11,47 @@ The revamp lives on `sprintzero-revamp`. Production stays on the old site until 
 - [x] Zero layout shift on every page except /book (Cal's own iframe: 0.0001 desktop, 0.001 mobile)
 - [x] Murmur → SprintZero UTMs: [asumacodes/murmur#5](https://github.com/asumacodes/murmur/pull/5) (targets `fix/pre-launch`)
 
-## Round 2 (next)
+## Round 2 (27 September 2026, branch `sprintzero-revamp-round-2`)
 
-- [ ] **Scope builder**, "Fill the 72 hours": pick what must ship, watch it fill the 72-hour ruler, get a price. Needs the pricing rules: what lands at $1,500, what at $2,000, what spills into a second sprint, and INR prices.
-- [ ] Pre-fill the Cal booking with the builder's result. Needs the identifier of the "What do you want shipped?" booking question in Cal.
-- [ ] **Work captures**: `scripts/capture-work.mjs` (Playwright, with a privacy gate like Murmur's `capture-runs.mjs`) for Murmur (site and app), Sukhna Lake 3D and Propel. Creature Clash needs a screen recording from a device or the Claude Design file. Aawas 3D once its link is live.
-- [ ] Case pages `/work/[slug]` with their own OG images, and add them to the sitemap.
-- [ ] Decide the overrun policy (the idea on the table: 5% off per late day if the scope didn't change) before it goes in the FAQ.
-- [ ] One-line description of Aawas 3D (the site says "Architecture in 3D, in the browser" for now).
+- [x] **Scope builder**, "Fill the 72 hours" (Price section): choices lay out on the 72-hour clock, split-flap hours and price, over-budget hatching, a sticky readout on phones. The result rides to /book (`?scope=`) and pre-fills Cal's "What do you want shipped?" and title fields.
+- [x] **Interactive hero dial**: scrub the clock (mouse, tap or arrow keys); the centre names the sprint stage.
+- [x] **Work captures**: `npm run capture:work` (live sites with a privacy gate, plus Murmur run screens and Sukhna renders). Every image was reviewed by eye before commit.
+- [x] **Work section**: a ruled list with a sticky preview frame (desktop), images inline (mobile).
+- [x] **Case pages** `/work/murmur`, `/work/creature-clash`, `/work/sukhna-lake-3d`, `/work/aawas-3d`, with per-case OG images, JSON-LD, sitemap and llms.txt entries. Sukhna has a time-of-day slider and a click-to-load trailer.
+
+## Round 3 (28 September 2026, branch `sprintzero-revamp-round-3`)
+
+Round 2 read too close to the operator's portfolio (same palette, same components). Round 3 is a new identity, **Riso Press**, picked from four directions.
+
+- [x] **Brand kit v2.0**: two spot inks (fluorescent pink, riso green) that overprint, Day print (white paper, multiply) and Night print (charcoal, screen). Anybody + DM Mono replace Archivo + Martian Mono. The mark is 72 halftone dots, one per hour, in two plates out of register; the ring cut below 96px.
+- [x] **Templates re-cut**: OG, case OGs (zine pages with duotone captures), avatar, icons, X and LinkedIn headers, end cards (the pink band), foundations sheet v2.0. All re-rendered and installed (`--site`).
+- [x] **Site re-skinned on the new tokens**: headlines printed in two plates (`<Overprint>`), numbers that re-register when they change (`<InkNumber>`, replacing the split-flaps), printed CTAs on a green plate, the hero dial as dots, the work section as a zine wall with riso duotone captures and landing stamps, the scope builder as an order slip, a pink closing band, a colophon footer.
+- [x] Still zero layout shift on every page (Cal's iframe on /book: 0.0001 desktop, 0.001 mobile), both editions, 1440 and 390.
+
+## Round 3 follow-up (28 September 2026)
+
+- [x] The misregistered two-ink type is gone everywhere (it was hard on the eyes). Headlines and numbers print in one solid ink; riso stays in the flat inks, halftones, tinted zine pages, duotone captures and stamps.
+- [x] The hero dial (the oval clock) is replaced by a pile of the last three issues (real captures); pointing at it fans it out.
+- [x] **New mark: the slashed zero** (option B of four; the 72-dot oval didn't read as a zero). Pink on paper, pink on a riso-black tile for avatars, icons and the favicon. Brand kit v2.1: every template and export re-rendered on it, site icons and share images installed.
+
+## Round 2: to confirm
+
+- [x] **Scope rules** (`src/lib/scope.ts`) confirmed as drafted (28 September): the hours per choice, the 8-hour ship block, $1,500 up to 56 hours, $2,000 up to 72, over 72 = "more than one sprint" (cut or two sprints, decided on the call).
+- [x] **Creature Clash and Aawas** were built from their Murmur runs (confirmed 28 September).
+- [x] **Aawas 3D** one-liner, from the operator (em dash removed, per the copy rules).
+- [x] **INR** = USD × 90: ₹1,35,000 / ₹1,80,000. Shown under the price in the scope builder, in the Price copy, the FAQ, llms.txt and a second JSON-LD Offer.
+- [x] **Overrun policy** (the operator left it to Claude; change it if it's wrong): if the agreed scope isn't live at T+72 and the scope hasn't changed, work continues at no extra cost and the delivery invoice drops 5% of the sprint price per day late, capped at 25%. Scope changes mid-sprint are quoted in writing first and move the deadline. In the FAQ, the Price terms and llms.txt.
+- [ ] Flip `MURMUR_EXAMPLES_LIVE` in `src/lib/work.ts` once Murmur's `/examples/*` pages are live (doors-open, 1 October), so the case pages link to each run.
+- [ ] Recapture Murmur's site after doors-open (`npm run capture:work -- --only murmur`); its hero changes.
+- [ ] Creature Clash: a walkthrough recording (device capture) for its case page. Aawas 3D: the live link, then `capture:work` for it.
 
 ## Before launch
 
-- [ ] **Cal.com**: upload `brand/export/light/01-avatar-1000x1000.png` as the profile photo, set brand colour `#2B3FF2`, and check the event's location. The booker shows **Cal Video**; if calls should be Google Meet, change the event's location. The site says "video call" either way.
-- [ ] **PostHog** (project 243020, EU): confirm `NEXT_PUBLIC_POSTHOG_KEY` / `NEXT_PUBLIC_POSTHOG_HOST` are set for Production on Vercel. Build the funnel: `$pageview` → `book_cta_clicked` → `book_page_viewed` → `scheduler_loaded` → `discovery_call_booked`. The old event `cta_clicked` is now `book_cta_clicked`; update any saved insights.
-- [ ] **Legal**: /privacy is still the August draft (KAN-78). It now also discloses the first-touch cookie (`sz_ft`) and the theme preference.
-- [ ] **Search Console**: submit `https://sprint0.trymurmur.studio/sitemap.xml` after deploy; request indexing for `/` and `/book`.
+- [ ] **Cal.com**: upload `brand/export/light/01-avatar-1000x1000.png` (the slashed zero) as the profile photo and set brand colour `#FF48B0` (dark `#FF5CBA`). Location: Google Meet is added; remove Cal Video from the discovery call's locations so bookers aren't asked to choose (and set Meet as the default conferencing app). The site says "video call" either way.
+- [x] **PostHog** (project 243020, EU): keys set on Vercel (confirmed 28 September; the local `.env.local` key is empty, so analytics never start in local dev).
+- [ ] **PostHog funnels**: build the funnel: `$pageview` → `book_cta_clicked` → `book_page_viewed` → `scheduler_loaded` → `discovery_call_booked`. A second funnel for the scope builder: `scope_builder_started` → `scope_builder_completed` → `book_page_viewed` (`has_scope = true`) → `discovery_call_booked`. The old event `cta_clicked` is now `book_cta_clicked`; update any saved insights.
+- [x] **Privacy page** rewritten to match the code (28 September): explicit events only, Do-Not-Track and Global Privacy Control switch analytics off entirely (now enforced: PostHog isn't started and `sz_ft` isn't set), each cookie and storage key listed, Cal.com, Google (Meet, YouTube trailer on play), Resend. Not legal advice: the open legal question is whether EU visitors need a consent banner for the analytics cookie.
+- [ ] **Search Console**: the property exists; after this deploys, resubmit `https://sprint0.trymurmur.studio/sitemap.xml` (it now lists the case pages) and request indexing for `/` and `/book`.
 - [ ] Merge the Murmur UTM PR with doors-open.
 - [ ] Profiles: upload the avatar, X header and LinkedIn banner from `brand/export/light/`.
 

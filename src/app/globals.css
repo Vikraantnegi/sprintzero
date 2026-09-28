@@ -13,19 +13,25 @@
   --color-ink-3: var(--ink-3);
   --color-rule: var(--rule);
   --color-rule-strong: var(--rule-strong);
-  --color-signal: var(--signal);
-  --color-signal-ink: var(--signal-ink);
-  --color-signal-text: var(--signal-text);
-  --color-signal-wash: var(--signal-wash);
+  --color-pink: var(--pink);
+  --color-green: var(--green);
+  --color-overprint: var(--overprint);
+  --color-pink-text: var(--pink-text);
+  --color-green-text: var(--green-text);
+  --color-tint-pink: var(--tint-pink);
+  --color-tint-green: var(--tint-green);
+  --color-on-ink: var(--on-ink);
 
   --font-display: var(--family-display);
   --font-sans: var(--family-display);
   --font-mono: var(--family-mono);
 
   --radius-hair: var(--radius-hair);
+  --radius-print: var(--radius-print);
 
   --ease-snap: var(--ease-snap);
   --ease-settle: var(--ease-settle);
+  --ease-thud: var(--ease-thud);
 
   --breakpoint-xl: 80rem;
 }
@@ -144,13 +150,13 @@
   }
 
   ::selection {
-    background: var(--signal);
-    color: var(--signal-ink);
+    background: var(--pink);
+    color: var(--on-ink);
   }
 
-  /* One focus style everywhere: a solid signal outline that reads on both editions. */
+  /* One focus style everywhere: a solid pink-ink outline that reads on both editions. */
   :focus-visible {
-    outline: 2px solid var(--signal-text);
+    outline: 2px solid var(--pink-text);
     outline-offset: 3px;
   }
 
@@ -183,16 +189,6 @@ html.js [data-reveal] {
   transition-delay: calc(var(--reveal-i, 0) * 70ms);
 }
 
-/* The mark's ticks fill one by one on load (hero dial). */
-@keyframes tick-on {
-  from {
-    opacity: 0.18;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 @keyframes rise {
   from {
     opacity: 0;
@@ -221,43 +217,144 @@ html.js [data-reveal] {
   }
 }
 
-/* Hero dial: 72 ticks fill one at a time, 14ms apart, starting at 280ms. */
-.dial-tick {
-  animation: tick-on 1ms steps(1, jump-start) both;
-  animation-delay: calc(280ms + var(--i) * var(--tick));
+/* Hatching for hours that don't fit the clock (a pattern, not a gradient wash). */
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in oklab, var(--bg) 78%, transparent) 0 3px,
+    transparent 3px 7px
+  );
 }
 
-/* Centre count 00 → 72 in the same 72 steps (CSS counter on a typed property). */
-@property --dial-n {
-  syntax: "<integer>";
-  initial-value: 72;
-  inherits: false;
+/* Range input as a clock hand: ink track, a pink thumb. */
+.time-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  background: transparent;
+  cursor: ew-resize;
 }
-@keyframes dial-count {
+.time-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--ink);
+}
+.time-range::-moz-range-track {
+  height: 2px;
+  background: var(--ink);
+}
+.time-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 24px;
+  margin-top: -11px;
+  background: var(--pink);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+}
+.time-range::-moz-range-thumb {
+  width: 14px;
+  height: 24px;
+  background: var(--pink);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+}
+
+
+/* ================= Riso Press ================= */
+
+/* Halftone screens: a real dot pattern, never a gradient wash. */
+@utility halftone-pink {
+  background-image: radial-gradient(var(--pink) 32%, transparent 34%);
+  background-size: 9px 9px;
+}
+@utility halftone-green {
+  background-image: radial-gradient(var(--green) 32%, transparent 34%);
+  background-size: 9px 9px;
+}
+@utility halftone-ink {
+  background-image: radial-gradient(var(--ink) 24%, transparent 26%);
+  background-size: 7px 7px;
+}
+
+/* A printed button: the face sits on a green plate; hover presses the face
+   toward it (transform only). */
+.printed {
+  position: relative;
+  isolation: isolate;
+}
+.printed::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--green);
+  transform: translate(4px, 4px);
+  z-index: -1;
+}
+.printed > .face {
+  border-radius: inherit;
+  transition: transform var(--fast) var(--ease-snap);
+}
+.printed:hover > .face,
+.printed:focus-visible > .face {
+  transform: translate(2px, 2px);
+}
+.printed:active > .face {
+  transform: translate(4px, 4px);
+}
+
+/* Riso duotone for captures: a grayscale proof multiplied into an ink screen.
+   The full-colour print sits on top and fades in on hover (opacity only). */
+.riso-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--tint-pink);
+}
+.riso-frame.green {
+  background: var(--tint-green);
+}
+.riso-frame .proof {
+  filter: grayscale(1) contrast(1.2) brightness(1.02);
+  mix-blend-mode: var(--blend);
+}
+.riso-frame .colour {
+  opacity: 0;
+  transition: opacity var(--slow) var(--ease-snap);
+}
+.group:hover .riso-frame .colour,
+.group:focus-visible .riso-frame .colour,
+.riso-frame:hover .colour {
+  opacity: 1;
+}
+
+/* A rubber stamp landing (transform + opacity). */
+@keyframes stamp-land {
   from {
-    --dial-n: 0;
+    opacity: 0;
+    transform: rotate(var(--stamp-rot, -6deg)) scale(1.5);
   }
   to {
-    --dial-n: 72;
+    opacity: 1;
+    transform: rotate(var(--stamp-rot, -6deg)) scale(1);
   }
 }
-.dial-count {
-  display: inline-block;
-  white-space: nowrap;
-  animation: dial-count calc(72 * var(--tick)) steps(72, end) 280ms both;
-  counter-reset: dial var(--dial-n);
+html.js [data-reveal][data-in] .stamp-land,
+html:not(.js) .stamp-land {
+  animation: stamp-land var(--base) var(--ease-thud) both;
+  animation-delay: 180ms;
 }
-.dial-count::after {
-  content: counter(dial, decimal-leading-zero);
+html.js [data-reveal]:not([data-in]) .stamp-land {
+  opacity: 0;
 }
 
-/* CTA: the small dial fills clockwise on hover or focus, resets at once on leave. */
-.cta-dial line {
-  opacity: 0.4;
-  transition: opacity 1ms linear;
-}
-.cta:hover .cta-dial line,
-.cta:focus-visible .cta-dial line {
-  opacity: 1;
-  transition-delay: calc(var(--i) * 30ms);
+/* A readout character that changed drops into its cell (transform + opacity). */
+@keyframes readout-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.14em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }

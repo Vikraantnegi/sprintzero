@@ -22,12 +22,14 @@ export default function BookPage() {
     <section data-section="book" data-label="Book" className="frame pb-24 pt-10 md:pt-14">
       <div className="grid gap-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10">
         <div className="lg:col-span-4 lg:row-start-1">
-          <p className="t-stamp flex items-center gap-3 text-ink-2">
-            <span className="size-1.5 bg-signal" aria-hidden />
+          <p className="t-stamp flex items-center gap-3 text-ink">
+            <span className="size-2.5 rounded-full bg-pink" aria-hidden />
             {booking.stamp}
           </p>
           {/* Non-breaking hyphen: never split "30-minute" across lines. */}
-          <h1 className="t-display-l mt-6">{booking.title.replace("30-minute", "30‑minute")}</h1>
+          <h1 className="t-display-l mt-6">
+            {booking.title.replace("30-minute", "30‑minute")}
+          </h1>
           <p className="t-body-l mt-5 text-ink-2">{booking.body}</p>
         </div>
 
@@ -37,7 +39,7 @@ export default function BookPage() {
 
         <div className="flex flex-col gap-9 lg:col-span-4 lg:row-start-2">
           <div>
-            <p className="t-stamp-s mb-3 border-t border-rule-strong pt-4 text-ink-3">On the call</p>
+            <p className="t-stamp-s mb-3 border-t-2 border-ink pt-4 text-ink-3">On the call</p>
             <ul className="flex flex-col gap-2.5">
               {booking.covers.map((c) => (
                 <li key={c} className="t-body flex gap-3 text-ink">
@@ -48,7 +50,7 @@ export default function BookPage() {
             </ul>
           </div>
           <div>
-            <p className="t-stamp-s mb-3 border-t border-rule-strong pt-4 text-ink-3">What to bring</p>
+            <p className="t-stamp-s mb-3 border-t-2 border-ink pt-4 text-ink-3">What to bring</p>
             <p className="t-body text-ink-2">{booking.bring}</p>
             <p className="t-small mt-3 text-ink-2">
               Want a plan before the call?{" "}
@@ -56,7 +58,7 @@ export default function BookPage() {
             </p>
           </div>
           <div>
-            <p className="t-stamp-s mb-3 border-t border-rule-strong pt-4 text-ink-3">After the call</p>
+            <p className="t-stamp-s mb-3 border-t-2 border-ink pt-4 text-ink-3">After the call</p>
             <ol className="flex flex-col gap-2.5">
               {booking.after.map((a, i) => (
                 <li key={a} className="t-body flex gap-3 text-ink-2">

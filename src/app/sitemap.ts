@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
+import { caseBuilds } from "@/lib/work";
 
 /**
  * Static at build time. Avoid `new Date()` here: it's a request-time API and
@@ -17,5 +18,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency,
     priority,
   });
-  return [page("", 1, "weekly"), page("/book", 0.9, "weekly"), page("/about", 0.7), page("/contact", 0.5), page("/privacy", 0.3)];
+  return [
+    page("", 1, "weekly"),
+    page("/book", 0.9, "weekly"),
+    ...caseBuilds.map((b) => page(`/work/${b.id}`, 0.7)),
+    page("/about", 0.7),
+    page("/contact", 0.5),
+    page("/privacy", 0.3),
+  ];
 }

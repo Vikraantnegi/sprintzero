@@ -50,7 +50,7 @@ export function StickyCta() {
       aria-hidden={!visible}
       inert={!visible}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-40 border-t border-rule-strong bg-bg md:hidden",
+        "fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-bg md:hidden",
         "transition-transform duration-[var(--base)] ease-snap",
         visible ? "translate-y-0" : "translate-y-full",
       )}

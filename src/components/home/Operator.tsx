@@ -27,7 +27,7 @@ export function Operator() {
           </p>
         </div>
 
-        <dl className="grid grid-cols-3 self-end border-t border-rule-strong lg:col-span-5 lg:col-start-8">
+        <dl className="grid grid-cols-3 self-end border-t-2 border-ink lg:col-span-5 lg:col-start-8">
           {operator.facts.map((f, i) => (
             <div
               key={f.label}
@@ -36,7 +36,9 @@ export function Operator() {
               className="flex flex-col-reverse gap-2 border-rule pr-3 pt-5 [&:not(:last-child)]:border-r [&:not(:first-child)]:pl-4"
             >
               <dt className="t-stamp-s text-ink-3">{f.label}</dt>
-              <dd className="t-numeral text-ink">{f.value}</dd>
+              <dd className="t-numeral">
+                {f.value}
+              </dd>
             </div>
           ))}
         </dl>

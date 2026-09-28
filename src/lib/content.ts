@@ -3,7 +3,7 @@
  * confirmed: build times, capacity, terms, what is handed over.
  * No em dashes, no invented numbers, no testimonials until there are real ones.
  */
-import { CAPACITY, PRICE } from "@/lib/site";
+import { CAPACITY, INR_PER_USD, PRICE, PRICE_INR, inr } from "@/lib/site";
 
 export const hero = {
   stamp: "72-hour MVP studio · Chandigarh, India",
@@ -11,7 +11,7 @@ export const hero = {
   lines: ["Clock starts", "Friday.", "Live by", "Monday."],
   body: "SprintZero builds your MVP in one fixed 72-hour sprint. Bring a bare idea or a finished plan. One operator builds it, deploys it, and hands you the code, the infrastructure and the keys.",
   terms: ["Fixed scope", PRICE.short, "50% to start"],
-  secondary: { label: "See how a sprint runs", href: "#sprint" },
+  secondary: { label: "Price your build", href: "#pricing" },
 } as const;
 
 export const gap = {
@@ -120,66 +120,18 @@ export const sprint = {
   groups: sprintGroups,
 } as const;
 
-export type Build = {
-  id: string;
-  name: string;
-  what: string;
-  /** Time to a working MVP, as the operator reported it. */
-  time: string;
-  links: { label: string; href: string }[];
-};
-
+/** The builds themselves live in src/data/work.json (see src/lib/work.ts). */
 export const work = {
   stamp: "Recent builds",
   title: "Built by the person who'd build yours.",
-  body: "Each time is how long the first working version took.",
-  builds: [
-    {
-      id: "murmur",
-      name: "Murmur",
-      what: "Talk through an idea, get back a PRD, a brand kit, a tech design and a Jira board.",
-      time: "3 days",
-      links: [
-        { label: "trymurmur.studio", href: "https://www.trymurmur.studio" },
-        { label: "app.trymurmur.studio", href: "https://app.trymurmur.studio" },
-      ],
-    },
-    {
-      id: "creature-clash",
-      name: "Creature Clash",
-      what: "A creature battle game for phones: six species, a battle engine and a collection, built in React Native.",
-      time: "2 days",
-      links: [],
-    },
-    {
-      id: "sukhna-lake-3d",
-      name: "Sukhna Lake 3D",
-      what: "A winter-morning jog around Chandigarh's Sukhna Lake, in the browser, built with three.js.",
-      time: "1 day",
-      links: [{ label: "sukhna-lake.trymurmur.studio", href: "https://sukhna-lake.trymurmur.studio" }],
-    },
-    {
-      id: "aawas-3d",
-      name: "Aawas 3D",
-      what: "Architecture in 3D, in the browser.",
-      time: "2 days",
-      links: [],
-    },
-    {
-      id: "propel",
-      name: "Propel",
-      what: "An AI marketing CRM.",
-      time: "1 week",
-      links: [{ label: "trypropel.ai", href: "https://trypropel.ai" }],
-    },
-  ] satisfies Build[],
+  body: "Each time is how long the first working version took. Open one for the screens, the stack and, where there was one, the Murmur foundation it started from.",
 } as const;
 
 export const pricing = {
   stamp: "Price",
-  title: "Fixed scope. Fixed price.",
+  title: "Price your build.",
   per: "per 72-hour sprint",
-  body: "Where you land in that range depends on what has to ship on day three. You'll have the number in writing before you pay anything.",
+  body: `Pick what has to work on day three. It fills the 72 hours, and the price follows: $1,500 (${inr(1500)}) with room to spare, $2,000 (${inr(2000)}) for a full sprint. It's a draft until the call, and fixed in writing before you pay anything.`,
   included: [
     "A foundation if you don't have one: PRD, brand kit, tech design, Jira board",
     "The MVP, built and deployed to production",
@@ -191,7 +143,8 @@ export const pricing = {
   terms: [
     "50% to start, against an invoice",
     "50% on delivery",
-    "Invoiced in USD or INR",
+    `Invoiced in USD, or in INR at ₹${INR_PER_USD} to the dollar`,
+    "Late on the agreed scope: 5% off per day, up to 25%",
     "New features after handover are quoted separately",
     "Support after the first 30 days is billed",
   ],
@@ -232,11 +185,11 @@ export const faq: { stamp: string; title: string; items: Faq[] } = {
     },
     {
       q: "How is the price set?",
-      a: "By scope. A 72-hour MVP costs $1,500 to $2,000, fixed in writing before you pay. You pay half to start and half on delivery, invoiced in USD or INR.",
+      a: `By scope. A 72-hour MVP costs $1,500 to $2,000 (${PRICE_INR.label}): $1,500 when it fits with room to spare, $2,000 for a full sprint. The scope builder on this page gives you a draft number in a few taps. Past 72 hours it estimates the extra at the sprint's own rate, about $28 an hour, and the call decides whether to cut it to fit or plan a second sprint. The real price is fixed in writing before you pay. You pay half to start and half on delivery, invoiced in USD or INR.`,
     },
     {
       q: "What if it isn't done in 72 hours?",
-      a: "Fixed scope is what protects the clock. If something threatens it, we cut or renegotiate early, on the call or in writing, not after the fact. Nobody invents hours at the end.",
+      a: "Then it's on me. If the agreed scope isn't live at T+72 and the scope hasn't changed, I keep going at no extra cost, and the delivery invoice drops by 5% of the sprint price for each day it runs over, up to 25%. If the scope changes mid-sprint, the change is quoted in writing first and the deadline moves with it.",
     },
     {
       q: "What does an MVP include, and what doesn't it?",

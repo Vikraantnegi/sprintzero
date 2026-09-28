@@ -23,9 +23,9 @@ export function Section({
     <section id={id} data-section={id} data-label={stamp ?? id} className={cn("relative", className)}>
       <div className={cn("frame", !bare && "py-[clamp(72px,9vw,136px)]", inner)}>
         {stamp ? (
-          <div className="mb-[clamp(28px,4vw,56px)] flex items-center gap-3 border-t border-rule-strong pt-4">
-            <span className="size-1.5 shrink-0 bg-signal" aria-hidden />
-            <p className="t-stamp text-ink-2">{stamp}</p>
+          <div className="mb-[clamp(28px,4vw,56px)] flex items-center gap-3 border-t-2 border-ink pt-4">
+            <span className="size-2.5 shrink-0 rounded-full bg-pink" aria-hidden />
+            <p className="t-stamp text-ink">{stamp}</p>
           </div>
         ) : null}
         {children}
@@ -34,7 +34,7 @@ export function Section({
   );
 }
 
-/** A small tick used as a list bullet (the mark's ticks, not a stock icon). */
+/** A small ink dot used as a list bullet (a halftone dot, not a stock icon). */
 export function TickBullet({ className }: { className?: string }) {
-  return <span aria-hidden className={cn("mt-[0.62em] h-px w-3 shrink-0 bg-ink", className)} />;
+  return <span aria-hidden className={cn("mt-[0.5em] size-2 shrink-0 rounded-full bg-green", className)} />;
 }

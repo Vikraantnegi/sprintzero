@@ -5,7 +5,8 @@
  *   npm run brand:render                    # everything, light + dark
  *   npm run brand:render -- --theme light   # one edition
  *   npm run brand:render -- --only og       # names containing "og"
- *   npm run brand:render -- --site          # also install the site's share images and icons
+ *   npm run brand:render -- --site          # also install the site's share images, icons and case OGs
+ *   npm run brand:render -- --only none --cases  # just the case pages' share images
  *
  * Templates: brand/social/*.html. Output: brand/export/<theme>/.
  * Needs Chromium for playwright-core once: `npx playwright-core install chromium`.
@@ -34,8 +35,8 @@ const assets = [
   { file: "end-card.html", name: "05-end-card-1080x1920", w: 1080, h: 1920 },
   { file: "icon.html", name: "06-icon-512", w: 512, h: 512 },
   { file: "icon.html", name: "06-icon-180", w: 180, h: 180 },
-  { file: "icon.html", name: "07-mark-512", w: 512, h: 512, q: { plate: "0" } },
-  { file: "foundations.html", name: "sprintzero-brand-foundations-v1.0", w: 1440, h: 1000, fullPage: true },
+  { file: "icon.html", name: "07-mark-512", w: 512, h: 512 },
+  { file: "foundations.html", name: "sprintzero-brand-foundations-v2.1", w: 1440, h: 1000, fullPage: true },
 ];
 
 const themes = typeof flag("theme") === "string" ? [flag("theme")] : ["light", "dark"];
@@ -59,6 +60,28 @@ for (const theme of themes) {
   }
 }
 await browser.close();
+
+// One share image per case page (light edition), from src/data/work.json + public/work/manifest.json.
+if (flag("site") || flag("cases")) {
+  const work = JSON.parse(fs.readFileSync(path.join(root, "src", "data", "work.json"), "utf8"));
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, "public", "work", "manifest.json"), "utf8"));
+  const ogDir = path.join(root, "public", "og");
+  fs.mkdirSync(ogDir, { recursive: true });
+  const b2 = await chromium.launch();
+  for (const b of work.builds.filter((x) => x.case)) {
+    const hero = manifest[b.id]?.[b.case.hero];
+    const img = hero ? pathToFileURL(path.join(root, "public", hero.src)).href : "";
+    const issue = String(work.builds.indexOf(b) + 1).padStart(2, "0");
+    const q = new URLSearchParams({ theme: "light", w: "1200", h: "630", name: b.name, time: b.time, kind: b.kind, issue, img });
+    const page = await b2.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+    await page.goto(`${pathToFileURL(path.join(here, "social", "og-case.html")).href}?${q}`, { waitUntil: "networkidle" });
+    await page.waitForFunction(() => window.__brandReady === true, null, { timeout: 30000 });
+    await page.screenshot({ path: path.join(ogDir, `work-${b.id}.png`) });
+    await page.close();
+    console.log(`✓ public/og/work-${b.id}.png`);
+  }
+  await b2.close();
+}
 
 if (flag("site")) {
   const light = path.join(here, "export", "light");

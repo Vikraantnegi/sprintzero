@@ -6,6 +6,7 @@
  *   npm run verify -- --base http://localhost:3000 --out .verify --pages /,/book
  *   npm run verify -- --slow                        # throttle network (slow 4G) to catch font-swap shifts
  *
+ * Every page loads in a fresh browser context (cold cache), as if it were the landing page.
  * For each capture it records: cumulative layout shift (with sources), LCP,
  * console errors, and horizontal overflow. Screenshots go to <out>/<page>-<width>-<theme>.png
  * and a summary to <out>/report.json. Exits 1 if any page shifts, overflows or logs an error.
@@ -21,7 +22,10 @@ const opt = (name, fallback) => {
 };
 const base = opt("base", "http://localhost:3100");
 const out = opt("out", ".verify");
-const pages = opt("pages", "/,/book,/about,/contact,/privacy,/does-not-exist").split(",");
+const pages = opt(
+  "pages",
+  "/,/book,/book?scope=saas~auth.payments~idea,/work/murmur,/work/creature-clash,/work/sukhna-lake-3d,/work/aawas-3d,/about,/contact,/privacy,/does-not-exist",
+).split(",");
 const widths = opt("widths", "1440,390").split(",").map(Number);
 const themes = opt("themes", "light,dark").split(",");
 const slow = args.includes("--slow");
@@ -60,20 +64,21 @@ let failed = 0;
 for (const width of widths) {
   const mobile = width < 768;
   for (const theme of themes) {
-    const ctx = await browser.newContext({
-      viewport: { width, height: mobile ? 844 : 900 },
-      deviceScaleFactor: 1,
-      isMobile: mobile,
-      hasTouch: mobile,
-    });
-    await ctx.addInitScript((t) => {
-      try {
-        localStorage.setItem("sz-theme", t);
-      } catch {}
-    }, theme);
-    await ctx.addInitScript(PROBE);
-
     for (const p of pages) {
+      // A fresh context per page: a cold cache, like a visitor landing on this page first,
+      // so font swaps and late images show up on every page, not just the first one loaded.
+      const ctx = await browser.newContext({
+        viewport: { width, height: mobile ? 844 : 900 },
+        deviceScaleFactor: 1,
+        isMobile: mobile,
+        hasTouch: mobile,
+      });
+      await ctx.addInitScript((t) => {
+        try {
+          localStorage.setItem("sz-theme", t);
+        } catch {}
+      }, theme);
+      await ctx.addInitScript(PROBE);
       const page = await ctx.newPage();
       const errors = [];
       const expect404 = p.includes("does-not-exist");
@@ -110,7 +115,7 @@ for (const width of widths) {
         shifts: window.__shifts,
         overflow: document.documentElement.scrollWidth - window.innerWidth,
       }));
-      const name = `${p === "/" ? "home" : p.replace(/^\//, "").replace(/\//g, "-")}-${width}-${theme}`;
+      const name = `${p === "/" ? "home" : p.replace(/^\//, "").replace(/[/?=~.]/g, "-")}-${width}-${theme}`;
       if (shots) {
         // Full-page captures stitch the page, which misplaces fixed bars; hide the sticky CTA there
         // and show it in a separate mid-page viewport shot on mobile instead.
@@ -143,8 +148,8 @@ for (const width of widths) {
         for (const e of errors) console.log(`    error ${e}`);
       }
       await page.close();
+      await ctx.close();
     }
-    await ctx.close();
   }
 }
 await browser.close();

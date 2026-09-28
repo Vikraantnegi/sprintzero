@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Cta } from "@/components/site/Cta";
 import { MurmurLink, Outbound, underline, WorkLink } from "@/components/site/Links";
 import { Block, PageHead } from "@/components/site/PageHead";
-import { work } from "@/lib/content";
+import { builds } from "@/lib/work";
 import { CAPACITY, CHANNELS, OPERATOR_HANDLE, OPERATOR_LOCATION, SITE_NAME } from "@/lib/site";
 
 const TITLE = "About";
@@ -47,7 +47,7 @@ export default function AboutPage() {
 
         <Block title="What exists already">
           <ul className="border-t border-rule">
-            {work.builds.map((b) => (
+            {builds.map((b) => (
               <li key={b.id} className="grid gap-1 border-b border-rule py-4 sm:grid-cols-[1fr_auto] sm:gap-6">
                 <div>
                   <p className="t-h3 text-ink">
@@ -85,7 +85,7 @@ export default function AboutPage() {
           </div>
         </Block>
 
-        <div className="border-t border-rule-strong pt-10">
+        <div className="border-t-2 border-ink pt-10">
           <Cta location="about" size="lg" full />
         </div>
       </div>
