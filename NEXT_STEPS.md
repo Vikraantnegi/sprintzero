@@ -28,13 +28,19 @@ Round 2 read too close to the operator's portfolio (same palette, same component
 - [x] **Site re-skinned on the new tokens**: headlines printed in two plates (`<Overprint>`), numbers that re-register when they change (`<InkNumber>`, replacing the split-flaps), printed CTAs on a green plate, the hero dial as dots, the work section as a zine wall with riso duotone captures and landing stamps, the scope builder as an order slip, a pink closing band, a colophon footer.
 - [x] Still zero layout shift on every page (Cal's iframe on /book: 0.0001 desktop, 0.001 mobile), both editions, 1440 and 390.
 
+## Round 3 follow-up (28 September 2026)
+
+- [x] The misregistered two-ink type is gone everywhere (it was hard on the eyes). Headlines and numbers print in one solid ink; riso stays in the flat inks, halftones, tinted zine pages, duotone captures and stamps.
+- [x] The hero dial (the oval clock) is replaced by a pile of the last three issues (real captures); pointing at it fans it out.
+- [ ] **Pick a new mark** (the 72-dot oval didn't read as a zero). Options sheet sent: A S0 tile, B slashed zero, C print-shop stamp, D Nº0. Then rebuild the mark, favicon, templates and exports on it.
+
 ## Round 2: to confirm
 
 - [ ] **Scope rules** (`src/lib/scope.ts`): the hour estimates per choice, the 8-hour ship block, and the split ($1,500 up to 56 hours, $2,000 up to 72, over 72 = cut or a second sprint). All drafts.
-- [ ] **Creature Clash and Aawas**: the case pages say each MVP was built from the Murmur run of the same idea. Confirm that's how it went. Their "what the foundation asked for" lists come from the runs' Jira boards and PRDs, not from what shipped.
-- [ ] **Aawas 3D** one-liner: "An AI home-design and floor-plan tool: a plot and a family's brief in, a walkable 3D home out." (from the run's PRD).
-- [ ] INR prices for the builder, if INR should show next to USD.
-- [ ] The overrun policy (5% off per late day if the scope didn't change?) before it goes in the FAQ.
+- [x] **Creature Clash and Aawas** were built from their Murmur runs (confirmed 28 September).
+- [x] **Aawas 3D** one-liner, from the operator (em dash removed, per the copy rules).
+- [x] **INR** = USD × 90: ₹1,35,000 / ₹1,80,000. Shown under the price in the scope builder, in the Price copy, the FAQ, llms.txt and a second JSON-LD Offer.
+- [x] **Overrun policy** (the operator left it to Claude; change it if it's wrong): if the agreed scope isn't live at T+72 and the scope hasn't changed, work continues at no extra cost and the delivery invoice drops 5% of the sprint price per day late, capped at 25%. Scope changes mid-sprint are quoted in writing first and move the deadline. In the FAQ, the Price terms and llms.txt.
 - [ ] Flip `MURMUR_EXAMPLES_LIVE` in `src/lib/work.ts` once Murmur's `/examples/*` pages are live (doors-open, 1 October), so the case pages link to each run.
 - [ ] Recapture Murmur's site after doors-open (`npm run capture:work -- --only murmur`); its hero changes.
 - [ ] Creature Clash: a walkthrough recording (device capture) for its case page. Aawas 3D: the live link, then `capture:work` for it.

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import tokens from "@brand/tokens.json";
 import { identify, track } from "@/lib/analytics";
 import { CAL_LINK } from "@/lib/booking";
+import { cn } from "@/lib/cn";
 import { describe, KINDS } from "@/lib/scope";
 import { useScopeParam } from "./useScopeParam";
 
@@ -45,9 +46,12 @@ const FIELD_TITLE = "title";
  * The heavy part of /book, loaded only after SchedulerPanel's gate.
  * Follows the page's day/night theme, pre-fills the booking form from the
  * scope builder, and reports scheduler_loaded and discovery_call_booked.
+ * Cal stays hidden until it says it's ready: its own spinner moves as the
+ * iframe settles, so ours holds the place instead (same spot as the gate's).
  */
 export function CalSchedulerEmbed() {
   const [theme, setTheme] = useState<Theme>(currentTheme);
+  const [ready, setReady] = useState(false);
   const scope = useScopeParam();
   // Prefill the booking form with the scope builder's result, if one came along.
   const prefill: Record<string, string> = scope
@@ -56,6 +60,12 @@ export function CalSchedulerEmbed() {
         [FIELD_TITLE]: `72-hour sprint: ${KINDS.find((k) => k.id === scope.kind)?.label ?? "MVP"}`,
       }
     : {};
+
+  // If Cal never says it's ready, show whatever it has after 20s (the Cal.com link is up top too).
+  useEffect(() => {
+    const t = window.setTimeout(() => setReady(true), 20000);
+    return () => window.clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     const mo = new MutationObserver(() => setTheme(currentTheme()));
@@ -78,7 +88,10 @@ export function CalSchedulerEmbed() {
         cssVarsPerTheme: { light: calVars("light"), dark: calVars("dark") },
       });
 
-      const onReady = () => track.schedulerLoaded();
+      const onReady = () => {
+        setReady(true);
+        track.schedulerLoaded();
+      };
       const onBooked = (e: {
         detail: { data: { uid?: string; startTime?: string; endTime?: string; eventTypeId?: number | null; status?: string } };
       }) => {
@@ -108,11 +121,20 @@ export function CalSchedulerEmbed() {
   }, [theme]);
 
   return (
-    <Cal
-      namespace={NAMESPACE}
-      calLink={CAL_LINK}
-      config={{ theme, layout: "month_view", ...prefill }}
-      style={{ width: "100%", height: "100%", overflow: "auto" }}
-    />
+    <div className="relative min-h-[600px]">
+      {ready ? null : (
+        <div className="absolute inset-0 flex items-center justify-center" aria-busy="true">
+          <p className="t-stamp-s text-ink-3">Loading the calendar</p>
+        </div>
+      )}
+      <div className={cn("transition-opacity duration-[var(--base)]", ready ? "opacity-100" : "invisible opacity-0")}>
+        <Cal
+          namespace={NAMESPACE}
+          calLink={CAL_LINK}
+          config={{ theme, layout: "month_view", ...prefill }}
+          style={{ width: "100%", height: "100%", overflow: "auto" }}
+        />
+      </div>
+    </div>
   );
 }

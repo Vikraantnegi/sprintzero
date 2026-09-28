@@ -1,4 +1,3 @@
-import { Overprint } from "@/components/brand/Ink";
 import { Section } from "@/components/site/Section";
 import { gap } from "@/lib/content";
 
@@ -8,7 +7,7 @@ export function Gap() {
     <Section id="gap" stamp={gap.stamp}>
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
         <h2 data-reveal className="t-display-l lg:col-span-6">
-          <Overprint>{gap.title}</Overprint>
+          {gap.title}
         </h2>
         <p data-reveal className="t-body-l text-ink-2 lg:col-span-5 lg:col-start-8 lg:pt-3">
           {gap.body}

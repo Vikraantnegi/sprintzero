@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Cta } from "@/components/site/Cta";
-import { InkNumber } from "@/components/brand/Ink";
+import { Readout } from "@/components/brand/Readout";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import {
@@ -17,7 +17,7 @@ import {
   type Choice,
   type Scope,
 } from "@/lib/scope";
-import { BOOK_PATH } from "@/lib/site";
+import { BOOK_PATH, inr } from "@/lib/site";
 
 /** How each block prints on the clock: a green halftone, solid green, pink, and ink for the ship block. */
 const TONE: Record<Block["tone"], string> = {
@@ -104,11 +104,11 @@ export function ScopeBuilder() {
         <div className="flex items-baseline justify-between">
           {/* Numeral cut (width 68): the ink cells are sized for it. */}
           <p className="t-display-m text-ink tabular-nums [font-stretch:68%]">
-            <InkNumber value={hoursText} />
+            <Readout value={hoursText} />
             <span className="t-stamp-s ml-1.5 text-ink-3">/{CLOCK}h</span>
           </p>
           <p className="t-display-m text-ink tabular-nums [font-stretch:68%]">
-            <InkNumber value={priceText} />
+            <Readout value={priceText} />
           </p>
         </div>
         <div className="relative mt-2 h-1.5 overflow-hidden bg-bg-2">
@@ -184,15 +184,16 @@ export function ScopeBuilder() {
               <div>
                 <p className="t-stamp-s text-ink-3">On the clock</p>
                 <p className="t-numeral mt-1 text-ink">
-                  <InkNumber value={hoursText} label={`${q.hours} of ${CLOCK} hours`} />
+                  <Readout value={hoursText} label={`${q.hours} of ${CLOCK} hours`} />
                   <span className="t-display-m ml-1 text-ink-3">/{CLOCK}h</span>
                 </p>
               </div>
               <div>
                 <p className="t-stamp-s text-ink-3">Price</p>
                 <p className="t-numeral mt-1 text-ink">
-                  <InkNumber value={priceText} label={q.price ? `${priceText} for one sprint` : "More than one sprint"} />
+                  <Readout value={priceText} label={q.price ? `${priceText} for one sprint` : "More than one sprint"} />
                 </p>
+                <p className="t-stamp-s mt-1.5 h-[1.3em] text-ink-3">{q.price ? `${inr(q.price)} in INR` : "More than one sprint"}</p>
               </div>
             </div>
 

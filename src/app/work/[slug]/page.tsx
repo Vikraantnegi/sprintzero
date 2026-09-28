@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Overprint } from "@/components/brand/Ink";
 import { Closing } from "@/components/home/Closing";
 import { MurmurLink, Outbound, underline, WorkLink } from "@/components/site/Links";
 import { TickBullet } from "@/components/site/Section";
@@ -119,7 +118,7 @@ export default async function WorkPage({ params }: Props) {
         <header className="mt-6 grid gap-8 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
             <h1 className="t-display-xl">
-              <Overprint settle>{b.name}</Overprint>
+              {b.name}
             </h1>
             <p className="t-body-l mt-6 max-w-2xl text-ink-2">{c.summary}</p>
           </div>
@@ -202,7 +201,7 @@ export default async function WorkPage({ params }: Props) {
             <div className="grid gap-8 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <h2 className="t-display-m">
-                  <Overprint offset="0.035em 0.03em">The foundation</Overprint>
+                  The foundation
                 </h2>
                 <p className="t-body mt-4 text-ink-2">
                   A Murmur run of the idea: a voice memo in, and back out a PRD, a competitor map, a brand kit, an engineering brief,
@@ -263,7 +262,7 @@ export default async function WorkPage({ params }: Props) {
             <span>
               <span className="t-stamp-s block text-ink-3">Next build</span>
               <span className="t-display-l mt-2 block transition-transform duration-[var(--base)] ease-snap group-hover:translate-x-1">
-                <Overprint>{next.name}</Overprint>
+                {next.name}
               </span>
             </span>
             <span className="t-stamp-s text-ink-2">

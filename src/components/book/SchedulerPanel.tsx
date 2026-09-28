@@ -50,11 +50,15 @@ export function SchedulerPanel({ className }: { className?: string }) {
           <Outbound />
         </a>
       </div>
-      {/* Always the same height: with or without a scope, nothing below moves. */}
+      {/*
+        Always the same height: with or without a scope, nothing below moves. The scope arrives
+        after hydration (it's in the URL), so both lines use one fixed line box: the mixed-size
+        "Your scope" label can't change the line's height and nudge it.
+      */}
       <div className="flex h-12 items-center justify-between gap-4 border-b border-rule bg-bg-2 px-5">
         {scope && q ? (
           <>
-            <p className="t-small truncate text-ink">
+            <p className="t-small h-6 truncate leading-6 text-ink">
               <span className="t-stamp-s mr-2 text-pink-text">Your scope</span>
               {kind}
               {scope.features.length ? ` + ${scope.features.length} feature${scope.features.length > 1 ? "s" : ""}` : ""} · {q.hours}h ·{" "}
@@ -68,7 +72,7 @@ export function SchedulerPanel({ className }: { className?: string }) {
           </>
         ) : (
           <>
-            <p className="t-small truncate text-ink-2">Want a number first?</p>
+            <p className="t-small h-6 truncate leading-6 text-ink-2">Want a number first?</p>
             {/* Same fixed slot as "Edit", so swapping the text never moves it. */}
             <span className="w-[8.5rem] shrink-0">
               <Link href="/#pricing" className={`t-small text-pink-text ${underline}`}>

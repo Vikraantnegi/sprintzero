@@ -1,8 +1,7 @@
-import { Overprint } from "@/components/brand/Ink";
 import { Cta } from "@/components/site/Cta";
 import { hero } from "@/lib/content";
 import { builds } from "@/lib/work";
-import { HeroDial } from "./HeroDial";
+import { HeroStack } from "./HeroStack";
 
 export function Hero() {
   return (
@@ -14,16 +13,14 @@ export function Hero() {
             {hero.stamp}
           </p>
 
-          {/* Two ink plates; the green one carries the text. Explicit lines: a font swap can't reflow it. */}
+          {/* Explicit lines: a font swap can't reflow it. */}
           <h1 className="t-display-xl mt-7 lg:mt-9">
-            <Overprint settle>
-              {hero.lines.map((line, i) => (
-                <span key={line} className="block">
-                  {line}
-                  {i < hero.lines.length - 1 ? " " : null}
-                </span>
-              ))}
-            </Overprint>
+            {hero.lines.map((line, i) => (
+              <span key={line} className="block">
+                {line}
+                {i < hero.lines.length - 1 ? " " : null}
+              </span>
+            ))}
           </h1>
 
           <p className="t-body-l mt-7 max-w-[36rem] text-ink-2 lg:mt-9">{hero.body}</p>
@@ -53,8 +50,8 @@ export function Hero() {
           </ul>
         </div>
 
-        <div className="flex items-center justify-center pt-8 lg:col-span-5 lg:pt-6">
-          <HeroDial />
+        <div className="flex items-center justify-center pt-4 lg:col-span-5 lg:pt-6">
+          <HeroStack />
         </div>
       </div>
 

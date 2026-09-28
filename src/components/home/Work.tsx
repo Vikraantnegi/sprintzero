@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { Overprint } from "@/components/brand/Ink";
 import { RisoImage } from "@/components/brand/RisoImage";
 import { Section } from "@/components/site/Section";
 import { track } from "@/lib/analytics";
@@ -34,7 +33,7 @@ function Issue({ b, i }: { b: Build; i: number }) {
       </div>
       <div className="relative px-5 pb-6 pt-5">
         <h3 className="t-display-m">
-          <Overprint offset="0.035em 0.03em">{b.name}</Overprint>
+          {b.name}
         </h3>
         <p className="t-small mt-2 max-w-[34ch] text-ink-2">{b.what}</p>
         <div className="mt-5 flex items-end justify-between">
@@ -79,7 +78,7 @@ export function Work() {
     <Section id="work" stamp={work.stamp}>
       <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
         <h2 data-reveal className="t-display-l lg:col-span-7">
-          <Overprint>{work.title}</Overprint>
+          {work.title}
         </h2>
         <p data-reveal className="t-body-l text-ink-2 lg:col-span-4 lg:col-start-9 lg:self-end">
           {work.body}

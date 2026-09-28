@@ -3,7 +3,7 @@
  * confirmed: build times, capacity, terms, what is handed over.
  * No em dashes, no invented numbers, no testimonials until there are real ones.
  */
-import { CAPACITY, PRICE } from "@/lib/site";
+import { CAPACITY, INR_PER_USD, PRICE, PRICE_INR, inr } from "@/lib/site";
 
 export const hero = {
   stamp: "72-hour MVP studio · Chandigarh, India",
@@ -131,7 +131,7 @@ export const pricing = {
   stamp: "Price",
   title: "Price your build.",
   per: "per 72-hour sprint",
-  body: "Pick what has to work on day three. It fills the 72 hours, and the price follows: $1,500 with room to spare, $2,000 for a full sprint. It's a draft until the call, and fixed in writing before you pay anything.",
+  body: `Pick what has to work on day three. It fills the 72 hours, and the price follows: $1,500 (${inr(1500)}) with room to spare, $2,000 (${inr(2000)}) for a full sprint. It's a draft until the call, and fixed in writing before you pay anything.`,
   included: [
     "A foundation if you don't have one: PRD, brand kit, tech design, Jira board",
     "The MVP, built and deployed to production",
@@ -143,7 +143,8 @@ export const pricing = {
   terms: [
     "50% to start, against an invoice",
     "50% on delivery",
-    "Invoiced in USD or INR",
+    `Invoiced in USD, or in INR at ₹${INR_PER_USD} to the dollar`,
+    "Late on the agreed scope: 5% off per day, up to 25%",
     "New features after handover are quoted separately",
     "Support after the first 30 days is billed",
   ],
@@ -184,11 +185,11 @@ export const faq: { stamp: string; title: string; items: Faq[] } = {
     },
     {
       q: "How is the price set?",
-      a: "By scope. A 72-hour MVP costs $1,500 to $2,000: $1,500 when it fits with room to spare, $2,000 for a full sprint. The scope builder on this page gives you a draft number in a few taps; the real one is fixed in writing before you pay. You pay half to start and half on delivery, invoiced in USD or INR.",
+      a: `By scope. A 72-hour MVP costs $1,500 to $2,000 (${PRICE_INR.label}): $1,500 when it fits with room to spare, $2,000 for a full sprint. The scope builder on this page gives you a draft number in a few taps; the real one is fixed in writing before you pay. You pay half to start and half on delivery, invoiced in USD or INR.`,
     },
     {
       q: "What if it isn't done in 72 hours?",
-      a: "Fixed scope is what protects the clock. If something threatens it, we cut or renegotiate early, on the call or in writing, not after the fact. Nobody invents hours at the end.",
+      a: "Then it's on me. If the agreed scope isn't live at T+72 and the scope hasn't changed, I keep going at no extra cost, and the delivery invoice drops by 5% of the sprint price for each day it runs over, up to 25%. If the scope changes mid-sprint, the change is quoted in writing first and the deadline moves with it.",
     },
     {
       q: "What does an MVP include, and what doesn't it?",

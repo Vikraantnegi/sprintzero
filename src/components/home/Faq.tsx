@@ -1,6 +1,5 @@
 "use client";
 
-import { Overprint } from "@/components/brand/Ink";
 import { MurmurLink } from "@/components/site/Links";
 import { Section } from "@/components/site/Section";
 import { track } from "@/lib/analytics";
@@ -15,7 +14,7 @@ export function Faq() {
     <Section id="faq" stamp={faq.stamp}>
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
         <h2 data-reveal className="t-display-l lg:col-span-4">
-          <Overprint>{faq.title}</Overprint>
+          {faq.title}
         </h2>
         <div className="border-t-2 border-ink lg:col-span-8">
           {faq.items.map((item) => (

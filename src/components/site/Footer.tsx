@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Overprint } from "@/components/brand/Ink";
 import { Mark } from "@/components/brand/Mark";
 import { CHANNELS, CONTACT_EMAIL, OPERATOR_HANDLE, OPERATOR_LEGAL_NAME, OPERATOR_LOCATION } from "@/lib/site";
 import { Cta } from "./Cta";
@@ -25,7 +24,7 @@ export function Footer() {
           {/* Sized to its column (the word is ~8.45em wide), so it never runs off the sheet. */}
           <div className="@container min-w-0 flex-1">
             <p className="font-display text-[min(10rem,11.6cqw)] font-[900] uppercase leading-[0.82] tracking-[-0.05em] [font-stretch:132%]">
-              <Overprint>SprintZero</Overprint>
+              SprintZero
             </p>
           </div>
           <Mark cut="dots" className="hidden h-36 w-auto shrink-0 md:block" />

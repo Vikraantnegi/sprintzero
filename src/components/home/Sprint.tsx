@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { InkNumber, Overprint } from "@/components/brand/Ink";
+import { Readout } from "@/components/brand/Readout";
 import { Cta } from "@/components/site/Cta";
 import { MurmurLink } from "@/components/site/Links";
 import { Section } from "@/components/site/Section";
@@ -111,7 +111,7 @@ export function Sprint() {
         {/* Left: title, then the sticky clock (desktop). */}
         <div className="lg:col-span-5">
           <h2 data-reveal className="t-display-l">
-            <Overprint>{sprint.title}</Overprint>
+            {sprint.title}
           </h2>
           <p data-reveal className="t-body-l mt-6 max-w-md text-ink-2">
             {sprint.intro}
@@ -123,7 +123,7 @@ export function Sprint() {
               <div>
                 <p className="t-stamp-s text-ink-3">On the clock</p>
                 <p className="t-numeral mt-2 w-[3.2ch]" aria-hidden>
-                  <InkNumber value={readout.padStart(2, "0")} />
+                  <Readout value={readout.padStart(2, "0")} />
                   <span className="t-display-m ml-1 text-ink-3">h</span>
                 </p>
               </div>

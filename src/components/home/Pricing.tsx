@@ -1,4 +1,3 @@
-import { Overprint } from "@/components/brand/Ink";
 import { Section, TickBullet } from "@/components/site/Section";
 import { pricing } from "@/lib/content";
 import { ScopeBuilder } from "./ScopeBuilder";
@@ -9,7 +8,7 @@ export function Pricing() {
     <Section id="pricing" stamp={pricing.stamp}>
       <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:gap-8">
         <h2 data-reveal className="t-display-l lg:col-span-5">
-          <Overprint>{pricing.title}</Overprint>
+          {pricing.title}
         </h2>
         <p data-reveal className="t-body-l text-ink-2 lg:col-span-6 lg:col-start-7 lg:self-end">
           {pricing.body}

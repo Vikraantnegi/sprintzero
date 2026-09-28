@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { SchedulerPanel } from "@/components/book/SchedulerPanel";
-import { Overprint } from "@/components/brand/Ink";
 import { MurmurLink } from "@/components/site/Links";
 import { TickBullet } from "@/components/site/Section";
 import { booking } from "@/lib/booking";
@@ -29,7 +28,7 @@ export default function BookPage() {
           </p>
           {/* Non-breaking hyphen: never split "30-minute" across lines. */}
           <h1 className="t-display-l mt-6">
-            <Overprint>{booking.title.replace("30-minute", "30‑minute")}</Overprint>
+            {booking.title.replace("30-minute", "30‑minute")}
           </h1>
           <p className="t-body-l mt-5 text-ink-2">{booking.body}</p>
         </div>

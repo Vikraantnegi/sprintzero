@@ -1,4 +1,3 @@
-import { Overprint } from "@/components/brand/Ink";
 
 /** Header block for inner pages: stamp, H1 (printed in two plates), intro. */
 export function PageHead({ stamp, title, intro }: { stamp: string; title: string; intro?: string }) {
@@ -9,7 +8,7 @@ export function PageHead({ stamp, title, intro }: { stamp: string; title: string
         {stamp}
       </p>
       <h1 className="t-display-l mt-6">
-        <Overprint>{title}</Overprint>
+        {title}
       </h1>
       {intro ? <p className="t-body-l mt-6 text-ink-2">{intro}</p> : null}
     </div>

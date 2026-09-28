@@ -189,16 +189,6 @@ html.js [data-reveal] {
   transition-delay: calc(var(--reveal-i, 0) * 70ms);
 }
 
-/* The mark's ticks fill one by one on load (hero dial). */
-@keyframes tick-on {
-  from {
-    opacity: 0.18;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 @keyframes rise {
   from {
     opacity: 0;
@@ -227,36 +217,6 @@ html.js [data-reveal] {
   }
 }
 
-/* Hero dial: 72 ticks fill one at a time, 14ms apart, starting at 280ms. */
-.dial-tick {
-  animation: tick-on 1ms steps(1, jump-start) both;
-  animation-delay: calc(280ms + var(--i) * var(--tick));
-}
-
-/* Centre count 00 → 72 in the same 72 steps (CSS counter on a typed property). */
-@property --dial-n {
-  syntax: "<integer>";
-  initial-value: 72;
-  inherits: false;
-}
-@keyframes dial-count {
-  from {
-    --dial-n: 0;
-  }
-  to {
-    --dial-n: 72;
-  }
-}
-.dial-count {
-  display: inline-block;
-  white-space: nowrap;
-  animation: dial-count calc(72 * var(--tick)) steps(72, end) 280ms both;
-  counter-reset: dial var(--dial-n);
-}
-.dial-count::after {
-  content: counter(dial, decimal-leading-zero);
-}
-
 /* Hatching for hours that don't fit the clock (a pattern, not a gradient wash). */
 .hatch {
   background-image: repeating-linear-gradient(
@@ -264,11 +224,6 @@ html.js [data-reveal] {
     color-mix(in oklab, var(--bg) 78%, transparent) 0 3px,
     transparent 3px 7px
   );
-}
-
-/* Once someone scrubs the hero dial, the load animation hands over to inline opacity. */
-.dial[data-touched] .dial-tick {
-  animation: none;
 }
 
 /* Range input as a clock hand: ink track, a pink thumb. */
@@ -321,21 +276,8 @@ html.js [data-reveal] {
   background-size: 7px 7px;
 }
 
-/* Ink plates: the pink plate prints over the green one and blends like ink
-   (multiply on paper, screen at night). Used by <Overprint>. */
-.plate-green {
-  color: var(--green);
-}
-.plate-pink {
-  color: var(--pink);
-  mix-blend-mode: var(--blend);
-}
-.plate-ink {
-  color: var(--overprint);
-}
-
-/* A printed button: the face sits on a green plate; hover nudges the face
-   into register and back (transform only). */
+/* A printed button: the face sits on a green plate; hover presses the face
+   toward it (transform only). */
 .printed {
   position: relative;
   isolation: isolate;
@@ -405,27 +347,14 @@ html.js [data-reveal]:not([data-in]) .stamp-land {
   opacity: 0;
 }
 
-/* Registration: plates arrive a little out and settle to their misregistration. */
-@keyframes register-in {
+/* A readout character that changed drops into its cell (transform + opacity). */
+@keyframes readout-in {
   from {
-    transform: translate(calc(var(--mx, 4px) * 3), calc(var(--my, 3px) * 3));
-    opacity: 0.4;
+    opacity: 0;
+    transform: translateY(-0.14em);
   }
   to {
-    transform: translate(var(--mx, 4px), var(--my, 3px));
     opacity: 1;
-  }
-}
-
-/* The hero dial's pink plate arrives out of register and settles. */
-@keyframes plate-settle {
-  from {
-    transform: translate(7px, 5px);
-  }
-  to {
     transform: none;
   }
-}
-.dial-plate {
-  animation: plate-settle 900ms var(--ease-settle) 300ms both;
 }

@@ -44,17 +44,14 @@ export function Mark({ cut = "ring", className, title }: MarkProps) {
   );
 }
 
-/** Mark + wordmark. The wordmark prints in two plates like everything else. */
+/** Mark + wordmark, in one solid ink. */
 export function Wordmark({ className, studios = true }: { className?: string; studios?: boolean }) {
   return (
     <span className={cn("inline-flex items-center gap-[0.45em] leading-none", className)}>
       <Mark cut="ring" className="h-[1.15em] w-auto shrink-0" />
       {/* Fixed box (sized for Anybody at this width) so a font swap can't slide "Studios". */}
       <span className="relative inline-block w-[9.1em] isolate font-display text-[1em] font-[900] uppercase tracking-[-0.03em] [font-stretch:138%]">
-        <span className="text-ink">SprintZero</span>
-        <span aria-hidden className="absolute inset-0 translate-x-[0.06em] translate-y-[0.05em] text-pink [mix-blend-mode:var(--blend)]">
-          SprintZero
-        </span>
+        SprintZero
       </span>
       {studios ? <span className="t-stamp-s mt-[0.1em] text-ink-3">Studios</span> : null}
     </span>

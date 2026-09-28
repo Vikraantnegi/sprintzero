@@ -1,12 +1,12 @@
 # SprintZero Studios
 
-> A one-operator studio in Chandigarh, India, that builds and deploys a working MVP in one fixed 72-hour sprint. Fixed scope, $1,500 to $2,000 per sprint. The client owns the code, the infrastructure and the keys.
+> A one-operator studio in Chandigarh, India, that builds and deploys a working MVP in one fixed 72-hour sprint. Fixed scope, $1,500 to $2,000 per sprint (₹1,35,000 to ₹1,80,000). The client owns the code, the infrastructure and the keys.
 
 SprintZero Studios is run by one person, Asuma (@AsumaCodes), who scopes, builds, deploys and hands over every project. Capacity is two to four sprints a month.
 
 ## Price
 
-$1,500 for a scope that fits one sprint with room to spare; $2,000 for a full 72-hour sprint; larger scopes are cut to fit or split across sprints on the call. The price is fixed in writing before any payment.
+$1,500 for a scope that fits one sprint with room to spare; $2,000 for a full 72-hour sprint; larger scopes are cut to fit or split across sprints on the call. The price is fixed in writing before any payment. Invoiced in USD, or in INR at ₹90 to the dollar. If the agreed scope isn't live at 72 hours and the scope hasn't changed, work continues at no extra cost and the delivery invoice drops 5% per day late, up to 25%.
 
 ## How a sprint works
 
@@ -25,7 +25,7 @@ Most sprints run Friday to Sunday; urgent ones can run midweek. Invoices in USD 
 - [Murmur](https://sprint0.trymurmur.studio/work/murmur), 3 days: voice memo to PRD, brand kit, tech design and Jira board. Live: https://www.trymurmur.studio
 - [Creature Clash](https://sprint0.trymurmur.studio/work/creature-clash), 2 days: a creature battler for phones, built in React Native from a Murmur foundation (2:56 memo, 9m 22s run, 12 epics, 47 stories). Not public yet.
 - [Sukhna Lake 3D](https://sprint0.trymurmur.studio/work/sukhna-lake-3d), 1 day: a winter-morning jog around Chandigarh's Sukhna Lake in the browser, built with three.js. Live: https://sukhna-lake.trymurmur.studio
-- [Aawas 3D](https://sprint0.trymurmur.studio/work/aawas-3d), 2 days: an AI home-design and floor-plan tool with a walkable 3D model, from a Murmur foundation (1:57 memo, 7m 42s run, 11 epics, 39 stories). Live link soon.
+- [Aawas 3D](https://sprint0.trymurmur.studio/work/aawas-3d), 2 days: a browser app where an Indian family speaks their plot and household into a walkable 3D house model, from a Murmur foundation (1:57 memo, 7m 42s run, 11 epics, 39 stories). Live link soon.
 - Propel, 1 week: an AI marketing CRM. Live: https://trypropel.ai
 
 ## Key pages

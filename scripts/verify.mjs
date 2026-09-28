@@ -6,6 +6,7 @@
  *   npm run verify -- --base http://localhost:3000 --out .verify --pages /,/book
  *   npm run verify -- --slow                        # throttle network (slow 4G) to catch font-swap shifts
  *
+ * Every page loads in a fresh browser context (cold cache), as if it were the landing page.
  * For each capture it records: cumulative layout shift (with sources), LCP,
  * console errors, and horizontal overflow. Screenshots go to <out>/<page>-<width>-<theme>.png
  * and a summary to <out>/report.json. Exits 1 if any page shifts, overflows or logs an error.
@@ -63,20 +64,21 @@ let failed = 0;
 for (const width of widths) {
   const mobile = width < 768;
   for (const theme of themes) {
-    const ctx = await browser.newContext({
-      viewport: { width, height: mobile ? 844 : 900 },
-      deviceScaleFactor: 1,
-      isMobile: mobile,
-      hasTouch: mobile,
-    });
-    await ctx.addInitScript((t) => {
-      try {
-        localStorage.setItem("sz-theme", t);
-      } catch {}
-    }, theme);
-    await ctx.addInitScript(PROBE);
-
     for (const p of pages) {
+      // A fresh context per page: a cold cache, like a visitor landing on this page first,
+      // so font swaps and late images show up on every page, not just the first one loaded.
+      const ctx = await browser.newContext({
+        viewport: { width, height: mobile ? 844 : 900 },
+        deviceScaleFactor: 1,
+        isMobile: mobile,
+        hasTouch: mobile,
+      });
+      await ctx.addInitScript((t) => {
+        try {
+          localStorage.setItem("sz-theme", t);
+        } catch {}
+      }, theme);
+      await ctx.addInitScript(PROBE);
       const page = await ctx.newPage();
       const errors = [];
       const expect404 = p.includes("does-not-exist");
@@ -146,8 +148,8 @@ for (const width of widths) {
         for (const e of errors) console.log(`    error ${e}`);
       }
       await page.close();
+      await ctx.close();
     }
-    await ctx.close();
   }
 }
 await browser.close();
