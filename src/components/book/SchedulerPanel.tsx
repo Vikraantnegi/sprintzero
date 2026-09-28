@@ -84,14 +84,14 @@ export function SchedulerPanel({ className }: { className?: string }) {
       </div>
       <div
         ref={gateRef}
-        className="min-h-[640px] w-full min-w-0 px-2 py-3 md:min-h-[600px]"
+        className="min-h-[640px] w-full min-w-0 py-3 sm:px-2 lg:min-h-[560px]"
         onPointerEnter={() => setLoad(true)}
         onFocusCapture={() => setLoad(true)}
       >
         {load ? (
           <CalSchedulerEmbed />
         ) : (
-          <div className="flex min-h-[600px] items-center justify-center" aria-busy="true">
+          <div className="flex min-h-[600px] items-center justify-center lg:min-h-[536px]" aria-busy="true">
             <p className="t-stamp-s text-ink-3">Loading the calendar</p>
           </div>
         )}

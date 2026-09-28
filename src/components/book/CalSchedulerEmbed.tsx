@@ -124,11 +124,12 @@ export function CalSchedulerEmbed() {
     };
   }, [theme]);
 
+  // Reserved height: Cal's month view is ~536px tall from lg up; its stacked phone layout is taller.
   return (
-    <div className="relative min-h-[600px]">
+    <div className="relative min-h-[600px] lg:min-h-[536px]">
       {/* A fixed box at the top, like the gate's: Cal growing underneath can't move the label. */}
       {ready ? null : (
-        <div className="absolute inset-x-0 top-0 flex h-[600px] items-center justify-center" aria-busy="true">
+        <div className="absolute inset-x-0 top-0 flex h-[600px] items-center justify-center lg:h-[536px]" aria-busy="true">
           <p className="t-stamp-s text-ink-3">Loading the calendar</p>
         </div>
       )}
@@ -137,7 +138,7 @@ export function CalSchedulerEmbed() {
           namespace={NAMESPACE}
           calLink={CAL_LINK}
           config={{ theme, layout: "month_view", ...prefill }}
-          style={{ width: "100%", height: "100%", overflow: "auto" }}
+          style={{ width: "100%", height: "100%" }}
         />
       </div>
     </div>
