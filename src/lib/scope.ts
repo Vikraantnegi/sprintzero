@@ -4,9 +4,11 @@
  * Confirmed by the operator (28 September 2026): the hours per choice, the
  * 8-hour ship block, the $1,500 / $2,000 split at 56 hours, and "more than one
  * sprint" past 72 (the call decides: cut to fit or two sprints), shown with an
- * estimate at the sprint's own hourly rate. Change them
- * here and everything else follows: the ruler, the price, the booking prefill
- * and the analytics.
+ * estimate at the sprint's own hourly rate. Several build types can be picked:
+ * the biggest counts in full and each extra one at two-thirds, since they share
+ * the login, data model and deploy pipeline (confirmed 28 September). Change
+ * them here and everything else follows: the ruler, the price, the booking
+ * prefill and the analytics.
  */
 import { PRICE } from "@/lib/site";
 
@@ -17,6 +19,8 @@ export const SHIP_HOURS = 8;
 export const FLOOR_UP_TO = 56;
 /** Past 72 hours, the estimate adds the extra hours at the sprint's own rate: $2,000 / 72h ≈ $28. */
 export const HOURLY = Math.round(PRICE.max / CLOCK);
+/** An extra build type shares the core (login, data model, deploy), so it counts at this share of its hours. */
+export const EXTRA_KIND_SHARE = 2 / 3;
 
 export type Choice = { id: string; label: string; hours: number; note?: string };
 
@@ -47,8 +51,25 @@ export const PLANS: Choice[] = [
   { id: "docs", label: "A PRD or designs", hours: 0, note: "The build starts from your documents" },
 ];
 
-export type Scope = { kind: string; features: string[]; plan: string };
-export const DEFAULT_SCOPE: Scope = { kind: "saas", features: ["auth"], plan: "idea" };
+/** At least one build type; features and plan as picked. */
+export type Scope = { kinds: string[]; features: string[]; plan: string };
+export const DEFAULT_SCOPE: Scope = { kinds: ["saas"], features: ["auth"], plan: "idea" };
+
+/** The picked build types, biggest first (ties keep list order): the first counts in full. */
+export function pickedKinds(scope: Scope): Choice[] {
+  const picked = KINDS.filter((k) => scope.kinds.includes(k.id));
+  return (picked.length ? picked : [KINDS[0]]).slice().sort((a, b) => b.hours - a.hours);
+}
+
+/** "A", "A and B", "A, B and C". */
+export function listLabels(labels: string[]): string {
+  return labels.length < 2 ? (labels[0] ?? "") : `${labels.slice(0, -1).join(", ")} and ${labels.at(-1)}`;
+}
+
+/** The build types in words, biggest first. */
+export function kindsLabel(scope: Scope): string {
+  return listLabels(pickedKinds(scope).map((k) => k.label));
+}
 
 export type Block = { id: string; label: string; hours: number; start: number; tone: "plan" | "core" | "feature" | "ship" };
 
@@ -66,7 +87,7 @@ export type Quote = {
 
 /** Lay the choices out on the 72-hour clock and price them. */
 export function quote(scope: Scope): Quote {
-  const kind = KINDS.find((k) => k.id === scope.kind) ?? KINDS[0];
+  const kinds = pickedKinds(scope);
   const plan = PLANS.find((p) => p.id === scope.plan) ?? PLANS[0];
   const features = FEATURES.filter((f) => scope.features.includes(f.id));
 
@@ -78,7 +99,11 @@ export function quote(scope: Scope): Quote {
     t += hours;
   };
   add(`plan-${plan.id}`, plan.id === "idea" ? "Foundation (Murmur)" : "Read your docs", plan.hours, "plan");
-  add(`kind-${kind.id}`, kind.label, kind.hours, "core");
+  kinds.forEach((k, i) =>
+    i === 0
+      ? add(`kind-${k.id}`, k.label, k.hours, "core")
+      : add(`kind-${k.id}`, `${k.label}, sharing the core`, Math.round(k.hours * EXTRA_KIND_SHARE), "core"),
+  );
   for (const f of features) add(`feature-${f.id}`, f.label, f.hours, "feature");
   add("ship", "Ship: deploy, test pass, walkthrough", SHIP_HOURS, "ship");
 
@@ -92,7 +117,7 @@ export function quote(scope: Scope): Quote {
 
 /** Plain-text scope for the booking form and the URL. */
 export function describe(scope: Scope, q = quote(scope)) {
-  const kind = KINDS.find((k) => k.id === scope.kind)?.label ?? scope.kind;
+  const kind = kindsLabel(scope);
   const feats = FEATURES.filter((f) => scope.features.includes(f.id)).map((f) => f.label.toLowerCase());
   const plan = PLANS.find((p) => p.id === scope.plan)?.label ?? scope.plan;
   const price = q.price
@@ -101,15 +126,16 @@ export function describe(scope: Scope, q = quote(scope)) {
   return `${kind}${feats.length ? ` with ${feats.join(", ")}` : ""}. Starting from: ${plan.toLowerCase()}. Estimate: ${q.hours} of ${CLOCK} hours, ${price}. (From the scope builder on sprint0.trymurmur.studio)`;
 }
 
-/** Compact URL form: kind~feature.feature~plan */
+/** Compact URL form: kind.kind~feature.feature~plan (a single kind is the older, still valid form). */
 export function encodeScope(s: Scope) {
-  return [s.kind, s.features.join("."), s.plan].join("~");
+  return [s.kinds.join("."), s.features.join("."), s.plan].join("~");
 }
 
 export function decodeScope(raw: string | null | undefined): Scope | null {
   if (!raw) return null;
-  const [kind, feats = "", plan = "idea"] = raw.split("~");
-  if (!KINDS.some((k) => k.id === kind)) return null;
+  const [kindsRaw = "", feats = "", plan = "idea"] = raw.split("~");
+  const kinds = kindsRaw.split(".").filter((k) => KINDS.some((x) => x.id === k));
+  if (!kinds.length) return null;
   const features = feats.split(".").filter((f) => FEATURES.some((x) => x.id === f));
-  return { kind, features, plan: PLANS.some((p) => p.id === plan) ? plan : "idea" };
+  return { kinds, features, plan: PLANS.some((p) => p.id === plan) ? plan : "idea" };
 }

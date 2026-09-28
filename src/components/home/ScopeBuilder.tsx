@@ -84,7 +84,7 @@ export function ScopeBuilder() {
   const touch = (next: Scope) => {
     if (!started) {
       setStarted(true);
-      track.scopeStarted(next.kind);
+      track.scopeStarted(next.kinds.join(","));
     }
     setScope(next);
   };
@@ -134,11 +134,26 @@ export function ScopeBuilder() {
       {/* Choices */}
       <div className="flex flex-col gap-9 lg:col-span-5">
         <fieldset>
-          <legend className="t-stamp-s mb-3 text-ink-3">01 · What is it</legend>
-          <div role="radiogroup" aria-label="What is it" className="flex flex-wrap gap-2">
-            {KINDS.map((k) => (
-              <Chip key={k.id} choice={k} role="radio" on={scope.kind === k.id} onClick={() => touch({ ...scope, kind: k.id })} />
-            ))}
+          <legend className="t-stamp-s mb-1.5 text-ink-3">01 · What is it</legend>
+          <p className="t-small mb-3 text-ink-3">One or more. Extra types share the core, so they count at two-thirds.</p>
+          <div role="group" aria-label="What is it" className="flex flex-wrap gap-2">
+            {KINDS.map((k) => {
+              const on = scope.kinds.includes(k.id);
+              // Always at least one build type: the last one can't be switched off.
+              const last = on && scope.kinds.length === 1;
+              return (
+                <Chip
+                  key={k.id}
+                  choice={k}
+                  role="checkbox"
+                  on={on}
+                  onClick={() => {
+                    if (last) return;
+                    touch({ ...scope, kinds: on ? scope.kinds.filter((x) => x !== k.id) : [...scope.kinds, k.id] });
+                  }}
+                />
+              );
+            })}
           </div>
         </fieldset>
         <fieldset>
@@ -285,7 +300,8 @@ export function ScopeBuilder() {
                 href={href}
                 onBeforeNavigate={() =>
                   track.scopeCompleted({
-                    kind: scope.kind,
+                    kinds: scope.kinds.join(","),
+                    kind_count: scope.kinds.length,
                     features: scope.features.join(","),
                     feature_count: scope.features.length,
                     plan: scope.plan,

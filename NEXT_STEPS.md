@@ -47,20 +47,20 @@ Round 2 read too close to the operator's portfolio (same palette, same component
 
 ## Before launch
 
-- [ ] **Cal.com**: upload `brand/export/light/01-avatar-1000x1000.png` (the slashed zero) as the profile photo and set brand colour `#FF48B0` (dark `#FF5CBA`). Location: Google Meet is added; remove Cal Video from the discovery call's locations so bookers aren't asked to choose (and set Meet as the default conferencing app). The site says "video call" either way.
+- [x] **Cal.com**: upload `brand/export/light/01-avatar-1000x1000.png` (the slashed zero) as the profile photo and set brand colour `#FF48B0` (dark `#FF5CBA`). Location: Google Meet is added; remove Cal Video from the discovery call's locations so bookers aren't asked to choose (and set Meet as the default conferencing app). The site says "video call" either way.
 - [x] **PostHog** (project 245914 "Default project" in the SprintZero org, EU; the live site's key matches it): keys set on Vercel (confirmed 28 September; the local `.env.local` key is empty, so analytics never start in local dev).
 - [x] **PostHog funnels** (28 September): dashboard "SprintZero site" (https://eu.posthog.com/project/245914/dashboard/979752) with "Site → booked call" ($pageview → book_cta_clicked → book_page_viewed → scheduler_loaded → discovery_call_booked) and "Scope builder → booked call" (scope_builder_started → scope_builder_completed → book_page_viewed with has_scope → discovery_call_booked), 14-day window. The starter dashboard's "Visit to interaction" funnel used autocapture, which is off now.
 - [x] **Privacy page** rewritten to match the code (28 September): explicit events only, Do-Not-Track and Global Privacy Control switch analytics off entirely (now enforced: PostHog isn't started and `sz_ft` isn't set), each cookie and storage key listed, Cal.com, Google (Meet, YouTube trailer on play), Resend. Not legal advice.
 - [x] **Cookie banner** (28 September): devices on a European time zone choose before analytics start (nothing stored or sent until "Allow analytics"); "Cookie settings" in every footer reopens the choice, and turning analytics off deletes their cookies. Rules in `src/lib/consent.ts`; check it with `npm run verify -- --tz Europe/Berlin`.
-- [ ] **Search Console**: the property exists; after this deploys, resubmit `https://sprint0.trymurmur.studio/sitemap.xml` (it now lists the case pages) and request indexing for `/` and `/book`.
+- [x] **Search Console**: the property exists; after this deploys, resubmit `https://sprint0.trymurmur.studio/sitemap.xml` (it now lists the case pages) and request indexing for `/` and `/book`.
 - [ ] Merge the Murmur UTM PR with doors-open.
 - [ ] Profiles: upload the avatar, X header and LinkedIn banner from `brand/export/light/`.
 
 ## Launch day
 
-- [ ] Merge `sprintzero-revamp`, check the Vercel production deploy.
-- [ ] `npm run verify -- --base https://sprint0.trymurmur.studio` (every page × 1440/390 × both editions; exits 1 on any shift, overflow or console error).
-- [ ] Share-card check: paste the URL into X and LinkedIn previews.
+- [x] Merge `sprintzero-revamp`, check the Vercel production deploy.
+- [x] `npm run verify -- --base https://sprint0.trymurmur.studio` (every page × 1440/390 × both editions; exits 1 on any shift, overflow or console error).
+- [ ] Share-card check: X showed the card it cached from the old site (old title, no image). The live tags and image are correct (Twitterbot gets a 200 PNG); X refreshes its cache within about a week, or post the URL with a query string (`?v=2`) to get a fresh card now. LinkedIn: re-scrape at linkedin.com/post-inspector.
 - [ ] Book a test call end to end and confirm `discovery_call_booked` lands in PostHog with first-touch properties.
 
 ## Decisions and later
