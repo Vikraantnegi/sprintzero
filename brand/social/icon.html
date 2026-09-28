@@ -4,24 +4,14 @@
 <meta charset="utf-8">
 <link rel="stylesheet" href="../shared/brand.css">
 <script src="../shared/marks.js"></script>
+<script src="../shared/brand.js" defer></script>
 <title>SprintZero · icon</title>
 <style>
-  .artboard { display: grid; place-items: center; }
-  .artboard [data-mark] { height: 64%; }
-  .artboard.dots [data-mark] { height: 70%; }
+  /* App icons and the logo file: the tile, square (platforms round the corners themselves). */
+  [data-mark] { display: block; width: 100%; height: 100%; }
 </style>
-<script>
-  // ?cut=dots renders the 72-dot mark (the logo file); the default ring cut is for app icons.
-  document.addEventListener("DOMContentLoaded", function () {
-    if (new URLSearchParams(location.search).get("cut") !== "dots") return;
-    var art = document.querySelector(".artboard");
-    art.classList.add("dots");
-    art.querySelector("[data-mark]").dataset.mark = "dots";
-  });
-</script>
-<script src="../shared/brand.js" defer></script>
 </head>
 <body>
-<div class="artboard" data-w="512" data-h="512"><span data-mark="ring"></span></div>
+<div class="artboard" data-w="512" data-h="512"><span data-mark="tile"></span></div>
 </body>
 </html>

@@ -35,8 +35,8 @@ const assets = [
   { file: "end-card.html", name: "05-end-card-1080x1920", w: 1080, h: 1920 },
   { file: "icon.html", name: "06-icon-512", w: 512, h: 512 },
   { file: "icon.html", name: "06-icon-180", w: 180, h: 180 },
-  { file: "icon.html", name: "07-mark-512", w: 512, h: 512, q: { cut: "dots" } },
-  { file: "foundations.html", name: "sprintzero-brand-foundations-v2.0", w: 1440, h: 1000, fullPage: true },
+  { file: "icon.html", name: "07-mark-512", w: 512, h: 512 },
+  { file: "foundations.html", name: "sprintzero-brand-foundations-v2.1", w: 1440, h: 1000, fullPage: true },
 ];
 
 const themes = typeof flag("theme") === "string" ? [flag("theme")] : ["light", "dark"];

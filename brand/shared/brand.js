@@ -3,9 +3,8 @@
  * - ?theme=light|dark    sets <html data-theme> (day print is the primary edition)
  * - ?w=&h=               artboard size (else the artboard's data-w/data-h)
  * - ?text=               overrides [data-text] (simple HTML allowed: <br>, <span class="line">)
- * - [data-mark="dots"]   the 72-dot mark; [data-mark="ring"] the small cut (from marks.js)
- * - [data-op]            text printed in two plates (green, then pink out of register)
- * - [data-wordmark]      the wordmark: ring mark, SPRINTZERO in two plates, "Studios"
+ * - [data-mark="zero"]   the slashed zero; [data-mark="tile"] the zero on the riso-black tile (from marks.js)
+ * - [data-wordmark]      the wordmark: the zero, SPRINTZERO, "Studios"
  * - [data-dots]          the 72-hour dot ruler
  * - [data-arrow]         the CTA arrow
  * - [data-hex="--token"] prints the token's value as resolved on that element
@@ -33,22 +32,12 @@
     document.querySelectorAll("[data-wordmark]").forEach(function (el) {
       el.classList.add("wordmark");
       el.innerHTML =
-        '<span data-mark="ring"></span>' +
-        '<span class="word">SprintZero<span class="p" aria-hidden="true">SprintZero</span></span>' +
+        '<span data-mark="zero"></span>' +
+        '<span class="word">SprintZero</span>' +
         (el.dataset.wordmark === "bare" ? "" : '<span class="studios">Studios</span>');
     });
     document.querySelectorAll("[data-mark]").forEach(function (el) {
-      el.innerHTML = el.dataset.mark === "dots" ? window.SZ_MARKS.dots : window.SZ_MARKS.ring;
-    });
-    document.querySelectorAll("[data-op]").forEach(function (el) {
-      var html = el.innerHTML;
-      el.classList.add("op");
-      if (el.dataset.op) {
-        var off = el.dataset.op.split(" ");
-        el.style.setProperty("--mx", off[0]);
-        el.style.setProperty("--my", off[1] || off[0]);
-      }
-      el.innerHTML = '<span class="g">' + html + '</span><span class="p" aria-hidden="true">' + html + "</span>";
+      el.innerHTML = el.dataset.mark === "tile" ? window.SZ_MARKS.tile : window.SZ_MARKS.zero;
     });
     document.querySelectorAll("[data-dots]").forEach(function (el) {
       var out = "";

@@ -122,8 +122,9 @@ export function CalSchedulerEmbed() {
 
   return (
     <div className="relative min-h-[600px]">
+      {/* A fixed box at the top, like the gate's: Cal growing underneath can't move the label. */}
       {ready ? null : (
-        <div className="absolute inset-0 flex items-center justify-center" aria-busy="true">
+        <div className="absolute inset-x-0 top-0 flex h-[600px] items-center justify-center" aria-busy="true">
           <p className="t-stamp-s text-ink-3">Loading the calendar</p>
         </div>
       )}

@@ -1,13 +1,7 @@
-export const VIEW: { width: number; height: number };
-export const MISREG: { x: number; y: number };
-export const RING: { rx: number; ry: number; stroke: number };
-export type Dot = { i: number; cx: number; cy: number; r: number; kind: "start" | "day" | "dot" };
-export function dotRing(o?: { dots?: number; rx?: number; ry?: number; rMin?: number; rMax?: number; startR?: number }): Dot[];
-export function markSvg(o?: {
-  cut?: "dots" | "ring";
-  green?: string;
-  pink?: string;
-  blend?: string;
-  title?: string;
-  tile?: string;
-}): string;
+export const ZERO: { width: number; height: number; stroke: number };
+export const ZERO_PARTS: {
+  ring: { x: number; y: number; width: number; height: number; rx: number; strokeWidth: number };
+  slash: { x1: number; y1: number; x2: number; y2: number; strokeWidth: number };
+};
+export const TILE: { size: number; zeroHeight: number; ink: string };
+export function markSvg(o?: { ink?: string; tile?: string; radius?: number; title?: string }): string;

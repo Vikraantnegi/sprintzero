@@ -20,11 +20,11 @@
 </script>
 <script src="../shared/brand.js" defer></script>
 <style>
-  .artboard { padding: 52px 64px 46px; display: grid; grid-template-columns: 1fr 500px; grid-template-rows: auto 1fr auto; column-gap: 56px; }
+  .artboard { padding: 52px 64px 46px; display: grid; grid-template-columns: minmax(0, 1fr) 480px; grid-template-rows: auto 1fr auto; column-gap: 56px; }
   .top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
   .top [data-wordmark] { font-size: 24px; }
   .left { display: flex; flex-direction: column; justify-content: center; }
-  h1 { font-size: 92px; }
+  h1 { font-size: 80px; }
   .time { font-size: 104px; margin-top: 22px; }
   .time .stamp { display: block; font-size: 16px; margin-bottom: 10px; font-stretch: 100%; }
   /* A page from the zine wall: tinted paper, an ink border, a little crooked. */
@@ -49,8 +49,8 @@
     <span class="stamp" style="font-size:14px">Recent build · No. <span data-param="issue">01</span></span>
   </div>
   <div class="left">
-    <h1 class="display"><span data-op><span data-param="name">Murmur</span></span></h1>
-    <p class="numeral time"><span class="stamp">MVP in</span><span data-op="0.04em 0.03em"><span data-param="time">3 days</span></span></p>
+    <h1 class="display"><span><span data-param="name">Murmur</span></span></h1>
+    <p class="numeral time"><span class="stamp">MVP in</span><span><span data-param="time">3 days</span></span></p>
   </div>
   <figure class="zine">
     <div class="cap"><span class="stamp">No. <span data-param="issue">01</span></span><span class="stamp" data-param="kind">Web app</span></div>

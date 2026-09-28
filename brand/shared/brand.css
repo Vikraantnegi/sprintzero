@@ -88,33 +88,7 @@ body {
   background: #19171a;
 }
 
-/* ---------- Ink plates ---------- */
-
-/* [data-op] text prints twice (brand.js): green plate in register, pink plate
-   out of register and blended, so the overlap overprints. */
-.op {
-  position: relative;
-  display: inline-block;
-  isolation: isolate;
-}
-.op > .g {
-  color: var(--green);
-}
-.op > .p {
-  position: absolute;
-  inset: 0;
-  color: var(--pink);
-  mix-blend-mode: var(--blend);
-  transform: translate(var(--mx, 0.045em), var(--my, 0.035em));
-}
-/* On the band the text is riso black and the plate is green. */
-.band .op > .g {
-  color: #19171a;
-}
-.band .op > .p {
-  color: var(--band-plate);
-  mix-blend-mode: multiply;
-}
+/* ---------- Print ---------- */
 
 /* Halftone screens: real dots, never a gradient wash. */
 .ht-pink {
@@ -157,29 +131,14 @@ body {
   height: 1.15em;
 }
 .wordmark .word {
-  position: relative;
-  isolation: isolate;
   font-weight: 900;
   font-stretch: 138%;
   letter-spacing: -0.03em;
   text-transform: uppercase;
 }
-.wordmark .word > .p {
-  position: absolute;
-  inset: 0;
-  color: var(--pink);
-  mix-blend-mode: var(--blend);
-  transform: translate(0.06em, 0.05em);
-}
-/* On the band the mark prints in riso black with a green plate, like the type. */
-.band [data-mark] {
-  --green: #19171a;
-  --pink: var(--band-plate);
-  --blend: multiply;
-}
-.band .wordmark .word > .p {
-  color: var(--band-plate);
-  mix-blend-mode: multiply;
+/* On the pink band the zero prints in riso black. */
+.band [data-mark="zero"] {
+  --pink: #19171a;
 }
 .wordmark .studios {
   font-family: var(--family-mono);

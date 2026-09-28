@@ -32,7 +32,7 @@ Round 2 read too close to the operator's portfolio (same palette, same component
 
 - [x] The misregistered two-ink type is gone everywhere (it was hard on the eyes). Headlines and numbers print in one solid ink; riso stays in the flat inks, halftones, tinted zine pages, duotone captures and stamps.
 - [x] The hero dial (the oval clock) is replaced by a pile of the last three issues (real captures); pointing at it fans it out.
-- [ ] **Pick a new mark** (the 72-dot oval didn't read as a zero). Options sheet sent: A S0 tile, B slashed zero, C print-shop stamp, D Nº0. Then rebuild the mark, favicon, templates and exports on it.
+- [x] **New mark: the slashed zero** (option B of four; the 72-dot oval didn't read as a zero). Pink on paper, pink on a riso-black tile for avatars, icons and the favicon. Brand kit v2.1: every template and export re-rendered on it, site icons and share images installed.
 
 ## Round 2: to confirm
 

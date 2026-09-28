@@ -27,7 +27,7 @@ export function Footer() {
               SprintZero
             </p>
           </div>
-          <Mark cut="dots" className="hidden h-36 w-auto shrink-0 md:block" />
+          <Mark className="hidden h-36 w-auto shrink-0 md:block" />
         </div>
       </div>
 
