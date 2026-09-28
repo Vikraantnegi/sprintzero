@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SchedulerPanel } from "@/components/book/SchedulerPanel";
 import { MurmurLink } from "@/components/site/Links";
+import { PageHead } from "@/components/site/PageHead";
 import { TickBullet } from "@/components/site/Section";
 import { booking } from "@/lib/booking";
 import { SITE_NAME } from "@/lib/site";
@@ -20,24 +21,20 @@ export const metadata: Metadata = {
 export default function BookPage() {
   return (
     <section data-section="book" data-label="Book" className="frame pb-24 pt-10 md:pt-14">
-      <div className="grid gap-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10">
-        <div className="lg:col-span-4 lg:row-start-1">
-          <p className="t-stamp flex items-center gap-3 text-ink">
-            <span className="size-2.5 rounded-full bg-pink" aria-hidden />
-            {booking.stamp}
-          </p>
-          {/* Non-breaking hyphen: never split "30-minute" across lines. */}
-          <h1 className="t-display-l mt-6">
-            {booking.title.replace("30-minute", "30‑minute")}
-          </h1>
-          <p className="t-body-l mt-5 text-ink-2">{booking.body}</p>
-        </div>
+      {/* Non-breaking hyphen: never split "30-minute" across lines. */}
+      <PageHead stamp={booking.stamp} title={booking.title.replace("30-minute", "30‑minute")} intro={booking.body} />
 
-        <div className="lg:col-span-8 lg:col-start-5 lg:row-span-2 lg:row-start-1">
+      {/*
+        Cal switches to its stacked phone layout below ~790px of width, so the booker gets
+        nine of twelve columns from xl (1280) and the full width below that; the notes sit
+        beside it on xl and under it otherwise.
+      */}
+      <div className="mt-10 grid gap-10 md:mt-12 xl:grid-cols-12 xl:gap-x-10">
+        <div className="xl:col-span-9 xl:col-start-4 xl:row-start-1">
           <SchedulerPanel />
         </div>
 
-        <div className="flex flex-col gap-9 lg:col-span-4 lg:row-start-2">
+        <div className="grid content-start gap-9 md:grid-cols-3 md:gap-8 xl:col-span-3 xl:col-start-1 xl:row-start-1 xl:grid-cols-1 xl:gap-9">
           <div>
             <p className="t-stamp-s mb-3 border-t-2 border-ink pt-4 text-ink-3">On the call</p>
             <ul className="flex flex-col gap-2.5">
@@ -52,10 +49,10 @@ export default function BookPage() {
           <div>
             <p className="t-stamp-s mb-3 border-t-2 border-ink pt-4 text-ink-3">What to bring</p>
             <p className="t-body text-ink-2">{booking.bring}</p>
-            <p className="t-small mt-3 text-ink-2">
-              Want a plan before the call?{" "}
-              <MurmurLink location="book">Murmur makes one from a voice memo</MurmurLink>
-            </p>
+            <p className="t-small mt-3 text-ink-2">Want a plan before the call? Murmur makes one from a voice memo.</p>
+            <MurmurLink location="book" className="t-small mt-1.5">
+              Try Murmur
+            </MurmurLink>
           </div>
           <div>
             <p className="t-stamp-s mb-3 border-t-2 border-ink pt-4 text-ink-3">After the call</p>

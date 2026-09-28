@@ -59,13 +59,13 @@
       "id": "creature-clash",
       "name": "Creature Clash",
       "kind": "Mobile game",
-      "what": "A creature battler for phones: catch creatures, then duel on stats and elemental types. Built in React Native.",
+      "what": "A creature battler for phones: duel on stats and creature types, then take a team of three into a gym. Built in React Native.",
       "time": "2 days",
       "status": "not-public",
       "links": [],
       "cover": "foundation-jira",
       "case": {
-        "summary": "A creature battler for phones. You start with one companion, catch wild creatures on routes, and duel other trainers by choosing which stat to fight on, with five elemental types that beat and lose to each other. The foundation came from a Murmur run of the same idea; the first working version, built in React Native, took two days.",
+        "summary": "A creature battler for phones. Each exchange, you and the AI secretly pick which stat to fight on, then both reveal, and creature types tip the result. In a Gym 3v3 you lock in three creatures, earn XP and training points, and the winner can swap one of its creatures for one of the loser's. Wild capture is planned for later. The foundation came from a Murmur run of the same idea; the first working version, built in React Native, took two days.",
         "doesTitle": "What the foundation asked for",
         "does": [
           "Starter creature selection and a first roster",
