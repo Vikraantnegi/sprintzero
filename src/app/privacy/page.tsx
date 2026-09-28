@@ -1,6 +1,6 @@
 /*
  * Plain-language description of what this site actually does with data. It has to match the code:
- * src/app/providers.tsx (PostHog, DNT/GPC), src/lib/analytics.ts (events, the sz_ft cookie),
+ * src/lib/consent.ts (the cookie choice), src/app/providers.tsx (PostHog), src/lib/analytics.ts (events, sz_ft),
  * src/components/book/* (Cal.com), src/components/work/Trailer.tsx (YouTube). Update both together.
  */
 import type { Metadata } from "next";
@@ -78,9 +78,15 @@ export default function PrivacyPage() {
                 Visits stay anonymous; only when you complete a booking is that visit tied to the booking&apos;s ID. Your name
                 and email are never sent to analytics.
               </Item>
+              <Item term="Your choice">
+                If your device is set to a European time zone, analytics stay off until you choose in the cookie banner, and
+                nothing is stored or sent before that. Elsewhere, analytics run unless you turn them off. Anyone can change the
+                choice at any time from &ldquo;Cookie settings&rdquo; at the bottom of every page; turning analytics off also
+                deletes the analytics cookies.
+              </Item>
               <Item term="Do-Not-Track">
-                If your browser sends Do-Not-Track or Global Privacy Control, analytics never start: PostHog is not switched on,
-                no analytics cookie is set and nothing is sent.
+                If your browser sends Do-Not-Track or Global Privacy Control, analytics never start and no banner is shown:
+                PostHog is not switched on, no analytics cookie is set and nothing is sent.
               </Item>
               <Item term="Hosting & CDN">
                 Every visit reaches our host and CDN. Vercel and Cloudflare process standard request data (for example IP address,
@@ -116,7 +122,7 @@ export default function PrivacyPage() {
               <Item term="Cloudflare">DNS and CDN; proxies requests to the site</Item>
               <Item term="Cal.com">Scheduling and the booking form</Item>
               <Item term="Google">Google Meet and Calendar for calls; YouTube for the trailer, only if you play it</Item>
-              <Item term="PostHog Cloud EU">Product analytics (off with Do-Not-Track or Global Privacy Control)</Item>
+              <Item term="PostHog Cloud EU">Product analytics, only as described above</Item>
               <Item term="Resend">Transactional email</Item>
             </ul>
             <p>
@@ -136,12 +142,14 @@ export default function PrivacyPage() {
                 PostHog&apos;s cookie and local storage entry, kept for up to a year: a random ID that tells visits apart. Set only
                 when analytics run.
               </Item>
+              <Item term="sz-consent">Your cookie choice (allow or not), in your browser&apos;s local storage. It is never sent anywhere.</Item>
               <Item term="sz-theme">Your day or night choice, in your browser&apos;s local storage. It is never sent anywhere.</Item>
               <Item term="Cal.com">The booking frame may set Cal.com&apos;s own cookies, under Cal.com&apos;s policy.</Item>
             </ul>
             <p>
-              We don&apos;t use advertising or cross-site tracking cookies, and we don&apos;t show a cookie banner. To switch
-              analytics off, turn on Do-Not-Track or Global Privacy Control, or block cookies in your browser settings.
+              We don&apos;t use advertising or cross-site tracking cookies. To switch analytics off, use &ldquo;Cookie
+              settings&rdquo; at the bottom of any page, turn on Do-Not-Track or Global Privacy Control, or block cookies in your
+              browser settings.
             </p>
           </Part>
 

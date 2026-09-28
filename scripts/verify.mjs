@@ -5,6 +5,7 @@
  *   npm run verify                                  # against http://localhost:3100
  *   npm run verify -- --base http://localhost:3000 --out .verify --pages /,/book
  *   npm run verify -- --slow                        # throttle network (slow 4G) to catch font-swap shifts
+ *   npm run verify -- --tz Europe/Berlin            # as a European visitor (the cookie banner shows)
  *
  * Every page loads in a fresh browser context (cold cache), as if it were the landing page.
  * For each capture it records: cumulative layout shift (with sources), LCP,
@@ -29,6 +30,7 @@ const pages = opt(
 const widths = opt("widths", "1440,390").split(",").map(Number);
 const themes = opt("themes", "light,dark").split(",");
 const slow = args.includes("--slow");
+const tz = opt("tz", undefined);
 const shots = !args.includes("--no-shots");
 
 fs.mkdirSync(out, { recursive: true });
@@ -72,6 +74,7 @@ for (const width of widths) {
         deviceScaleFactor: 1,
         isMobile: mobile,
         hasTouch: mobile,
+        ...(tz ? { timezoneId: tz } : {}),
       });
       await ctx.addInitScript((t) => {
         try {
