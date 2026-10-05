@@ -2,33 +2,28 @@
 @import "../../brand/shared/tokens.css";
 @import "./font-fallbacks.css";
 
-/* Dark edition is opt-in via the theme toggle (html[data-theme="dark"]). */
+/* Night survey is opt-in via the theme toggle (html[data-theme="dark"]). */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-2: var(--bg-2);
   --color-surface: var(--surface);
+  --color-tint: var(--tint);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
   --color-rule: var(--rule);
   --color-rule-strong: var(--rule-strong);
-  --color-pink: var(--pink);
-  --color-green: var(--green);
-  --color-overprint: var(--overprint);
-  --color-pink-text: var(--pink-text);
-  --color-green-text: var(--green-text);
-  --color-tint-pink: var(--tint-pink);
-  --color-tint-green: var(--tint-green);
-  --color-on-ink: var(--on-ink);
+  --color-route: var(--route);
+  --color-route-text: var(--route-text);
+  --color-cont: var(--cont);
+  --color-idx: var(--idx);
+  --color-on-route: var(--on-route);
 
   --font-display: var(--family-display);
-  --font-sans: var(--family-display);
+  --font-sans: var(--family-text);
   --font-mono: var(--family-mono);
-
-  --radius-hair: var(--radius-hair);
-  --radius-print: var(--radius-print);
 
   --ease-snap: var(--ease-snap);
   --ease-settle: var(--ease-settle);
@@ -40,88 +35,93 @@
 /* ---------- Type: one utility per token in brand/tokens.json → type ---------- */
 
 @utility t-display-xl {
+  font-family: var(--type-display-xl-family);
   font-size: var(--type-display-xl);
   line-height: var(--type-display-xl-lh);
   letter-spacing: var(--type-display-xl-tracking);
-  font-stretch: var(--type-display-xl-wdth);
   font-weight: var(--type-display-xl-wght);
+  text-transform: var(--type-display-xl-case);
   text-wrap: balance;
 }
 @utility t-display-l {
+  font-family: var(--type-display-l-family);
   font-size: var(--type-display-l);
   line-height: var(--type-display-l-lh);
   letter-spacing: var(--type-display-l-tracking);
-  font-stretch: var(--type-display-l-wdth);
   font-weight: var(--type-display-l-wght);
+  text-transform: var(--type-display-l-case);
   text-wrap: balance;
 }
 @utility t-display-m {
+  font-family: var(--type-display-m-family);
   font-size: var(--type-display-m);
   line-height: var(--type-display-m-lh);
   letter-spacing: var(--type-display-m-tracking);
-  font-stretch: var(--type-display-m-wdth);
   font-weight: var(--type-display-m-wght);
+  text-transform: var(--type-display-m-case);
   text-wrap: balance;
 }
 @utility t-numeral {
+  font-family: var(--type-numeral-family);
   font-size: var(--type-numeral);
   line-height: var(--type-numeral-lh);
   letter-spacing: var(--type-numeral-tracking);
-  font-stretch: var(--type-numeral-wdth);
   font-weight: var(--type-numeral-wght);
+  text-transform: var(--type-numeral-case);
   font-variant-numeric: tabular-nums;
 }
 @utility t-h3 {
+  font-family: var(--type-h3-family);
   font-size: var(--type-h3);
   line-height: var(--type-h3-lh);
   letter-spacing: var(--type-h3-tracking);
-  font-stretch: var(--type-h3-wdth);
   font-weight: var(--type-h3-wght);
+  text-transform: var(--type-h3-case);
 }
 @utility t-body-l {
+  font-family: var(--type-body-l-family);
   font-size: var(--type-body-l);
   line-height: var(--type-body-l-lh);
   letter-spacing: var(--type-body-l-tracking);
-  font-stretch: var(--type-body-l-wdth);
   font-weight: var(--type-body-l-wght);
   text-wrap: pretty;
 }
 @utility t-body {
+  font-family: var(--type-body-family);
   font-size: var(--type-body);
   line-height: var(--type-body-lh);
-  font-stretch: var(--type-body-wdth);
+  letter-spacing: var(--type-body-tracking);
   font-weight: var(--type-body-wght);
   text-wrap: pretty;
 }
 @utility t-small {
+  font-family: var(--type-small-family);
   font-size: var(--type-small);
   line-height: var(--type-small-lh);
-  font-stretch: var(--type-small-wdth);
+  letter-spacing: var(--type-small-tracking);
   font-weight: var(--type-small-wght);
   text-wrap: pretty;
 }
 @utility t-stamp {
-  font-family: var(--family-mono);
+  font-family: var(--type-stamp-family);
   font-size: var(--type-stamp);
   line-height: var(--type-stamp-lh);
   letter-spacing: var(--type-stamp-tracking);
-  font-stretch: var(--type-stamp-wdth);
   font-weight: var(--type-stamp-wght);
-  text-transform: uppercase;
+  text-transform: var(--type-stamp-case);
   font-variant-numeric: tabular-nums;
 }
 @utility t-stamp-s {
-  font-family: var(--family-mono);
+  font-family: var(--type-stamp-s-family);
   font-size: var(--type-stamp-s);
   line-height: var(--type-stamp-s-lh);
   letter-spacing: var(--type-stamp-s-tracking);
-  font-stretch: var(--type-stamp-s-wdth);
   font-weight: var(--type-stamp-s-wght);
-  text-transform: uppercase;
+  text-transform: var(--type-stamp-s-case);
   font-variant-numeric: tabular-nums;
 }
 
-/* Page frame: content column, gutters, the desktop rail. */
+/* Page frame: content column and gutters. */
 @utility frame {
   width: 100%;
   max-width: calc(var(--content-max) + 2 * var(--gutter));
@@ -129,11 +129,48 @@
   padding-inline: var(--gutter);
 }
 
+/* ---------- Survey sheet primitives ---------- */
+
+/* The survey grid: a 120px square, drawn in two hairline gradients (a pattern, not a wash). */
+@utility survey-grid {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+}
+
+/* A cartouche: a bordered sheet with a second hairline inside it (the double rule). */
+@utility cartouche {
+  position: relative;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: -9px;
+}
+
+/* A map plate: a capture framed like a figure on a sheet. */
+@utility plate {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-2);
+  border: 2px solid var(--ink);
+}
+
+/* The route triangle, a summit/benchmark symbol, drawn as a shape. */
+@utility tri {
+  display: inline-block;
+  flex: none;
+  width: 0.8125rem;
+  height: 0.6875rem;
+  background: var(--route);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
 @layer base {
   html {
     background: var(--bg);
     color: var(--ink);
-    font-family: var(--family-display);
+    font-family: var(--family-text);
     -webkit-text-size-adjust: 100%;
     overflow-x: clip;
     scroll-padding-top: calc(var(--header) + 16px);
@@ -151,13 +188,13 @@
   }
 
   ::selection {
-    background: var(--pink);
-    color: var(--on-ink);
+    background: var(--route);
+    color: var(--on-route);
   }
 
-  /* One focus style everywhere: a solid pink-ink outline that reads on both editions. */
+  /* One focus style everywhere: a solid route-ink outline that reads on both editions. */
   :focus-visible {
-    outline: 2px solid var(--pink-text);
+    outline: 2px solid var(--route-text);
     outline-offset: 3px;
   }
 
@@ -175,9 +212,9 @@
 }
 
 /* ---------- Motion ----------
- * Only transform and opacity animate. [data-reveal] is hidden only once JS has
- * marked the document (html.js), so no-JS and crawlers see everything, and the
- * observer flips data-in when the element enters the viewport.
+ * Only transform, opacity and stroke-dashoffset animate. [data-reveal] is hidden
+ * only once JS has marked the document (html.js), so no-JS and crawlers see
+ * everything, and the observer flips data-in when the element enters the viewport.
  */
 html.js [data-reveal]:not([data-in]) {
   opacity: 0;
@@ -190,6 +227,39 @@ html.js [data-reveal] {
   transition-delay: calc(var(--reveal-i, 0) * 70ms);
 }
 
+/* FAQ rows: the answer slides open and closed. Needs ::details-content (Chrome 131+, Safari 18.4+);
+   elsewhere the row opens and closes at once. interpolate-size lets height animate to and from auto. */
+:root {
+  interpolate-size: allow-keywords;
+}
+.faq-item::details-content {
+  height: 0;
+  opacity: 0;
+  overflow-y: clip;
+  transition:
+    height var(--base) var(--ease-snap),
+    opacity var(--base) var(--ease-snap),
+    content-visibility var(--base) allow-discrete;
+}
+.faq-item[open]::details-content {
+  height: auto;
+  opacity: 1;
+}
+
+/* A line that draws itself when its [data-reveal] ancestor comes into view.
+   Put pathLength="1" on the path; --draw-i staggers siblings. */
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+html.js [data-reveal]:not([data-in]) .draw {
+  stroke-dashoffset: 1;
+}
+html.js [data-reveal] .draw {
+  transition: stroke-dashoffset 1.6s var(--ease-settle);
+  transition-delay: calc(var(--draw-i, 0) * 120ms);
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -198,6 +268,30 @@ html.js [data-reveal] {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* A readout character that changed drops into its cell (transform + opacity). */
+@keyframes readout-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.14em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A marker pinged on the map. */
+@keyframes ping {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(4.2);
+    opacity: 0;
   }
 }
 
@@ -216,6 +310,9 @@ html.js [data-reveal] {
     opacity: 1;
     transform: none;
   }
+  html.js [data-reveal]:not([data-in]) .draw {
+    stroke-dashoffset: 0;
+  }
 }
 
 /* Hatching for hours that don't fit the clock (a pattern, not a gradient wash). */
@@ -227,7 +324,7 @@ html.js [data-reveal] {
   );
 }
 
-/* Range input as a clock hand: ink track, a pink thumb. */
+/* Range input as a survey stake: an ink track, a square route thumb. */
 .time-range {
   -webkit-appearance: none;
   appearance: none;
@@ -248,114 +345,14 @@ html.js [data-reveal] {
   width: 14px;
   height: 24px;
   margin-top: -11px;
-  background: var(--pink);
+  background: var(--route);
   border: 2px solid var(--ink);
-  border-radius: 3px;
+  border-radius: 0;
 }
 .time-range::-moz-range-thumb {
   width: 14px;
   height: 24px;
-  background: var(--pink);
+  background: var(--route);
   border: 2px solid var(--ink);
-  border-radius: 3px;
-}
-
-
-/* ================= Riso Press ================= */
-
-/* Halftone screens: a real dot pattern, never a gradient wash. */
-@utility halftone-pink {
-  background-image: radial-gradient(var(--pink) 32%, transparent 34%);
-  background-size: 9px 9px;
-}
-@utility halftone-green {
-  background-image: radial-gradient(var(--green) 32%, transparent 34%);
-  background-size: 9px 9px;
-}
-@utility halftone-ink {
-  background-image: radial-gradient(var(--ink) 24%, transparent 26%);
-  background-size: 7px 7px;
-}
-
-/* A printed button: the face sits on a green plate; hover presses the face
-   toward it (transform only). */
-.printed {
-  position: relative;
-  isolation: isolate;
-}
-.printed::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--green);
-  transform: translate(4px, 4px);
-  z-index: -1;
-}
-.printed > .face {
-  border-radius: inherit;
-  transition: transform var(--fast) var(--ease-snap);
-}
-.printed:hover > .face,
-.printed:focus-visible > .face {
-  transform: translate(2px, 2px);
-}
-.printed:active > .face {
-  transform: translate(4px, 4px);
-}
-
-/* Riso duotone for captures: a grayscale proof multiplied into an ink screen.
-   The full-colour print sits on top and fades in on hover (opacity only). */
-.riso-frame {
-  position: relative;
-  overflow: hidden;
-  background: var(--tint-pink);
-}
-.riso-frame.green {
-  background: var(--tint-green);
-}
-.riso-frame .proof {
-  filter: grayscale(1) contrast(1.2) brightness(1.02);
-  mix-blend-mode: var(--blend);
-}
-.riso-frame .colour {
-  opacity: 0;
-  transition: opacity var(--slow) var(--ease-snap);
-}
-.group:hover .riso-frame .colour,
-.group:focus-visible .riso-frame .colour,
-.riso-frame:hover .colour {
-  opacity: 1;
-}
-
-/* A rubber stamp landing (transform + opacity). */
-@keyframes stamp-land {
-  from {
-    opacity: 0;
-    transform: rotate(var(--stamp-rot, -6deg)) scale(1.5);
-  }
-  to {
-    opacity: 1;
-    transform: rotate(var(--stamp-rot, -6deg)) scale(1);
-  }
-}
-html.js [data-reveal][data-in] .stamp-land,
-html:not(.js) .stamp-land {
-  animation: stamp-land var(--base) var(--ease-thud) both;
-  animation-delay: 180ms;
-}
-html.js [data-reveal]:not([data-in]) .stamp-land {
-  opacity: 0;
-}
-
-/* A readout character that changed drops into its cell (transform + opacity). */
-@keyframes readout-in {
-  from {
-    opacity: 0;
-    transform: translateY(-0.14em);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  border-radius: 0;
 }

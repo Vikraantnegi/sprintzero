@@ -3,12 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Closing } from "@/components/home/Closing";
-import { MurmurLink, Outbound, underline, WorkLink } from "@/components/site/Links";
+import { WorkLink } from "@/components/site/Links";
 import { TickBullet } from "@/components/site/Section";
+import { STATUS } from "@/components/work/status";
 import { TimeSlider } from "@/components/work/TimeSlider";
 import { Trailer } from "@/components/work/Trailer";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
-import { builds, caseBuilds, getBuild, MURMUR_EXAMPLES_LIVE, workImage, type Build } from "@/lib/work";
+import { WorkJsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata, workDescription, workTitle } from "@/components/seo/metadata";
+import { SITE_NAME } from "@/lib/site";
+import { underline } from "@/lib/ui";
+import { builds, caseBuilds, getBuild, workImage } from "@/lib/work";
 
 export function generateStaticParams() {
   return caseBuilds.map((b) => ({ slug: b.id }));
@@ -17,22 +21,18 @@ export const dynamicParams = false;
 
 type Props = { params: Promise<{ slug: string }> };
 
-const STATUS: Record<Build["status"], string> = { live: "Live", "not-public": "Not public yet", soon: "Link soon" };
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const b = getBuild(slug);
   if (!b?.case) return {};
-  const title = `${b.name}: MVP in ${b.time}`;
-  const description = `${b.what} Built by ${SITE_NAME}; the first working version took ${b.time}.`;
-  const og = `/og/work-${b.id}.png`;
-  return {
-    title,
-    description,
-    alternates: { canonical: `/work/${b.id}` },
-    openGraph: { type: "article", siteName: SITE_NAME, url: `/work/${b.id}`, title: `${title} · ${SITE_NAME}`, description, images: [{ url: og, width: 1200, height: 630 }] },
-    twitter: { card: "summary_large_image", title: `${title} · ${SITE_NAME}`, description, images: [og] },
-  };
+  // Each case page shares its own card: public/og/work-<id>.png (1200x630, brand/social/og-case.html).
+  return pageMetadata({
+    title: workTitle(b),
+    description: workDescription(b),
+    path: `/work/${b.id}`,
+    type: "article",
+    image: { url: `/og/work-${b.id}.png`, alt: `${b.name}: MVP in ${b.time}, built by ${SITE_NAME}` },
+  });
 }
 
 function Figure({
@@ -53,7 +53,7 @@ function Figure({
 }) {
   const img = workImage(build, image);
   return (
-    <figure className="overflow-hidden rounded-[var(--radius-print)] border-2 border-ink bg-bg">
+    <figure className="overflow-hidden border-2 border-ink bg-surface">
       <figcaption className="flex items-center justify-between gap-4 border-b-2 border-ink px-4 py-2.5">
         <span className="t-stamp-s text-ink-2">{caption}</span>
         <span className="t-stamp-s shrink-0 text-ink-3">{img.source.startsWith("http") ? "Live capture" : "Real capture"}</span>
@@ -90,29 +90,17 @@ export default async function WorkPage({ params }: Props) {
   const c = b.case;
   const index = builds.findIndex((x) => x.id === b.id);
   const next = caseBuilds[(caseBuilds.findIndex((x) => x.id === b.id) + 1) % caseBuilds.length];
-  const hero = workImage(b.id, c.hero);
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: b.name,
-    description: c.summary,
-    url: `${SITE_URL}/work/${b.id}`,
-    image: `${SITE_URL}${hero.src}`,
-    creator: { "@id": `${SITE_URL}/#organization` },
-    ...(b.links[0] ? { sameAs: b.links.map((l) => l.href) } : {}),
-  };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <WorkJsonLd build={b} />
       <article data-section={`work-${b.id}`} data-label={b.name} className="frame pb-24 pt-10 md:pt-14">
         <nav aria-label="Breadcrumb" className="t-stamp flex items-center gap-3 text-ink">
-          <span className="size-2.5 rounded-full bg-pink" aria-hidden />
-          <Link href="/#work" className={`hover:text-ink ${underline}`}>
+          <span className="tri" aria-hidden />
+          <Link href="/#work" className={`hover:text-route-text ${underline}`}>
             Recent builds
           </Link>
-          <span className="text-ink-3">/ {String(index + 1).padStart(2, "0")}</span>
+          <span className="text-ink-3">/ Nº {String(index + 1).padStart(2, "0")}</span>
         </nav>
 
         <header className="mt-6 grid gap-8 lg:grid-cols-12 lg:gap-8">
@@ -122,21 +110,26 @@ export default async function WorkPage({ params }: Props) {
             </h1>
             <p className="t-body-l mt-6 max-w-2xl text-ink-2">{c.summary}</p>
           </div>
-          <dl className="grid grid-cols-2 content-end gap-x-6 gap-y-5 border-t-2 border-ink pt-5 lg:col-span-4 lg:col-start-9">
-            <div className="col-span-2">
+          <dl className="cartouche grid gap-5 self-end p-7 lg:col-span-4 lg:col-start-9">
+            <div>
               <dt className="t-stamp-s text-ink-3">MVP in</dt>
-              <dd className="t-numeral text-ink">{b.time}</dd>
+              <dd className="t-numeral mt-1 text-ink">{b.time}</dd>
             </div>
-            <div>
-              <dt className="t-stamp-s text-ink-3">Kind</dt>
-              <dd className="t-body mt-1 text-ink">{b.kind}</dd>
-            </div>
-            <div>
-              <dt className="t-stamp-s text-ink-3">Status</dt>
-              <dd className="t-body mt-1 text-ink">{STATUS[b.status]}</dd>
+            <div className="grid grid-cols-2 gap-x-6 border-t border-rule pt-4">
+              <div>
+                <dt className="t-stamp-s text-ink-3">Kind</dt>
+                <dd className="t-body mt-1 text-ink">{b.kind}</dd>
+              </div>
+              <div>
+                <dt className="t-stamp-s text-ink-3">Status</dt>
+                <dd className="t-body mt-1 flex items-center gap-2 text-ink">
+                  <span aria-hidden className={b.status === "live" ? "size-2.5 shrink-0 bg-route" : "size-2.5 shrink-0 border-2 border-ink-3"} />
+                  {STATUS[b.status]}
+                </dd>
+              </div>
             </div>
             {b.links.length ? (
-              <div className="col-span-2">
+              <div className="border-t border-rule pt-4">
                 <dt className="t-stamp-s text-ink-3">Open it</dt>
                 <dd className="t-small mt-1 flex flex-col gap-1">
                   {b.links.map((l) => (
@@ -154,16 +147,16 @@ export default async function WorkPage({ params }: Props) {
           <Figure
             build={b.id}
             image={c.hero}
-            caption={c.hero.startsWith("foundation") ? "From the Murmur run" : b.name}
+            caption={c.hero.startsWith("foundation") ? "From the pipeline run" : b.name}
             crop={heroCrop(b.id, c.hero)}
             priority
           />
         </div>
 
-        <section className="mt-16 grid gap-12 border-t-2 border-ink pt-8 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-7">
-            <h2 className="t-stamp mb-5 text-ink-3">{c.doesTitle}</h2>
-            <ul className="flex flex-col gap-3">
+        <section className="mt-16 grid gap-8 md:grid-cols-12">
+          <div className="cartouche p-6 sm:p-8 md:col-span-7">
+            <h2 className="t-h3 border-b border-rule pb-3">{c.doesTitle}</h2>
+            <ul className="mt-5 flex flex-col gap-3">
               {c.does.map((d) => (
                 <li key={d} className="t-body-l flex gap-3 text-ink">
                   <TickBullet />
@@ -171,14 +164,15 @@ export default async function WorkPage({ params }: Props) {
                 </li>
               ))}
             </ul>
-            {c.note ? <p className="t-small mt-6 text-ink-3">{c.note}</p> : null}
+            {c.note ? <p className="t-small mt-6 border-t border-rule pt-4 text-ink-3">{c.note}</p> : null}
           </div>
           {c.stack.length ? (
-            <div className="md:col-span-4 md:col-start-9">
-              <h2 className="t-stamp mb-5 text-ink-3">Stack</h2>
-              <ul className="border-t border-rule">
+            <div className="cartouche self-start p-6 sm:p-8 md:col-span-4 md:col-start-9">
+              <h2 className="t-h3 border-b border-rule pb-3">Stack</h2>
+              <ul className="mt-2">
                 {c.stack.map((s) => (
-                  <li key={s} className="t-body border-b border-rule py-2.5 text-ink">
+                  <li key={s} className="t-body flex items-center gap-3 border-b border-rule py-2.5 text-ink last:border-b-0">
+                    <span aria-hidden className="size-2 shrink-0 bg-cont" />
                     {s}
                   </li>
                 ))}
@@ -190,6 +184,7 @@ export default async function WorkPage({ params }: Props) {
         {c.timeSlider ? (
           <section className="mt-16">
             <TimeSlider
+              build={b.id}
               caption={c.timeSlider.caption}
               stops={c.timeSlider.stops.map((s) => ({ image: workImage(b.id, s.image), label: s.label }))}
             />
@@ -204,25 +199,20 @@ export default async function WorkPage({ params }: Props) {
                   The foundation
                 </h2>
                 <p className="t-body mt-4 text-ink-2">
-                  A Murmur run of the idea: a voice memo in, and back out a PRD, a competitor map, a brand kit, an engineering brief,
-                  and a Jira board and Confluence space. These numbers come from the run itself.
+                  A run of our agentic pipeline on the idea: a voice memo in, and back out a PRD, a competitor map, a brand kit, an
+                  engineering brief, and a Jira board and Confluence space. These numbers come from the run itself.
                 </p>
-                {MURMUR_EXAMPLES_LIVE ? (
-                  <MurmurLink location="case_study" path={`/examples/${c.foundation.murmurExample}`} className="t-small mt-4">
-                    See the full run on Murmur
-                  </MurmurLink>
-                ) : null}
               </div>
-              <dl className="grid grid-cols-2 gap-[2px] self-start overflow-hidden rounded-[var(--radius-print)] border-2 border-ink bg-ink sm:grid-cols-4 lg:col-span-7">
+              <dl className="grid grid-cols-2 gap-[2px] self-start overflow-hidden border-2 border-ink bg-ink sm:grid-cols-4 lg:col-span-7">
                 {[
                   { k: "Voice memo", v: c.foundation.memo },
-                  { k: "Murmur run", v: c.foundation.run },
+                  { k: "Pipeline run", v: c.foundation.run },
                   { k: "Epics", v: String(c.foundation.epics) },
                   { k: "Stories", v: String(c.foundation.stories) },
                 ].map((f) => (
-                  <div key={f.k} className="flex flex-col-reverse gap-1 bg-tint-green p-4">
+                  <div key={f.k} className="flex flex-col-reverse gap-1 bg-surface p-4">
                     <dt className="t-stamp-s text-ink-2">{f.k}</dt>
-                    <dd className="t-display-m text-ink [font-stretch:70%]">{f.v}</dd>
+                    <dd className="t-display-m text-ink">{f.v}</dd>
                   </div>
                 ))}
               </dl>
@@ -234,18 +224,12 @@ export default async function WorkPage({ params }: Props) {
                   <Figure key={g.image} build={b.id} image={g.image} caption={g.caption} crop="4 / 5" sizes="(min-width: 768px) 40vw, 100vw" />
                 ))}
             </div>
-            {!MURMUR_EXAMPLES_LIVE ? (
-              <p className="t-small mt-6 text-ink-3">
-                Murmur makes these from a voice memo.{" "}
-                <MurmurLink location="case_study">See what Murmur makes</MurmurLink>
-              </p>
-            ) : null}
           </section>
         ) : null}
 
         {c.trailer ? (
           <section className="mt-16">
-            <Trailer id={c.trailer.youtube} poster={workImage(b.id, c.trailer.poster)} title={`${b.name} trailer`} />
+            <Trailer build={b.id} id={c.trailer.youtube} poster={workImage(b.id, c.trailer.poster)} title={`${b.name} trailer`} />
           </section>
         ) : null}
 
@@ -258,16 +242,19 @@ export default async function WorkPage({ params }: Props) {
         ) : null}
 
         <nav aria-label="Next build" className="mt-20 border-t-2 border-ink pt-6">
-          <Link href={`/work/${next.id}`} className="group flex items-baseline justify-between gap-6">
+          <Link href={`/work/${next.id}`} className="group flex items-end justify-between gap-6">
             <span>
-              <span className="t-stamp-s block text-ink-3">Next build</span>
-              <span className="t-display-l mt-2 block transition-transform duration-[var(--base)] ease-snap group-hover:translate-x-1">
-                {next.name}
+              <span className="t-stamp-s flex items-center gap-3 text-ink-3">
+                <span className="tri" aria-hidden />
+                Next build
               </span>
+              <span className="t-display-l mt-3 block transition-colors duration-[var(--fast)] group-hover:text-route-text">{next.name}</span>
             </span>
-            <span className="t-stamp-s text-ink-2">
+            <span className="t-stamp-s flex shrink-0 items-center gap-3 pb-2 text-ink-2">
               MVP in {next.time}
-              <Outbound className="ml-2" />
+              <svg viewBox="0 0 16 12" aria-hidden className="h-3 w-4 shrink-0 transition-transform duration-[var(--fast)] ease-snap group-hover:translate-x-[3px]" fill="none">
+                <path d="M1 6h13M9.5 1.5L14 6l-4.5 4.5" stroke="currentColor" strokeWidth="1.8" />
+              </svg>
             </span>
           </Link>
         </nav>

@@ -3,11 +3,10 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
-import { PRICE } from "@/lib/site";
 import { Cta } from "./Cta";
 
 /**
- * Mobile only. Appears once the hero's CTA has scrolled away and hides while
+ * Below 1180px, where the header shows the menu button instead of its CTA. Appears once the hero's CTA has scrolled away and hides while
  * another CTA (the closing band) or the footer is on screen. Off on /book.
  * Fixed and transform-only, so it never shifts the page.
  */
@@ -19,7 +18,8 @@ export function StickyCta() {
   useEffect(() => {
     // The hero CTA on the home page; elsewhere the page's H1 stands in for it.
     const heroCta = document.querySelector('[data-cta="hero"]') ?? document.querySelector("main h1");
-    const endZones = [...document.querySelectorAll("#closing, footer")];
+    // The closing band, the footer and the price builder have their own CTA (the builder's carries the picks); the pinned hero map is still the hero.
+    const endZones = [...document.querySelectorAll("#closing, footer, #pricing, [data-sticky-hide]")];
     const visibleEnds = new Set<Element>();
 
     const top = new IntersectionObserver(([e]) => {
@@ -50,19 +50,14 @@ export function StickyCta() {
       aria-hidden={!visible}
       inert={!visible}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-bg md:hidden",
+        "fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-bg min-[1180px]:hidden",
         "transition-transform duration-[var(--base)] ease-snap",
         visible ? "translate-y-0" : "translate-y-full",
       )}
       style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}
     >
-      <div className="frame flex items-center justify-between gap-3 pt-3">
-        <p className="t-stamp-s leading-snug text-ink-2">
-          72 hours
-          <br />
-          {PRICE.short}
-        </p>
-        <Cta location="sticky_mobile" size="md" fluid className="flex-1 px-4" />
+      <div className="frame pt-3">
+        <Cta location="sticky_mobile" size="md" fluid />
       </div>
     </div>
   );

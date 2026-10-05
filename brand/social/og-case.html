@@ -5,6 +5,7 @@
 <title>SprintZero · case OG</title>
 <link rel="stylesheet" href="../shared/brand.css">
 <script src="../shared/marks.js"></script>
+<script src="../shared/summit.js"></script>
 <script>
   // ?name= ?time= ?kind= ?issue= ?img= (a file:// or https URL of the case's hero capture)
   document.addEventListener("DOMContentLoaded", function () {
@@ -14,53 +15,45 @@
       if (!v) return;
       if (el.tagName === "IMG") el.src = v; else el.textContent = v;
     });
-    // Issues alternate paper like the zine wall: odd pink, even green.
-    if (Number(q.get("issue")) % 2 === 0) document.querySelector(".zine").classList.add("green");
   });
 </script>
 <script src="../shared/brand.js" defer></script>
 <style>
-  .artboard { padding: 52px 64px 46px; display: grid; grid-template-columns: minmax(0, 1fr) 480px; grid-template-rows: auto 1fr auto; column-gap: 56px; }
-  .top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
-  .top [data-wordmark] { font-size: 24px; }
-  .left { display: flex; flex-direction: column; justify-content: center; }
-  h1 { font-size: 80px; }
-  .time { font-size: 104px; margin-top: 22px; }
-  .time .stamp { display: block; font-size: 16px; margin-bottom: 10px; font-stretch: 100%; }
-  /* A page from the zine wall: tinted paper, an ink border, a little crooked. */
-  .zine { grid-row: 2; grid-column: 2; align-self: center; position: relative; background: var(--tint-pink); border: 2px solid var(--ink); padding: 16px 16px 22px; transform: rotate(1.2deg); }
-  .zine.green { background: var(--tint-green); }
-  .zine .cap { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 12px; }
-  .zine .cap .stamp { color: var(--ink); }
-  .riso { position: relative; height: 290px; border: 2px solid var(--ink); background: inherit; overflow: hidden; }
-  .zine .riso { background: var(--tint-pink); }
-  .zine.green .riso { background: var(--tint-green); }
-  .riso img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(1) contrast(1.2) brightness(1.02); mix-blend-mode: var(--blend); }
-  .zine .rubber { position: absolute; left: -22px; bottom: -16px; font-size: 15px; background: var(--bg); }
-  .foot { grid-column: 1 / -1; }
-  .foot [data-dots] { --dh: 10px; margin-bottom: 14px; }
-  .foot .row { display: flex; justify-content: space-between; font-size: 14px; }
+  /* A case page's share card: the build's name and time on a cartouche, its real capture as a plate on the sheet. */
+  .artboard { --nl: 18px; --tb: 46px; --gx: -12px; --gy: -6px; }
+  .card { position: absolute; z-index: 3; left: 48px; top: 48px; bottom: 76px; width: 560px; padding: 32px 38px 32px; display: flex; flex-direction: column; justify-content: space-between; }
+  .card [data-wordmark] { font-size: 28px; }
+  .card .stamp.lead { font-size: 14px; margin-bottom: 16px; }
+  h1 { font-size: 112px; }
+  .time { margin-top: 26px; }
+  .time .stamp { display: block; font-size: 15px; margin-bottom: 10px; }
+  .time .numeral { font-size: 92px; color: var(--route); }
+  .fig { position: absolute; z-index: 3; left: 648px; right: 48px; top: 96px; }
+  .fig .plate { height: 330px; }
+  .fig img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .fig .tab { position: absolute; z-index: 2; left: 14px; top: 14px; font-size: 13px; }
+  .fig .cap { display: flex; justify-content: space-between; margin-top: 12px; background: var(--bg); padding: 4px 8px; font-size: 13px; }
+  .titleblock .stamp { font-size: 13px; }
 </style>
 </head>
 <body>
 <div class="artboard" data-w="1200" data-h="630">
-  <div class="top">
+  <div data-summit data-scale="1.1" data-focus="summit" data-at="0.8 0.34" data-camps="none" data-route="off"></div>
+  <div class="neatline"></div>
+  <div class="card cartouche">
     <span data-wordmark></span>
-    <span class="stamp" style="font-size:14px">Recent build · No. <span data-param="issue">01</span></span>
+    <div>
+      <p class="stamp lead ink">Recent build · N° <span data-param="issue">01</span></p>
+      <h1 class="display" data-fit="56"><span class="line" data-param="name">Murmur</span></h1>
+      <p class="time"><span class="stamp ink">MVP in</span><span class="numeral" data-param="time">3 days</span></p>
+    </div>
+    <p class="stamp">Built in one fixed sprint</p>
   </div>
-  <div class="left">
-    <h1 class="display"><span><span data-param="name">Murmur</span></span></h1>
-    <p class="numeral time"><span class="stamp">MVP in</span><span><span data-param="time">3 days</span></span></p>
-  </div>
-  <figure class="zine">
-    <div class="cap"><span class="stamp">No. <span data-param="issue">01</span></span><span class="stamp" data-param="kind">Web app</span></div>
-    <div class="riso"><img data-param="img" alt=""></div>
-    <span class="rubber">Real capture</span>
+  <figure class="fig">
+    <div class="plate"><img data-param="img" alt=""><span class="tab stamp ink">Plate <span data-param="issue">01</span> · <span data-param="time">3 days</span></span></div>
+    <figcaption class="cap stamp ink"><span>Real capture</span><span data-param="kind">Web app</span></figcaption>
   </figure>
-  <div class="foot">
-    <div data-dots></div>
-    <div class="row"><span class="stamp dot">72-hour MVP studio</span><span class="stamp">sprint0.trymurmur.studio/work</span></div>
-  </div>
+  <div class="titleblock"><span class="stamp ink">72-hour MVP studio</span><span class="stamp ink">sprint0.trymurmur.studio</span></div>
 </div>
 </body>
 </html>

@@ -38,8 +38,8 @@ const LIVE = [
 ];
 const IMPORT = [
   // Murmur's own app, from its run captures (already privacy-gated by capture-runs.mjs).
-  { slug: "murmur", name: "app-brand-kit", from: `${APPS}/murmur/public/runs/shipreel/brand.jpg` },
-  { slug: "murmur", name: "app-engineering", from: `${APPS}/murmur/public/runs/fin-matter/engineering.jpg` },
+  { slug: "murmur", name: "app-brand-kit", from: `${APPS}/murmur/public/runs/launchreel/brand.jpg` },
+  { slug: "murmur", name: "app-engineering", from: `${APPS}/murmur/public/runs/launchreel/engineering.jpg` },
   // Foundations the MVPs were built from: Murmur runs of the same ideas.
   { slug: "creature-clash", name: "foundation-jira", from: `${APPS}/murmur/public/runs/creature-clash/jira.jpg` },
   { slug: "creature-clash", name: "foundation-brand-kit", from: `${APPS}/murmur/public/runs/creature-clash/brand.jpg` },
@@ -47,13 +47,11 @@ const IMPORT = [
   { slug: "aawas-3d", name: "foundation-brand-kit", from: `${APPS}/murmur/public/runs/aavaas/brand.jpg` },
   { slug: "aawas-3d", name: "foundation-engineering", from: `${APPS}/murmur/public/runs/aavaas/engineering.jpg` },
   { slug: "aawas-3d", name: "foundation-jira", from: `${APPS}/murmur/public/runs/aavaas/jira.jpg` },
-  // Sukhna Lake 3D: in-game renders from the repo's comparison shots.
-  { slug: "sukhna-lake-3d", name: "promenade", from: `${APPS}/sukhna-lake-3d-jogging/docs/shots/cmp-r2-bright.jpg` },
-  { slug: "sukhna-lake-3d", name: "overview-sunrise", from: `${APPS}/sukhna-lake-3d-jogging/docs/shots/cmp-overview-sunrise.jpg` },
-  // The same bench view at three times of day (same camera): the case page's time slider.
-  { slug: "sukhna-lake-3d", name: "bench-predawn", from: `${APPS}/sukhna-lake-3d-jogging/docs/shots/cmp-bench-predawn.jpg` },
-  { slug: "sukhna-lake-3d", name: "bench-sunrise", from: `${APPS}/sukhna-lake-3d-jogging/docs/shots/cmp-bench-sunrise.jpg` },
-  { slug: "sukhna-lake-3d", name: "bench-bright", from: `${APPS}/sukhna-lake-3d-jogging/docs/shots/cmp-bench-bright.jpg` },
+  // Sukhna Lake 3D's promenade, overview-sunrise and bench-{predawn,sunrise,bright} are not imported:
+  // they were re-rendered at 2560x1440 on 6 October 2026 with the game's dev-only window.__shot, at the
+  // camera spots in the game's docs/compare.md (the three bench shots share one camera; only the time
+  // of day changes). The game repo's docs/shots originals are 1200x675, so importing them here would
+  // put the soft versions back.
 ];
 
 const PRIVACY_CSS = `

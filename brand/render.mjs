@@ -8,9 +8,11 @@
  *   npm run brand:render -- --site          # also install the site's share images, icons and case OGs
  *   npm run brand:render -- --only none --cases  # just the case pages' share images
  *
- * Templates: brand/social/*.html. Output: brand/export/<theme>/.
- * Needs Chromium for playwright-core once: `npx playwright-core install chromium`.
- * Run `npm run tokens` first if tokens.json changed.
+ * Templates: brand/social/*.html. Output: brand/export/<theme>/ (light = Survey, dark = Night).
+ * Fonts are local (brand/fonts), the map is brand/shared/summit.js: nothing loads from the network.
+ * Needs Chromium for playwright-core once: `npx playwright-core install chromium`
+ * (or set CHROME_PATH, or have Google Chrome installed).
+ * Run `npm run tokens` first if tokens.json changed, and `node brand/build-summit.mjs` if src/lib/topo.ts changed.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -36,14 +38,26 @@ const assets = [
   { file: "icon.html", name: "06-icon-512", w: 512, h: 512 },
   { file: "icon.html", name: "06-icon-180", w: 180, h: 180 },
   { file: "icon.html", name: "07-mark-512", w: 512, h: 512 },
-  { file: "foundations.html", name: "sprintzero-brand-foundations-v2.1", w: 1440, h: 1000, fullPage: true },
+  { file: "foundations.html", name: "sprintzero-brand-foundations-v3.0", w: 1440, h: 1000, fullPage: true },
 ];
 
 const themes = typeof flag("theme") === "string" ? [flag("theme")] : ["light", "dark"];
 const only = typeof flag("only") === "string" ? flag("only") : null;
 const selected = assets.filter((a) => !only || a.name.includes(only));
 
-const browser = await chromium.launch();
+/** Playwright's own Chromium if it is installed, else the system Chrome. */
+async function launch() {
+  const chrome = [process.env.CHROME_PATH, "C:/Program Files/Google/Chrome/Application/chrome.exe", "/usr/bin/google-chrome"].filter(Boolean);
+  try {
+    return await chromium.launch();
+  } catch (err) {
+    const exe = chrome.find((p) => fs.existsSync(p));
+    if (!exe) throw err;
+    return chromium.launch({ executablePath: exe });
+  }
+}
+
+const browser = await launch();
 let count = 0;
 for (const theme of themes) {
   const outDir = path.join(here, "export", theme);
@@ -62,12 +76,13 @@ for (const theme of themes) {
 await browser.close();
 
 // One share image per case page (light edition), from src/data/work.json + public/work/manifest.json.
+// Each is a plate of the case's real hero capture in public/work/ on the Summit sheet.
 if (flag("site") || flag("cases")) {
   const work = JSON.parse(fs.readFileSync(path.join(root, "src", "data", "work.json"), "utf8"));
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "public", "work", "manifest.json"), "utf8"));
   const ogDir = path.join(root, "public", "og");
   fs.mkdirSync(ogDir, { recursive: true });
-  const b2 = await chromium.launch();
+  const b2 = await launch();
   for (const b of work.builds.filter((x) => x.case)) {
     const hero = manifest[b.id]?.[b.case.hero];
     const img = hero ? pathToFileURL(path.join(root, "public", hero.src)).href : "";

@@ -23,7 +23,7 @@ function applyTheme(next: Theme) {
   }
 }
 
-/** Day print (light, the default) or night print (dark). Remembered per browser. */
+/** Survey sheet (light, the default) or night survey (dark). Remembered per browser. */
 export function ThemeToggle({ className }: { className?: string }) {
   const theme = useSyncExternalStore(subscribe, read, () => "light" as Theme);
 
@@ -34,7 +34,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   };
 
   return (
-    <div role="group" aria-label="Colour theme" className={cn("inline-flex overflow-hidden rounded-[var(--radius-print)] border-2 border-ink", className)}>
+    <div role="group" aria-label="Colour theme" className={cn("inline-flex overflow-hidden border-2 border-ink", className)}>
       {(["light", "dark"] as const).map((t) => (
         <button
           key={t}
@@ -46,8 +46,8 @@ export function ThemeToggle({ className }: { className?: string }) {
             theme === t ? "bg-ink text-bg" : "text-ink-2 hover:text-ink",
           )}
         >
-          <span aria-hidden className={cn("size-2 rounded-full", theme === t ? "bg-pink" : "bg-rule-strong")} />
-          {t === "light" ? "Day print" : "Night print"}
+          <span aria-hidden className={cn("size-2", theme === t ? "bg-route" : "bg-rule-strong")} />
+          {t === "light" ? "Survey" : "Night"}
         </button>
       ))}
     </div>

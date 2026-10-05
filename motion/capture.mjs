@@ -268,7 +268,7 @@ async function shoot(browser, fmt) {
     ],
   });
 
-  // Work: a zine card turns full colour under the pointer (desktop) or the wall scrolls past (phone).
+  // Work: a card under the pointer (desktop) or the list scrolling past (phone).
   await scrollTo(page, "#work h2", mobile ? 90 : 110);
   await record(
     page,

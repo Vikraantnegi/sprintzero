@@ -1,0 +1,180 @@
+# SprintZero Studios (full)
+
+> SprintZero Studios is a 72-hour MVP studio: it builds and deploys a working MVP in one fixed 72-hour sprint, for $1,500 to $2,000, with one point of contact, Asuma, from the first call to the handover. The client owns the code, the infrastructure and the keys.
+
+This is the long form of https://sprint0.trymurmur.studio/llms.txt: the offer, the full FAQ and every case study. Site: https://sprint0.trymurmur.studio. Contact: asuma.codes@gmail.com. Book a 30-minute call: https://sprint0.trymurmur.studio/book
+
+## The offer
+
+SprintZero builds your MVP in one fixed 72-hour sprint. Bring a bare idea or a finished plan. The person you talk to builds it, deploys it and hands you the code, the infrastructure and the keys.
+
+The plan is the easy part. Share your idea and, within half an hour, the studio's agentic pipeline turns it into a product foundation, enough to judge the plan before you book: a PRD (what it is, who it is for and what ships first), a brand kit (colours, type and a look to build against), a tech design (architecture, data model and how it deploys) and a Jira board (the build, broken into epics and stories). The first week of most projects goes on discovery (calls, a scoping document, someone writing the plan); here a plan you can judge takes half an hour, not a week or more.
+
+What usually stalls ideas is getting from that plan to a product people can log into: weeks of paid discovery, freelancers to manage, or a no-code build that hits a wall the first time you need something custom.
+
+How SprintZero compares:
+
+- First step: an agency starts with paid discovery; freelancers with a job post and interviews; SprintZero with a foundation in half an hour.
+- You talk to: an account manager (agency); whoever you hired (freelancers); the person building it (SprintZero).
+- Price: an estimate, then change requests (agency); hourly, open-ended (freelancers); fixed in writing (SprintZero).
+- Done: when the project plan says (agency); it varies (freelancers); 72 hours after the clock starts (SprintZero).
+- You own: what the contract says (agency and freelancers); the code, infra and keys (SprintZero).
+
+## Who you work with
+
+From the first call to the handover, you deal with one person: Asuma (@AsumaCodes). The scope, every decision during the sprint and the deliverables go through the same point of contact, so nothing gets lost between hand-offs. The heavy lifting runs on the studio's agentic pipeline and a build process proven on five MVPs, each built in a week or less. By design, SprintZero takes on two to four sprints a month, so every build gets full attention. Based in Chandigarh, India.
+
+## How a sprint runs
+
+The clock only starts once the scope is fixed and agreed. Most sprints run Friday to Sunday. Urgent ones can run midweek.
+
+Before the clock:
+
+1. The call (30 minutes): you walk through the idea, or the plan you already have. Together you work out whether it fits 72 hours, and what fits if it doesn't. The call is recorded, with your OK, so nothing gets lost.
+2. The plan (within half an hour): the agentic pipeline turns what you shared into a product foundation: a PRD, a brand kit, a tech design and a Jira board. Enough to judge the plan before you book. Came with your own plan? The build starts from yours.
+3. Scope and price, fixed: with the plan in hand, you get the scope and the price in writing, and you pick a start slot.
+4. The start payment is invoiced.
+
+The 72 hours:
+
+- T+00h, Kickoff: the clock starts on your slot with a short kickoff: a walk through the plan together, the pipeline's or your own, and the build begins.
+- T+00 to 24h, Foundations: architecture, data model, auth and the deploy pipeline. You get a build link on day one, updated every day after.
+- T+24 to 60h, Build: the core flows from the board, built for real rather than mocked, and tested against the paths your users will take.
+- T+60 to 72h, Ship: production deploy, a last pass on the paths that matter, and a walkthrough recording of everything that shipped.
+- T+72h, Handover: the repo, the infrastructure and the keys move to you. The balance is invoiced on delivery.
+
+After: 30 days of support: bug fixes and questions on what shipped. New features are quoted separately.
+
+## Price
+
+$1,500 to $2,000 per 72-hour sprint (₹1,35,000 to ₹1,80,000): $1,500 with room to spare, $2,000 for a full sprint. The scope builder on the home page gives a draft number; it's a draft until the call, and fixed in writing before you pay anything.
+
+Every sprint includes:
+
+- A plan from the agentic pipeline if you don't have one: PRD, brand kit, tech design, Jira board
+- The MVP, built and deployed to production
+- A build link, updated every day of the sprint
+- A walkthrough recording of what shipped
+- The repo, infrastructure and keys, transferred to you
+- 30 days of support on what shipped
+
+Terms: invoiced in USD, or in INR at ₹90 to the dollar. Late on the agreed scope: 5% off per day, up to 25%. New features after handover are quoted separately. Support after the first 30 days is billed.
+
+## FAQ
+
+### What do I get at the end of 72 hours?
+
+A deployed, working MVP: the code in your repo, the infrastructure in your accounts, the keys, and a walkthrough recording. Not a prototype and not a clickable mock.
+
+### Do I need a PRD or a plan first?
+
+No. Bring a bare idea and share it on the call: within half an hour our agentic pipeline turns it into a PRD, a brand kit, a tech design and a Jira board, enough to judge the plan before you book. If you already have docs, the build starts from yours.
+
+### When does the 72-hour clock start?
+
+After the call, once the scope and price are agreed in writing and the start payment is made. Most sprints run Friday to Sunday. Urgent ones can run midweek.
+
+### How is the price set?
+
+By scope. A 72-hour MVP costs $1,500 to $2,000 (₹1,35,000 to ₹1,80,000): $1,500 when it fits with room to spare, $2,000 for a full sprint. The scope builder on the home page gives you a draft number in a few taps. Past 72 hours it estimates the extra at the sprint's own rate, about $28 an hour, and the call decides whether to cut it to fit or plan a second sprint. The real price is fixed in writing before you pay. You are invoiced in USD or INR.
+
+### What if it isn't done in 72 hours?
+
+Then it's on me. If the agreed scope isn't live at T+72 and the scope hasn't changed, I keep going at no extra cost, and the delivery invoice drops by 5% of the sprint price for each day it runs over, up to 25%. If the scope changes mid-sprint, the change is quoted in writing first and the deadline moves with it.
+
+### What does an MVP include, and what doesn't it?
+
+It includes the foundation, the core path your users need, a production deploy and the handover. It doesn't include multi-market launches, long-tail polish or every edge case a year-two roadmap would cover. The call draws that line before you pay.
+
+### Do I own the code?
+
+Yes. The repo, the infrastructure and the keys transfer to you at handover. Nothing stays hosted on our side.
+
+### What happens after handover?
+
+Thirty days of support: bug fixes and questions on what shipped. After that, support and new features are quoted and billed separately.
+
+### Who am I actually working with?
+
+Asuma, from the first call to the handover: one point of contact for the scope, every decision during the sprint and the deliverables, backed by our agentic pipeline. By design, SprintZero takes on two to four sprints a month, so each build gets full attention.
+
+## Case studies
+
+Each time is how long the first working version took. Five MVPs, each built in a week or less.
+
+### Murmur: MVP in 3 days
+
+https://sprint0.trymurmur.studio/work/murmur. Web app. Live: https://www.trymurmur.studio and https://app.trymurmur.studio
+
+Murmur turns a spoken idea into a product foundation: a PRD, a brand kit, a tech design, a roadmap, and a Jira board and Confluence space in your own Atlassian site. It's the studio's own product.
+
+What it does:
+
+- Record a voice memo about an idea; it's transcribed and structured
+- Live web research becomes a competitor map
+- Claude writes the PRD, the brand kit and the engineering brief
+- A Jira board and a Confluence space are created in your own Atlassian site
+- Most runs finish in under 10 minutes
+
+Stack: Next.js, Supabase (auth and data), Claude, Exa (web research), AssemblyAI (transcription), Jira and Confluence, Vercel.
+
+### Creature Clash: MVP in 2 days
+
+https://sprint0.trymurmur.studio/work/creature-clash. Mobile game. Not public yet; a walkthrough recording is coming.
+
+A creature battler for phones. Each exchange, you and the AI secretly pick which stat to fight on, then both reveal, and creature types tip the result. In a Gym 3v3 you lock in three creatures, earn XP and training points, and the winner can swap one of its creatures for one of the loser's. Wild capture is planned for later. The foundation came from a run of the studio's agentic pipeline on the same idea; the first working version, built in React Native, took two days.
+
+What the foundation asked for:
+
+- Starter creature selection and a first roster
+- Wild encounters on route maps, with a catch flow
+- A deterministic duel engine: pick the stat category each round
+- A five-type matchup matrix (fire, water, grass, electric, rock)
+- Unique creature abilities wired into the duel
+- Gyms, leaders and badges
+
+The foundation run: a 2:56 voice memo, a 9m 22s pipeline run, 12 epics and 47 stories.
+
+Stack: React Native.
+
+### Sukhna Lake 3D: MVP in 1 day
+
+https://sprint0.trymurmur.studio/work/sukhna-lake-3d. 3D in the browser. Live: https://sukhna-lake.trymurmur.studio
+
+A winter-morning jog along the dam at Sukhna Lake, Chandigarh, built with three.js in a cel-shaded style. The promenade, the lake and the city side come from OpenStreetMap, the hills from elevation data, and the sun rises where and when it really does in mid-January. The first playable version took a day.
+
+What's in it now:
+
+- Jog, walk or sit among the morning crowd: joggers, a laughter club, yoga on the grass, a chai stall
+- A clock that runs from civil dawn through sunrise and golden hour, with rain and winter fog
+- Every sound synthesised in the browser; sit on a bench and a lo-fi loop plays
+- Keyboard and mouse controls, zoomable down to first person
+
+Stack: three.js, Vite, OpenStreetMap data, elevation data, Web Audio, Playwright (visual checks).
+
+### Aawas 3D: MVP in 2 days
+
+https://sprint0.trymurmur.studio/work/aawas-3d. AI tool, in 3D. Live link coming soon.
+
+A browser-based app where an Indian family speaks their plot and household into a walkable 3D house model they can argue with. It's the step before the architect, and one that catalog pickers and menu-driven AI generators don't offer. The foundation came from a run of the studio's agentic pipeline on the idea (named Aavaas there); the first working version took two days.
+
+What the foundation asked for:
+
+- A plain-language intake: plot, facing, road width, family and parking
+- A Vastu preference: strict, light or none
+- Room-by-room floor plans from the BHK count and the plot
+- A 2D floor plan export
+- A 3D dollhouse model generated from the plan
+- Unlimited revisions within the MVP
+
+The foundation run: a 1:57 voice memo, a 7m 42s pipeline run, 11 epics and 39 stories.
+
+### Propel: MVP in 1 week
+
+Web app. Live: https://trypropel.ai
+
+An AI marketing CRM.
+
+## Channels
+
+Built in public as @AsumaCodes: https://youtube.com/@AsumaCodes, https://x.com/AsumaCodes, https://github.com/AsumaCodes

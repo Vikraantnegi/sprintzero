@@ -1,7 +1,8 @@
 import { ZERO, ZERO_PARTS } from "../../../brand/geometry.mjs";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { DISPLAY, MONO } from "./fonts";
-import { C, RADIUS } from "./theme";
+import summit from "./summit.json";
+import { C } from "./theme";
 import { scaleOf, screenH, type Box, type ClipMeta, type Fmt, type Layout, type StillMeta } from "./types";
 
 /* ---------- timing ---------- */
@@ -31,34 +32,55 @@ export function Envelope({ frames, children }: { frames: number; children: React
   );
 }
 
-/** Paper, with a halftone screen fading in from one corner. */
-export function Paper({ tone = C.pink, corner = "right", opacity = 0.55, dot = 18 }: { tone?: string; corner?: "right" | "left" | "bottom"; opacity?: number; dot?: number }) {
+/** The Summit contours (72 lines, one per hour), drawn once from the same map as the site. Strokes are 1 to 3px whatever the scale. */
+export function Contours({ stroke = C.cont, index = C.idx, opacity = 1 }: { stroke?: string; index?: string; opacity?: number }) {
+  return (
+    <svg width="100%" height="100%" viewBox={`0 0 ${summit.w} ${summit.h}`} preserveAspectRatio="xMidYMid slice" style={{ display: "block", opacity }}>
+      {summit.contours.map((c) => (
+        <path
+          key={c.k}
+          d={c.d}
+          fill="none"
+          stroke={c.k % 24 === 0 ? index : stroke}
+          strokeWidth={c.k % 24 === 0 ? 3 : c.k % 6 === 0 ? 2 : 1.4}
+          strokeOpacity={c.k % 24 === 0 ? 1 : 0.8}
+          strokeLinejoin="round"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      ))}
+    </svg>
+  );
+}
+
+/** Survey paper: the 120px hairline grid and, fading in from one side, the Summit contours. */
+export function Paper({ corner = "right", opacity = 0.9 }: { corner?: "right" | "left" | "bottom"; opacity?: number }) {
   const dir = corner === "right" ? "to left" : corner === "left" ? "to right" : "to top";
+  const mask = `linear-gradient(${dir}, #000 0%, transparent 46%)`;
   return (
     <AbsoluteFill style={{ background: C.paper }}>
       <AbsoluteFill
         style={{
-          backgroundImage: `radial-gradient(${tone} 32%, transparent 34%)`,
-          backgroundSize: `${dot}px ${dot}px`,
-          opacity,
-          maskImage: `linear-gradient(${dir}, #000 0%, transparent 42%)`,
-          WebkitMaskImage: `linear-gradient(${dir}, #000 0%, transparent 42%)`,
+          backgroundImage: `linear-gradient(${C.grid} 1px, transparent 1px), linear-gradient(90deg, ${C.grid} 1px, transparent 1px)`,
+          backgroundSize: "120px 120px",
         }}
       />
+      <AbsoluteFill style={{ opacity, maskImage: mask, WebkitMaskImage: mask }}>
+        <Contours />
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 }
 
 /* ---------- the screen ---------- */
 
-/** A capture's frame: ink border, printed plate behind, content clipped to it. */
-export function Screen({ L, plate = C.tintPink, children }: { L: Layout; plate?: string; children: React.ReactNode }) {
+/** A capture's frame: a plate, 3px ink border on sunken paper, content clipped to it. */
+export function Screen({ L, children }: { L: Layout; children: React.ReactNode }) {
   const h = screenH(L);
   return (
     <div style={{ position: "absolute", left: L.screen.x, top: L.screen.y, width: L.screen.w, height: h }}>
-      <div style={{ position: "absolute", inset: 0, transform: "translate(16px, 16px)", background: plate, borderRadius: RADIUS }} />
-      <div style={{ position: "absolute", inset: 0, overflow: "hidden", borderRadius: RADIUS, background: C.paper }}>{children}</div>
-      <div style={{ position: "absolute", inset: 0, border: `3px solid ${C.ink}`, borderRadius: RADIUS, pointerEvents: "none" }} />
+      <div style={{ position: "absolute", inset: 0, overflow: "hidden", background: C.paper2 }}>{children}</div>
+      <div style={{ position: "absolute", inset: 0, border: `3px solid ${C.ink}`, pointerEvents: "none" }} />
     </div>
   );
 }
@@ -112,7 +134,7 @@ function Pointer({ meta, t, s }: { meta: ClipMeta; t: number; s: number }) {
         height: 90 * (0.4 + ((t - ring.t) / 0.5) * 0.8),
         transform: "translate(-50%, -50%)",
         borderRadius: "50%",
-        border: `4px solid ${C.pink}`,
+        border: `4px solid ${C.route}`,
         opacity: 1 - (t - ring.t) / 0.5,
       }}
     />
@@ -159,7 +181,7 @@ function cubic(p0: Pt, p1: Pt, p2: Pt, p3: Pt, t: number): Pt {
 }
 
 /** A hand-drawn arrow from a caption to a target: the line draws itself, then the head lands. */
-export function Arrow({ from, to, start, dur = 14, bend = 0.22, color = C.pink, width = 7 }: { from: Pt; to: Pt; start: number; dur?: number; bend?: number; color?: string; width?: number }) {
+export function Arrow({ from, to, start, dur = 14, bend = 0.22, color = C.route, width = 7 }: { from: Pt; to: Pt; start: number; dur?: number; bend?: number; color?: string; width?: number }) {
   const frame = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const p = prog(frame, start, dur, ease.inOut);
@@ -199,7 +221,7 @@ export function Arrow({ from, to, start, dur = 14, bend = 0.22, color = C.pink, 
 }
 
 /** A marker box drawn around a target. */
-export function Highlight({ box, start, pad = 12, color = C.pink, width = 6 }: { box: { x: number; y: number; w: number; h: number }; start: number; pad?: number; color?: string; width?: number }) {
+export function Highlight({ box, start, pad = 12, color = C.route, width = 6 }: { box: { x: number; y: number; w: number; h: number }; start: number; pad?: number; color?: string; width?: number }) {
   const frame = useCurrentFrame();
   const p = prog(frame, start, 12, ease.inOut);
   if (p <= 0) return null;
@@ -208,28 +230,33 @@ export function Highlight({ box, start, pad = 12, color = C.pink, width = 6 }: {
   const per = 2 * (w + h);
   return (
     <svg style={{ position: "absolute", left: box.x - pad, top: box.y - pad, overflow: "visible" }} width={w} height={h}>
-      <rect x={0} y={0} width={w} height={h} rx={10} fill="none" stroke={color} strokeWidth={width} strokeDasharray={per} strokeDashoffset={per * (1 - p)} />
+      <rect x={0} y={0} width={w} height={h} fill="none" stroke={color} strokeWidth={width} strokeDasharray={per} strokeDashoffset={per * (1 - p)} />
     </svg>
   );
 }
 
-/** Headline lines that rise into place one after another. */
-export function Caption({ lines, start, x, y, size, color = C.ink, stretch = 100, align = "left", width }: { lines: string[]; start: number; x: number; y: number; size: number; color?: string; stretch?: number; align?: "left" | "center"; width?: number }) {
+/**
+ * Headline lines that rise into place one after another: Barlow Condensed 800 in
+ * caps. `size` is the layout's line pitch; the condensed face is set 15% larger
+ * so a line is as tall on screen as the old one was.
+ */
+export function Caption({ lines, start, x, y, size, color = C.ink, align = "left", width }: { lines: string[]; start: number; x: number; y: number; size: number; color?: string; align?: "left" | "center"; width?: number }) {
   const frame = useCurrentFrame();
+  const fs = size * 1.15;
   return (
     <div style={{ position: "absolute", left: x, top: y, width, textAlign: align }}>
       {lines.map((line, i) => {
         const p = prog(frame, start + i * 3, 12);
         return (
-          <div key={line + i} style={{ overflow: "hidden", paddingBottom: size * 0.08 }}>
+          <div key={line + i} style={{ overflow: "hidden", paddingBottom: fs * 0.12, marginBottom: -fs * 0.12 }}>
             <div
               style={{
                 fontFamily: DISPLAY,
-                fontWeight: 900,
-                fontStretch: `${stretch}%`,
-                fontSize: size,
-                lineHeight: 0.95,
-                letterSpacing: "-0.035em",
+                fontWeight: 800,
+                fontSize: fs,
+                lineHeight: 0.9,
+                letterSpacing: "-0.005em",
+                textTransform: "uppercase",
                 color,
                 transform: `translateY(${(1 - p) * 110}%)`,
                 whiteSpace: "nowrap",
@@ -244,10 +271,10 @@ export function Caption({ lines, start, x, y, size, color = C.ink, stretch = 100
   );
 }
 
-/** A rubber stamp that lands with a thud. */
-export function Stamp({ text, x, y, start, size, rot = -6, color = C.pinkText, bg = C.paper }: { text: string; x: number; y: number; start: number; size: number; rot?: number; color?: string; bg?: string }) {
+/** A sheet label that lands: mono caps in a square, ruled box, like a label tab on a map. */
+export function Stamp({ text, x, y, start, size, color = C.routeText, bg = C.paper }: { text: string; x: number; y: number; start: number; size: number; color?: string; bg?: string }) {
   const frame = useCurrentFrame();
-  const p = prog(frame, start, 9, ease.thud);
+  const p = prog(frame, start, 9, ease.out);
   if (p <= 0) return null;
   return (
     <div
@@ -258,17 +285,15 @@ export function Stamp({ text, x, y, start, size, rot = -6, color = C.pinkText, b
         fontFamily: MONO,
         fontWeight: 500,
         fontSize: size,
-        letterSpacing: "0.06em",
+        letterSpacing: "0.1em",
         textTransform: "uppercase",
         color,
         background: bg,
-        border: `3px solid ${color}`,
-        borderRadius: 6,
-        padding: "0.3em 0.6em",
+        border: `2px solid ${color}`,
+        padding: "0.35em 0.7em",
         whiteSpace: "nowrap",
-        transform: `rotate(${rot}deg) scale(${1.6 - 0.6 * p})`,
-        transformOrigin: "left center",
-        opacity: Math.min(1, p * 2.5),
+        transform: `translateY(${(1 - p) * 12}px)`,
+        opacity: p,
       }}
     >
       {text}
@@ -277,7 +302,7 @@ export function Stamp({ text, x, y, start, size, rot = -6, color = C.pinkText, b
 }
 
 /** The slashed zero, drawn in (ring, then slash) from brand/geometry.mjs. */
-export function Zero({ height, draw = 1, color = C.pink }: { height: number; draw?: number; color?: string }) {
+export function Zero({ height, draw = 1, color = C.route }: { height: number; draw?: number; color?: string }) {
   const { ring: r, slash: l } = ZERO_PARTS;
   const ringLen = 2 * (r.width - 2 * r.rx) + 2 * (r.height - 2 * r.rx) + 2 * Math.PI * r.rx;
   const pr = Math.min(1, draw / 0.7);
@@ -292,13 +317,13 @@ export function Zero({ height, draw = 1, color = C.pink }: { height: number; dra
   );
 }
 
-/** The lockup: the zero, SPRINTZERO, STUDIOS. */
-export function Wordmark({ size, color = C.ink, zero = C.pink }: { size: number; color?: string; zero?: string }) {
+/** The lockup: the zero (1.15x the cap height), SPRINTZERO in Barlow Condensed 800 tracked +0.14em, STUDIOS in mono. */
+export function Wordmark({ size, color = C.ink, zero = C.route }: { size: number; color?: string; zero?: string }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: size * 0.4, color }}>
-      <Zero height={size * 1.15} color={zero} />
-      <span style={{ fontFamily: DISPLAY, fontWeight: 900, fontStretch: "138%", fontSize: size, letterSpacing: "-0.03em", lineHeight: 1 }}>SPRINTZERO</span>
-      <span style={{ fontFamily: MONO, fontWeight: 500, fontSize: size * 0.4, letterSpacing: "0.04em", opacity: 0.7, marginTop: size * 0.15 }}>STUDIOS</span>
+    <div style={{ display: "flex", alignItems: "center", gap: size * 0.5, color }}>
+      <Zero height={size * 0.805} color={zero} />
+      <span style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: size, letterSpacing: "0.14em", textTransform: "uppercase", lineHeight: 1 }}>SPRINTZERO</span>
+      <span style={{ fontFamily: MONO, fontWeight: 400, fontSize: size * 0.42, letterSpacing: "0.1em", opacity: 0.7, marginTop: size * 0.15 }}>STUDIOS</span>
     </div>
   );
 }

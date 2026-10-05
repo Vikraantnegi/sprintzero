@@ -1,23 +1,24 @@
 #!/usr/bin/env node
 /**
- * Writes src/app/font-fallbacks.css: fallback faces that match Anybody and DM Mono width for width,
- * so the fonts can load with font-display: swap and the swap moves nothing.
+ * Writes src/app/font-fallbacks.css: fallback faces that match Barlow Condensed, Barlow and IBM Plex Mono
+ * width for width, so the fonts can load with font-display: swap and the swap moves nothing.
  *
  *   npm run build && npx next start -p 3302
  *   npm run fonts -- --base http://localhost:3302
  *
  * Why: with font-display: optional, a first visit that misses the ~100ms window keeps the whole
- * view in Arial. With swap and a plain fallback, the wide headlines re-wrap when Anybody lands.
- * One fallback can't match a width axis, but one fallback *family* can: it gets an @font-face per
- * width and weight the site actually renders, each size-adjusted to Anybody at that width, and the
- * browser's own font matching picks the right face from the element's font-stretch and weight.
+ * view in Arial. With swap and a plain fallback, the headlines and paragraphs re-wrap when the real
+ * face lands. So each fallback family gets an @font-face per weight (and width) the site actually
+ * renders, each size-adjusted to the real face, and the browser's own font matching picks the right
+ * face from the element's weight.
  *
  * How: every page is loaded with the real fonts; each text element's family, weight and width is
  * recorded; then the site's own text is set in the real face and in the fallback face with the same
  * descriptors, and the fallback is sized so the widths match. Arial (Arial Bold from weight 600)
- * covers Windows, macOS and iOS; Roboto covers Android, matched on average width. DM Mono falls back
- * to Courier New, monospaced too, so every line breaks where it does in DM Mono. Vertical metrics
- * come from the real faces, so baselines stay put. verify -- --slow checks the result.
+ * covers Windows, macOS and iOS, for the condensed headlines too (shrunk to Barlow Condensed's width,
+ * so lines break in the same places); Roboto covers Android, matched on average width. IBM Plex Mono
+ * falls back to Courier New, monospaced too, so every line breaks where it does in Plex. Vertical
+ * metrics come from the real faces, so baselines stay put. verify -- --slow checks the result.
  */
 import { writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
@@ -32,23 +33,21 @@ const CHROME = [process.env.CHROME_PATH, "C:/Program Files/Google/Chrome/Applica
   (p) => p && existsSync(p),
 );
 
-// The fallback families, in the order they sit after the real face in fonts.ts. Each lists the
-// system fonts it may use; per width and weight the closest in width wins (size-adjust nearest
-// 100%), so letters aren't blown up more than they must be. Arial serves the condensed and normal
-// widths: its letter proportions are closest to Anybody's there, so running text breaks in the
-// same places. The wide headlines (over 100%) may also use Verdana, wider and on Windows, macOS
-// and iOS, which Arial would otherwise have to enlarge by up to 70%.
+// The fallback families, in the order they sit after the real face in src/app/fonts.ts. Each lists the
+// system fonts it may use; per weight the closest in width wins (size-adjust nearest 100%), so letters
+// aren't scaled more than they must be.
 const ARIAL = (w) => (w >= 600 ? ['local("Arial Bold")', 'local("Arial-BoldMT")'] : ['local("Arial")', 'local("ArialMT")']);
-const VERDANA = (w) => (w >= 600 ? ['local("Verdana Bold")', 'local("Verdana-Bold")'] : ['local("Verdana")']);
+const ROBOTO = () => [['local("Roboto")', 'local("Roboto-Regular")']];
 const FALLBACKS = {
-  Anybody: [
-    {
-      family: "Anybody Width Fallback",
-      candidates: (w, stretch) => (parseFloat(stretch) > 100 ? [ARIAL(w), VERDANA(w)] : [ARIAL(w)]),
-    },
-    { family: "Anybody Width Fallback Android", candidates: () => [['local("Roboto")', 'local("Roboto-Regular")']] },
+  "Barlow Condensed": [
+    { family: "Barlow Condensed Width Fallback", candidates: (w) => [ARIAL(w)] },
+    { family: "Barlow Condensed Width Fallback Android", candidates: ROBOTO },
   ],
-  "DM Mono": [{ family: "DM Mono Width Fallback", candidates: () => [['local("Courier New")', 'local("CourierNewPSMT")']] }],
+  Barlow: [
+    { family: "Barlow Width Fallback", candidates: (w) => [ARIAL(w)] },
+    { family: "Barlow Width Fallback Android", candidates: ROBOTO },
+  ],
+  "IBM Plex Mono": [{ family: "IBM Plex Mono Width Fallback", candidates: () => [['local("Courier New")', 'local("CourierNewPSMT")']] }],
 };
 
 const browser = await chromium.launch({ executablePath: CHROME });
@@ -59,7 +58,7 @@ const page = await ctx.newPage();
 
 // 1. What the site renders: family, weight and width of every text element, and its text.
 const combos = new Map();
-const corpus = { Anybody: "", "DM Mono": "" };
+const corpus = Object.fromEntries(Object.keys(FALLBACKS).map((f) => [f, ""]));
 // The text each combination actually sets: matching on it fits that style's own words best.
 const byCombo = {};
 for (const p of PAGES) {
@@ -182,10 +181,10 @@ const faces = chosen
 }`,
   );
 const css = `/* Generated by scripts/font-fallbacks.mjs (npm run fonts). Do not edit. */
-/* Fallback faces sized to Anybody and DM Mono, one per width and weight the site renders. */
+/* Fallback faces sized to Barlow Condensed, Barlow and IBM Plex Mono, one per weight the site renders. */
 
 ${faces.join("\n\n")}
 `;
 writeFileSync(path.join(root, "src/app/font-fallbacks.css"), css);
-for (const m of measured) console.log(`${best.get(`${m.family}|${m.weight}|${m.stretch}|${m.fb}`) === m ? "*" : " "} ${m.family.padEnd(8)} ${String(m.weight).padStart(3)} ${m.stretch.padStart(5)}  ${FALLBACKS[m.family][m.fb].family.padEnd(31)} ${pct(m.size).padStart(8)}  spread ${pct(m.spread).padStart(6)}  ${m.src.split(",")[0]}`);
+for (const m of measured) console.log(`${best.get(`${m.family}|${m.weight}|${m.stretch}|${m.fb}`) === m ? "*" : " "} ${m.family.padEnd(16)} ${String(m.weight).padStart(3)} ${m.stretch.padStart(5)}  ${FALLBACKS[m.family][m.fb].family.padEnd(31)} ${pct(m.size).padStart(8)}  spread ${pct(m.spread).padStart(6)}  ${m.src.split(",")[0]}`);
 console.log(`wrote src/app/font-fallbacks.css: ${faces.length} faces for ${combos.size} width and weight combinations`);

@@ -1,10 +1,20 @@
 /*
- * SprintZero brand templates (Riso Press): shared styles. Tokens come from
- * tokens.css (generated from tokens.json); fonts load from Google Fonts at
- * render time. Mirrors the site's riso utilities in src/app/globals.css.
+ * SprintZero brand templates (Summit Window): shared styles. Tokens come from
+ * tokens.css (generated from tokens.json); fonts load from ../fonts, so a render
+ * never waits on a network. Mirrors the site's survey primitives in
+ * src/app/globals.css: survey grid, cartouche, plate, route triangle.
  */
-@import url("https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&family=DM+Mono:wght@400;500&display=block");
 @import url("./tokens.css");
+
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 500; font-display: block; src: url("../fonts/barlow-condensed-500.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 600; font-display: block; src: url("../fonts/barlow-condensed-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: block; src: url("../fonts/barlow-condensed-700.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 800; font-display: block; src: url("../fonts/barlow-condensed-800.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: block; src: url("../fonts/barlow-400.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 500; font-display: block; src: url("../fonts/barlow-500.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: block; src: url("../fonts/barlow-600.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: block; src: url("../fonts/ibm-plex-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: block; src: url("../fonts/ibm-plex-mono-500.woff2") format("woff2"); }
 
 * {
   box-sizing: border-box;
@@ -16,97 +26,326 @@ html,
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--family-display);
+  font-family: var(--family-text);
   -webkit-font-smoothing: antialiased;
 }
 
-/* One artboard per template, sized by ?w=&h= (brand.js sets --w/--h). */
+/* One artboard per template, sized by ?w=&h= (brand.js sets --w/--h). It is a
+   survey sheet: paper, and the 120px hairline grid behind everything. */
 .artboard {
   position: relative;
   isolation: isolate;
   width: var(--w, 1200px);
   height: var(--h, 630px);
   overflow: hidden;
-  background: var(--bg);
-}
-
-/* The pink band: fluorescent pink paper, riso black text, a green plate that
-   multiplies in either edition (same as the site's closing band). */
-.artboard.band {
-  background: var(--pink);
-  color: #19171a;
-  --ink: #19171a;
-  --ink-2: #19171a;
-  --ink-3: rgba(25, 23, 26, 0.72);
-  --rule-strong: rgba(25, 23, 26, 0.5);
-  --band-plate: #00a95c;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-position: var(--gx, 0) var(--gy, 0);
 }
 
 /* ---------- Type ---------- */
 
 .display {
-  font-weight: 900;
-  font-stretch: 120%;
-  letter-spacing: -0.045em;
+  font-family: var(--family-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
   line-height: 0.9;
 }
 .display .line {
   display: block;
+  white-space: nowrap;
+}
+/* Display type of 24px and up may print in the route red; smaller red text uses --route-text. */
+.display .route,
+.route {
+  color: var(--route);
 }
 .numeral {
-  font-weight: 900;
-  font-stretch: 62%;
-  letter-spacing: -0.02em;
-  line-height: 0.86;
+  font-family: var(--family-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.88;
   font-variant-numeric: tabular-nums;
 }
+.h3 {
+  font-family: var(--family-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+}
 .body {
+  font-family: var(--family-text);
   font-weight: 400;
-  font-stretch: 100%;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--ink-2);
 }
 .stamp {
   font-family: var(--family-mono);
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   line-height: 1.3;
-  color: var(--ink-2);
+  color: var(--ink-3);
 }
-.stamp.dot::before {
+.stamp.ink {
+  color: var(--ink);
+}
+.stamp.lead::before {
   content: "";
   display: inline-block;
-  width: 0.62em;
-  height: 0.62em;
+  width: 0.95em;
+  height: 0.82em;
   margin-right: 0.8em;
-  border-radius: 50%;
-  background: var(--pink);
-  vertical-align: 0.02em;
-}
-.band .stamp.dot::before {
-  background: #19171a;
+  background: var(--route);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  vertical-align: -0.04em;
 }
 
-/* ---------- Print ---------- */
+/* The route triangle: a summit/benchmark symbol, drawn as a shape. */
+.tri {
+  display: inline-block;
+  flex: none;
+  width: 0.8125em;
+  height: 0.6875em;
+  background: var(--route);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
 
-/* Halftone screens: real dots, never a gradient wash. */
-.ht-pink {
-  background-image: radial-gradient(var(--pink) 32%, transparent 34%);
-  background-size: 9px 9px;
+/* ---------- The map ---------- */
+
+/* brand.js draws the Summit map into [data-summit]: 72 contours, the route, its camps. */
+[data-summit] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
 }
-.ht-green {
-  background-image: radial-gradient(var(--green) 32%, transparent 34%);
-  background-size: 9px 9px;
+[data-summit] svg {
+  display: block;
 }
-.band .ht-green {
-  background-image: radial-gradient(var(--band-plate) 34%, transparent 36%);
-  background-size: 14px 14px;
-  mix-blend-mode: multiply;
+.sm-contour {
+  fill: none;
+  stroke: var(--cont);
+  stroke-width: 1.3px;
+  stroke-opacity: 0.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
 }
+.sm-contour.m6 {
+  stroke-width: 1.8px;
+}
+.sm-contour.i24 {
+  stroke: var(--idx);
+  stroke-width: 2.8px;
+  stroke-opacity: 1;
+}
+.sm-casing {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 11px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.sm-route {
+  fill: none;
+  stroke: var(--route);
+  stroke-width: 5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.sm-camp {
+  fill: var(--bg);
+  stroke: var(--route);
+  stroke-width: 4px;
+  vector-effect: non-scaling-stroke;
+}
+.sm-summit {
+  fill: var(--route);
+  stroke: var(--bg);
+  stroke-width: 3px;
+  vector-effect: non-scaling-stroke;
+}
+.sm-pulse {
+  fill: none;
+  stroke: var(--route);
+  stroke-width: 2px;
+  stroke-opacity: 0.55;
+  vector-effect: non-scaling-stroke;
+}
+.sm-title,
+.sm-sub,
+.sm-idx {
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-linejoin: round;
+}
+.sm-title {
+  font-family: var(--family-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  fill: var(--ink);
+}
+.sm-sub {
+  font-family: var(--family-mono);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  fill: var(--ink-2);
+}
+.sm-idx {
+  font-family: var(--family-display);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  fill: var(--idx);
+}
+
+/* A softly faded map edge for banners: the contours thin out under copy. Mask, not a gradient fill. */
 .fade-left {
-  -webkit-mask-image: linear-gradient(to left, #000 20%, transparent);
-  mask-image: linear-gradient(to left, #000 20%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 36%);
+  mask-image: linear-gradient(to right, transparent 0, #000 36%);
+}
+
+/* ---------- Sheet furniture ---------- */
+
+/* A cartouche: a bordered sheet with a second hairline inside it (the double rule). */
+.cartouche {
+  position: relative;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: -9px;
+}
+
+/* The map sheet's neatline: a ruled frame inside the edge of the artboard. */
+.neatline {
+  position: absolute;
+  inset: var(--nl, 18px);
+  border: 2px solid var(--ink);
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* The title block along the bottom edge of a sheet. */
+.titleblock {
+  position: absolute;
+  left: var(--nl, 18px);
+  right: var(--nl, 18px);
+  bottom: var(--nl, 18px);
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 22px;
+  height: var(--tb, 46px);
+  background: var(--surface);
+  border: 2px solid var(--ink);
+}
+.titleblock .stamp {
+  white-space: nowrap;
+}
+
+/* A framed capture, like a figure on a sheet. */
+.plate {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-2);
+  border: 2px solid var(--ink);
+}
+.tab {
+  display: inline-block;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  padding: 0.35em 0.7em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Scale bar: "1 contour = 1 hour". */
+.scalebar {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.scalebar i {
+  display: block;
+  position: relative;
+  width: var(--sb, 120px);
+  height: 8px;
+  border: 2px solid var(--ink-2);
+  border-top: 0;
+}
+.scalebar i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 5px;
+  border-left: 2px solid var(--ink-2);
+}
+
+/* North arrow and the sheet's coordinate. Both sit on paper chips so the contours never run through them. */
+.compass {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.compass,
+.scalebar {
+  background: var(--bg);
+  padding: 6px 8px;
+}
+.compass svg {
+  display: block;
+  width: var(--cw, 26px);
+  height: auto;
+  overflow: visible;
+}
+.compass .stamp,
+.scalebar .stamp {
+  color: var(--ink-2);
+}
+
+/* Labels under the 72-hour ruler. */
+.ruler-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+/* The 72-hour ruler: one tick per hour, taller every 6, route red every 24. */
+[data-ruler] {
+  position: relative;
+  height: var(--rh, 18px);
+  border-bottom: 2px solid var(--ink);
+}
+[data-ruler] i {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 28%;
+  border-left: 1px solid var(--ink-2);
+}
+[data-ruler] i.six {
+  height: 52%;
+  border-left-color: var(--ink);
+}
+[data-ruler] i.day {
+  height: 100%;
+  border-left: 3px solid var(--route);
+}
+[data-ruler] i.last {
+  margin-left: -2px;
 }
 
 /* ---------- The mark and wordmark ---------- */
@@ -121,119 +360,75 @@ body {
   overflow: visible;
 }
 
+/* The lockup: the zero, SPRINTZERO in Barlow Condensed 800 tracked +0.14em, STUDIOS in mono.
+   The zero is 1.15x the cap height (Barlow Condensed caps are 0.7em). */
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 0.45em;
+  gap: 0.5em;
   line-height: 1;
 }
 .wordmark [data-mark] {
-  height: 1.15em;
+  height: 0.805em;
 }
 .wordmark .word {
-  font-weight: 900;
-  font-stretch: 138%;
-  letter-spacing: -0.03em;
+  font-family: var(--family-display);
+  font-weight: 800;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-/* On the pink band the zero prints in riso black. */
-.band [data-mark="zero"] {
-  --pink: #19171a;
 }
 .wordmark .studios {
   font-family: var(--family-mono);
-  font-size: 0.4em;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-size: 0.42em;
+  font-weight: 400;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
   margin-top: 0.15em;
 }
+/* On a route-red band the zero and the word print in survey ink. */
+.band {
+  --band-ink: #1b1a17;
+  background: var(--route);
+  color: var(--band-ink);
+  --ink: var(--band-ink);
+  --ink-2: var(--band-ink);
+  --ink-3: var(--band-ink);
+}
+[data-theme="dark"] .band {
+  --band-ink: #0d1417;
+}
+.band [data-mark="zero"] {
+  --route: var(--band-ink);
+}
 
 /* ---------- Components ---------- */
 
-/* The printed CTA: the face sits on a green plate, 6px corners, never a pill. */
+/* The CTA: a flat route-red block, square corners, never a pill. */
 .cta {
-  position: relative;
-  isolation: isolate;
-  display: inline-flex;
-  border-radius: var(--radius-print);
-}
-.cta::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--green);
-  transform: translate(0.25em, 0.25em);
-  z-index: -1;
-}
-.cta .face {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.4em;
-  border-radius: inherit;
-  background: var(--pink);
-  color: var(--on-ink);
-  font-weight: 800;
-  font-stretch: 110%;
-  letter-spacing: -0.01em;
-  padding: 0.95em 1.2em;
+  gap: 0.9em;
+  background: var(--route);
+  color: var(--on-route);
+  font-family: var(--family-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   line-height: 1;
+  padding: 0.85em 1.15em;
+  border: 2px solid var(--route);
 }
-.cta.line .face {
-  background: var(--bg);
+.cta.line {
+  background: transparent;
   color: var(--ink);
-  box-shadow: inset 0 0 0 2px var(--ink);
-}
-.cta.inverse .face,
-.band .cta .face {
-  background: #19171a;
-  color: #fff;
+  border-color: var(--ink);
 }
 .cta svg {
   width: 1.05em;
   height: 1.05em;
 }
 
-/* A rubber stamp: mono, boxed, crooked. */
-.rubber {
-  display: inline-block;
-  font-family: var(--family-mono);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--pink-text);
-  border: 2px solid currentColor;
-  border-radius: 4px;
-  padding: 0.35em 0.6em;
-  transform: rotate(-6deg);
-}
-
 .rule {
   border-top: 2px solid var(--ink);
-}
-
-/* The 72-hour dot ruler: brand.js fills [data-dots] with 72 dots on a halftone
-   ramp (small at T+00, full at T+72); the start and the day boundaries print pink. */
-[data-dots] {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: var(--dh, 14px);
-}
-[data-dots] i {
-  display: block;
-  flex: none;
-  width: calc(var(--dh, 14px) * var(--s));
-  height: calc(var(--dh, 14px) * var(--s));
-  border-radius: 50%;
-  background: var(--green);
-}
-[data-dots] i.day {
-  background: var(--pink);
-}
-.band [data-dots] i {
-  background: #19171a;
 }

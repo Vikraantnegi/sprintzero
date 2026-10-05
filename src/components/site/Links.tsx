@@ -3,6 +3,10 @@
 import { track, type CtaLocation } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import { murmurUrl } from "@/lib/site";
+import { underline } from "@/lib/ui";
+
+/** Re-exported for client components; server components import it from "@/lib/ui" (a constant exported from a client module is a client reference there). */
+export { underline };
 
 /** Arrow used for outbound links: a short stroke that nudges on hover. */
 export function Outbound({ className }: { className?: string }) {
@@ -19,10 +23,6 @@ export function Outbound({ className }: { className?: string }) {
     </svg>
   );
 }
-
-/** Underline that draws from the left on hover (transform only). */
-export const underline =
-  "relative after:absolute after:inset-x-0 after:-bottom-[2px] after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-[var(--base)] after:ease-snap hover:after:scale-x-100";
 
 /** The way to get a foundation: Murmur, with UTMs naming the placement. */
 export function MurmurLink({
@@ -42,7 +42,7 @@ export function MurmurLink({
       target="_blank"
       rel="noopener"
       onClick={() => track.murmurLinkClicked(location)}
-      className={cn("group inline-flex items-baseline gap-1.5 text-pink-text", className)}
+      className={cn("group inline-flex items-baseline gap-1.5 text-route-text", className)}
     >
       <span className={underline}>{children}</span>
       <Outbound />

@@ -4,23 +4,29 @@
 <meta charset="utf-8">
 <link rel="stylesheet" href="../shared/brand.css">
 <script src="../shared/marks.js"></script>
+<script src="../shared/summit.js"></script>
 <script src="../shared/brand.js" defer></script>
 <title>SprintZero · X header</title>
 <style>
-  /* Bottom-left is covered by the profile photo on X: copy sits right of x=520. */
-  .artboard { padding: 52px 64px 44px 520px; display: flex; flex-direction: column; justify-content: space-between; }
-  .screen { position: absolute; left: 0; top: 0; bottom: 0; width: 520px; z-index: -1; opacity: .7; -webkit-mask-image: linear-gradient(to right, #000 30%, transparent); mask-image: linear-gradient(to right, #000 30%, transparent); }
-  h1 { font-size: 64px; }
-  [data-dots] { --dh: 11px; margin-bottom: 14px; }
-  .row { display: flex; justify-content: space-between; font-size: 14px; }
+  /* The profile photo covers the bottom left on X: the cartouche starts right of x=520. */
+  .artboard { --gx: -12px; --gy: -10px; }
+  .card { position: absolute; z-index: 3; left: 520px; top: 36px; bottom: 36px; width: 500px; padding: 26px 32px 24px; display: flex; flex-direction: column; justify-content: space-between; }
+  .card .stamp { font-size: 13px; }
+  h1 { font-size: 86px; }
+  .url { position: absolute; z-index: 3; right: 40px; top: 24px; font-size: 13px; background: var(--bg); padding: 4px 8px; }
+  .neatline { --nl: 12px; }
 </style>
 </head>
 <body>
 <div class="artboard" data-w="1500" data-h="500">
-  <div class="ht-pink screen"></div>
-  <p class="stamp dot" style="font-size:14px">SprintZero Studios · 72-hour MVP studio</p>
-  <h1 class="display"><span data-text><span class="line">Clock starts Friday.</span><span class="line">Live by Monday.</span></span></h1>
-  <div><div data-dots></div><div class="row"><span class="stamp">Fixed scope · from $1,500</span><span class="stamp">sprint0.trymurmur.studio</span></div></div>
+  <div data-summit data-scale="1.26" data-focus="summit" data-at="0.87 0.3" data-camps="t60,t72" data-label="22"></div>
+  <div class="neatline"></div>
+  <div class="card cartouche">
+    <p class="stamp lead ink">SprintZero Studios · 72-hour MVP studio</p>
+    <h1 class="display" data-fit="56"><span data-text><span class="line">Base camp Friday.</span><span class="line route">Summit Monday.</span></span></h1>
+    <div><div data-ruler></div><div class="ruler-labels"><span class="stamp">T+00</span><span class="stamp">T+24</span><span class="stamp">T+48</span><span class="stamp">T+72</span></div></div>
+  </div>
+  <p class="stamp ink url">One point of contact · You own the code · sprint0.trymurmur.studio</p>
 </div>
 </body>
 </html>

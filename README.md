@@ -18,7 +18,7 @@ npm run dev          # http://localhost:3000
 | `npm run check` | Generated tokens up to date, `tsc`, `eslint`. Run before every commit. |
 | `npm run build` | Production build. |
 | `npm run tokens` | `brand/tokens.json` → `brand/shared/tokens.css`, the mark SVGs and the favicon. |
-| `npm run fonts` | Against `next start`: writes `src/app/font-fallbacks.css`, a fallback face per width and weight the site renders, sized to Anybody and DM Mono so the fonts can swap in without moving anything. Re-run after adding a new width or weight; check with `verify -- --slow`. |
+| `npm run fonts` | Against `next start`: writes `src/app/font-fallbacks.css`, a fallback face per weight the site renders, sized to Barlow Condensed, Barlow and IBM Plex Mono so the fonts can swap in without moving anything. Re-run after adding a new weight; check with `verify -- --slow`. |
 | `npm run brand:render` | Renders the brand templates to PNG (`brand/export/`). `-- --site` also installs the share images, icons and the case pages' OG images (`public/og/`). |
 | `npm run motion:capture`, `motion:bed`, `motion:studio`, `motion:render` | The launch film (Remotion, from real captures of the site). See `motion/README.md`. |
 | `npm run capture:work` | Real screens of the work: live sites through a privacy gate, plus screens from other repos. Writes `public/work/` and its manifest. Look at every new image before committing it. |

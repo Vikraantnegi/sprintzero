@@ -1,5 +1,3 @@
-import { PRICE } from "@/lib/site";
-
 /** Cal.com event (30 minutes). The event itself is configured in Cal. */
 export const CAL_LINK = "sprintzero/discovery";
 export const CAL_URL = `https://cal.com/${CAL_LINK}`;
@@ -11,14 +9,20 @@ export const booking = {
   covers: [
     "What you want shipped, and whether it fits 72 hours",
     "What's in scope and what isn't",
-    `The price, somewhere in the ${PRICE.label} range`,
+    "The price, then fixed in writing",
     "The next open start slot",
   ],
-  bring:
-    "An idea is enough. A PRD, designs or a Jira board help if you have them. Nothing to prepare beyond that.",
+  /** "What to bring": a bold lead, then the sentence, with one phrase set apart. */
+  bring: {
+    lead: "An idea is enough",
+    before: ": within half an hour of the call, our ",
+    emphasis: "agentic pipeline",
+    after: " turns it into a plan you can judge. A PRD, designs or a Jira board help if you have them.",
+  },
   after: [
+    "Our agentic pipeline turns the idea into a plan",
     "Scope and price arrive in writing",
-    "You pay 50% against an invoice",
+    "The start payment is invoiced",
     "The clock starts on the slot you pick",
   ],
 } as const;
