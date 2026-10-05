@@ -10,11 +10,12 @@ import { Cta } from "./Cta";
 import { underline } from "./Links";
 import { ThemeToggle } from "./ThemeToggle";
 
+/** Each link sits in a box sized to its label in Barlow Condensed, so the font swapping in can't slide the row. */
 const LINKS = [
-  { id: "sprint", label: "The route" },
-  { id: "work", label: "Past ascents" },
-  { id: "pricing", label: "Price" },
-  { id: "faq", label: "Questions" },
+  { id: "sprint", label: "The route", box: "w-[5.5rem]" },
+  { id: "work", label: "Past ascents", box: "w-[7.25rem]" },
+  { id: "pricing", label: "Price", box: "w-[3.25rem]" },
+  { id: "faq", label: "Questions", box: "w-[5.5rem]" },
 ] as const;
 
 /** The title strip of the sheet: always on, ruled in ink along the bottom. */
@@ -70,13 +71,14 @@ export function Header() {
 
           <nav aria-label="Primary" className="hidden items-center gap-8 min-[1180px]:flex">
             {LINKS.map((l) => (
-              <a
-                key={l.id}
-                href={href(l.id)}
-                className={cn("font-display text-base font-[600] uppercase tracking-[0.14em] text-ink hover:text-route-text", underline)}
-              >
-                {l.label}
-              </a>
+              <span key={l.id} className={l.box}>
+                <a
+                  href={href(l.id)}
+                  className={cn("font-display text-base font-[600] uppercase tracking-[0.14em] text-ink hover:text-route-text", underline)}
+                >
+                  {l.label}
+                </a>
+              </span>
             ))}
           </nav>
 

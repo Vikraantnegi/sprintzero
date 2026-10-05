@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "tokens": "node brand/build-tokens.mjs",
     "tokens:check": "node brand/build-tokens.mjs --check",
+    "fonts": "node scripts/font-fallbacks.mjs",
     "brand:render": "node brand/render.mjs",
     "verify": "node scripts/verify.mjs",
     "check": "npm run tokens:check && npm run typecheck && npm run motion:typecheck && npm run lint",

@@ -24,7 +24,7 @@ export function Footer() {
           {/* One lockup, sized to the sheet: two lines on a phone, one line from md up. */}
           <div className="@container min-w-0">
             <p className="font-display text-[min(15rem,19.5cqw)] font-[800] uppercase leading-[0.82] tracking-[0.01em] md:whitespace-nowrap md:text-[min(15rem,12.5cqw)]">
-              <span className="block md:inline">SprintZero</span>{" "}
+              <span className="block md:inline-block md:w-[4.62em]">SprintZero</span>{" "}
               <span className="block text-route md:inline">Studios</span>
             </p>
           </div>

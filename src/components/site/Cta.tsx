@@ -24,9 +24,12 @@ type CtaProps = {
 
 /**
  * The one CTA: a square, flat button in caps. Hover swaps the fill and the
- * ink (colour only). It fits its label; the fonts are display: optional, so
- * they never swap in after first paint and the width never changes.
+ * ink (colour only). Widths are fixed, a few px over the label in Barlow
+ * Condensed, with the label anchored left, so the font swapping in moves nothing.
  */
+const WIDTH = { lg: "w-[18rem]", md: "w-[16.75rem]", sm: "w-[15.5rem]" } as const;
+const WIDTH_SM_UP = { lg: "sm:w-[18rem]", md: "sm:w-[16.75rem]", sm: "sm:w-[15.5rem]" } as const;
+
 export function Cta({
   location,
   variant = "solid",
@@ -48,7 +51,7 @@ export function Cta({
       data-cta={location}
       className={cn(
         "group inline-block select-none font-display",
-        fluid ? "w-full" : full ? "w-full sm:w-auto" : "max-w-full",
+        fluid ? "w-full" : full ? `w-full ${WIDTH_SM_UP[size]}` : `${WIDTH[size]} max-w-full`,
         className,
       )}
     >
