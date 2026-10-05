@@ -3,8 +3,8 @@ import { cn } from "@/lib/cn";
 /**
  * A page section, one sheet of the survey: a strong rule on top, the
  * triangle and the stamp (with an optional sheet number at the right), then
- * the content. `data-section` feeds section_viewed analytics and the
- * desktop altimeter rail.
+ * the content. `data-section` feeds section_viewed analytics and tells the
+ * click tracking which section a link or button sits in.
  *
  * `tone="sunk"` sets the sheet on the darker paper; `grid` lays the survey
  * grid behind it.

@@ -11,7 +11,7 @@ export function Hero() {
 
   // Six stops on the climb.
   const phases = [
-    { id: "base", stamp: "Before the clock", title: "Base camp", body: byId.scope.body },
+    { id: "base", stamp: "Before the clock", title: "Base camp", body: byId.plan.body },
     { id: "start", stamp: byId.start.stamp, title: byId.start.title, body: byId.start.body },
     { id: "foundations", stamp: byId.foundations.stamp, title: byId.foundations.title, body: byId.foundations.body },
     { id: "build", stamp: byId.build.stamp, title: byId.build.title, body: byId.build.body },
@@ -27,8 +27,6 @@ export function Hero() {
       stamp={hero.stamp}
       lines={hero.lines}
       body={hero.body}
-      terms={[...hero.terms]}
-      secondary={hero.secondary}
     />
   );
 }

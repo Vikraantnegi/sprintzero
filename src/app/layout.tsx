@@ -3,24 +3,33 @@ import { ConsentBanner } from "@/components/site/ConsentBanner";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { Observers } from "@/components/site/Observers";
-import { Rail } from "@/components/site/Rail";
 import { StickyCta } from "@/components/site/StickyCta";
-import { OrganizationJsonLd } from "@/components/seo/JsonLd";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SiteJsonLd } from "@/components/seo/JsonLd";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/components/seo/metadata";
+import { OPERATOR, OPERATOR_HANDLE, SITE_NAME, SITE_URL } from "@/lib/site";
 import { fontDisplay, fontMono, fontText } from "./fonts";
 import { PostHogProvider } from "./providers";
 import "./globals.css";
 
-const DESCRIPTION =
-  "A one-operator studio that builds and deploys your MVP in a fixed 72-hour sprint. Bring an idea or a plan. Fixed scope, from $1,500. You own the code, infra and keys.";
-
+// Defaults for any route that sets nothing (the 404). Pages restate their own via pageMetadata().
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME} · MVP development in 72 hours`, template: `%s · ${SITE_NAME}` },
-  description: DESCRIPTION,
+  title: { default: SITE_TITLE, template: `%s · ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_IN", description: DESCRIPTION },
-  twitter: { card: "summary_large_image", description: DESCRIPTION },
+  authors: [{ name: OPERATOR, url: `${SITE_URL}/about` }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  // Indexing is the default, so only the preview limits are set (the 404 keeps Next's own noindex unopposed).
+  robots: { googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_IN", title: SITE_TITLE, description: SITE_DESCRIPTION },
+  twitter: {
+    card: "summary_large_image",
+    site: OPERATOR_HANDLE,
+    creator: OPERATOR_HANDLE,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export const viewport: Viewport = {
@@ -49,10 +58,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
       </head>
       <body className="min-h-svh bg-bg font-sans text-ink">
-        <OrganizationJsonLd />
+        <SiteJsonLd />
         <PostHogProvider>
           <Header />
-          <Rail />
           <main id="main" className="pt-[var(--header)]">
             {children}
           </main>

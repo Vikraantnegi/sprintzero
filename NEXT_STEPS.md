@@ -14,6 +14,16 @@ Riso Press is retired. The whole site and the brand kit are now **Summit Window*
 - [x] **Pricing**: A/B tested, B won (4 Oct): a compact checklist, a waterfall of the picks against the 56h ($1,500 and under) and 72h ($2,000 full sprint) price lines, and a "How the price lands" panel (`Pricing.tsx`, `ScopeBuilder.tsx`, `ScopeBar.tsx`).
 - [ ] Optional: `/work` skyline and the "Yours" card add one analytics location (`cta_location: "work"`).
 
+## Round 5: copy, mobile, SEO and analytics (5 and 6 October 2026, branch `summit-site`)
+
+- [x] **Positioning**: "one point of contact" (Asuma, from the first call to the handover) replaces "one operator"; an agentic pipeline makes the plan within half an hour, before booking (Murmur is not named as the pipeline; it stays a portfolio build). Contact email is asuma.codes@gmail.com. The 50/50 split appears only in the pricing Terms. Emphasis in copy (`**bold**`, `__underline__`, `==highlight==`) via `src/components/site/Rich.tsx`.
+- [x] **Mobile**: the hero shows the headline and CTA first, then the map holds (CSS sticky) while the climber goes up; the Gap comparison and Work are swipe sliders (Work is a slider on every width, steered by the skyline); the price builder opens with a live result card and compact chips; the header uses the menu button below 1180px; the altimeter rail is gone.
+- [x] **SEO/AEO**: per-page titles, descriptions, canonicals and share images (`src/components/seo/metadata.ts`), JSON-LD for the studio, service and price, FAQ, breadcrumbs and case studies, `llms.txt` and `llms-full.txt`. See `docs/seo.md`.
+- [x] **Analytics**: every link and button click, scroll depth, hero camps, scope toggles, case-study views, the time slider, the trailer, scheduler failures. Event list and funnels: `docs/analytics.md`.
+- [ ] **PostHog**: build the six funnels and the dashboard from `docs/analytics.md` in the project (install the PostHog plugin and sign in).
+- [ ] **Propel case page**: needs a summary, four to six things it does, and the stack.
+- [ ] **72h product a week until December**: pick the slate (audience, paid or free, domains).
+
 ## Where things stand (round 1, 27 September 2026)
 
 - [x] Brand kit v1.0 in `brand/`: tokens (Day shift and Night shift), the 72-tick mark, templates, renders, foundations sheet

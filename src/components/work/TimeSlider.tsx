@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import type { WorkImage } from "@/lib/work";
 
@@ -20,9 +21,11 @@ const at = (t: number) => `calc(${THUMB}px + (100% - ${THUMB * 2}px) * ${t})`;
  * work, set on a survey scale: a tick at every stop, finer ones between.
  */
 export function TimeSlider({
+  build,
   stops,
   caption,
 }: {
+  build: string;
   stops: { image: WorkImage; label: string }[];
   caption: string;
 }) {
@@ -30,6 +33,13 @@ export function TimeSlider({
   const max = stops.length - 1;
   const [pos, setPos] = useState(0);
   const nearest = Math.round(pos);
+  // The first time someone moves the clock to each stop, on this page view.
+  const seen = useRef(new Set([0]));
+  useEffect(() => {
+    if (seen.current.has(nearest)) return;
+    seen.current.add(nearest);
+    track.timeSliderUsed(build, stops[nearest].label);
+  }, [nearest, build, stops]);
   const steps = max * MINOR;
   const frac = (n: number, of: number) => (of ? n / of : 0);
 
@@ -46,7 +56,7 @@ export function TimeSlider({
             src={s.image.src}
             alt={i === nearest ? `${s.label}: the same view` : ""}
             fill
-            sizes="(min-width: 1024px) 60vw, 100vw"
+            sizes="(min-width: 1360px) 1280px, 100vw"
             className="object-cover"
             style={{ opacity: Math.max(0, 1 - Math.abs(pos - i)) }}
           />

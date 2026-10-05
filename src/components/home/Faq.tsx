@@ -35,7 +35,7 @@ export function Faq() {
                 <span aria-hidden className="t-stamp-s pt-[0.4rem] text-route-text">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="t-h3">{item.q}</span>
+                <h3 className="t-h3">{item.q}</h3>
                 <span
                   aria-hidden
                   className="relative mt-px block size-8 shrink-0 border-2 border-route text-route transition-colors duration-[var(--fast)] group-open:bg-route group-open:text-on-route"

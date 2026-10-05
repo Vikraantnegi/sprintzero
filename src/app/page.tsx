@@ -8,20 +8,9 @@ import { Pricing } from "@/components/home/Pricing";
 import { Sprint } from "@/components/home/Sprint";
 import { Work } from "@/components/home/Work";
 import { FaqJsonLd, ServiceJsonLd } from "@/components/seo/JsonLd";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_TITLE, pageMetadata } from "@/components/seo/metadata";
 
-const TITLE = `${SITE_NAME} · MVP development in 72 hours`;
-const DESCRIPTION =
-  "A one-operator studio that builds and deploys your MVP in a fixed 72-hour sprint. Bring a bare idea or a finished plan. Fixed scope, $1,500 to $2,000, and you own the code, infra and keys.";
-
-// Nested openGraph/twitter objects replace the layout's, so restate them in full.
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: SITE_NAME, url: "/", title: TITLE, description: DESCRIPTION, locale: "en_IN" },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
-};
+export const metadata: Metadata = pageMetadata({ title: SITE_TITLE, description: SITE_DESCRIPTION, path: "/", absolute: true });
 
 export default function Home() {
   return (

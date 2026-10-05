@@ -22,6 +22,10 @@
 }
 
 /* ---- the map ---- */
+/* Desktop: no box of its own. Phones: the run-out the map stays stuck through while the climber goes up. */
+.climb {
+  display: contents;
+}
 .mapWrap {
   position: absolute;
   left: 0;
@@ -168,7 +172,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 0;
+  margin: 0 0 14px;
 }
 .h {
   font-family: var(--family-display);
@@ -177,9 +181,9 @@
   font-size: clamp(38px, min(5.1vw, 8vh), 76px);
   line-height: 0.92;
   letter-spacing: -0.005em;
-  margin: 14px 0 0;
+  margin: 0;
 }
-.h span {
+.h > span:not(.eye) {
   display: block;
 }
 .em {
@@ -195,29 +199,6 @@
   gap: 28px;
   margin-top: 16px;
   flex-wrap: wrap;
-}
-.sec {
-  color: var(--ink);
-  font-family: var(--family-display);
-  font-weight: 700;
-  font-size: 17px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-decoration: underline;
-  text-underline-offset: 6px;
-  text-decoration-thickness: 2px;
-}
-.sec:hover {
-  color: var(--route-text);
-}
-.terms {
-  margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  color: var(--ink-3);
 }
 
 /* ---- the route log (live with scroll) ---- */
@@ -293,6 +274,11 @@
   border-color: var(--route);
 }
 
+/* ---- the phone route log (on the pinned map) ---- */
+.mlog {
+  display: none;
+}
+
 /* ---- the build index ---- */
 .idx {
   position: absolute;
@@ -352,41 +338,75 @@
     display: flex;
     flex-direction: column;
   }
-  .mapWrap {
-    position: relative;
-    inset: auto;
-    height: auto;
-    aspect-ratio: 1 / 1.05;
-    border-bottom: 2px solid var(--ink);
-  }
-  .ctext {
-    display: none;
-  }
+  /* Headline and CTA first, so the button is on the first screen. */
   .left {
+    order: -1;
     position: relative;
     left: auto;
     top: auto;
     width: auto;
-    margin: 0 16px 8px;
+    margin: 16px 16px 20px;
   }
   .panel {
-    order: -1;
-    margin-top: -28px;
-    padding: 14px 18px 16px;
-  }
-  .pgrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
-  .pr {
-    font-size: 52px;
-    min-width: 0;
+    display: none;
   }
   .card {
-    padding: 26px 22px 22px;
+    padding: 22px 20px 22px;
   }
   .h {
-    font-size: clamp(42px, 12.6vw, 76px);
+    font-size: clamp(40px, 11.6vw, 64px);
+  }
+  /* The map fills the screen under the header and stays there for 1.6 screens of scrolling while the climber goes up. */
+  .climb {
+    display: block;
+    position: relative;
+    height: calc(100svh - var(--header) + 160svh);
+  }
+  .mapWrap {
+    position: sticky;
+    inset: auto;
+    top: var(--header);
+    height: calc(100svh - var(--header));
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    background-color: var(--bg);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size);
+  }
+  .cs {
+    font-size: 14px;
+  }
+  .mlog {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    left: 12px;
+    right: 12px;
+    top: 12px;
+    background: var(--bg);
+    border: 2px solid var(--ink);
+    padding: 10px 14px 12px;
+  }
+  .mrow {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    margin-top: 4px;
+  }
+  .mr {
+    font-family: var(--family-display);
+    font-weight: 800;
+    font-size: 40px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    min-width: 104px;
+  }
+  .mlog .pt {
+    font-size: 20px;
+  }
+  .mlog .steps {
+    margin-top: 8px;
   }
   .idx {
     position: static;

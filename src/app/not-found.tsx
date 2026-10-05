@@ -16,7 +16,7 @@ function LostSketch() {
 
 export default function NotFound() {
   return (
-    <section className="frame grid min-h-[70svh] content-center gap-12 py-16 md:py-20 lg:grid-cols-12 lg:items-center lg:gap-10">
+    <section data-not-found className="frame grid min-h-[70svh] content-center gap-12 py-16 md:py-20 lg:grid-cols-12 lg:items-center lg:gap-10">
       <div className="flex flex-col gap-8 lg:col-span-7">
         <p className="t-stamp flex items-center gap-3 text-ink">
           <span className="tri" aria-hidden />

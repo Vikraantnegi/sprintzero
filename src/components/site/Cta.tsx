@@ -24,8 +24,8 @@ type CtaProps = {
 
 /**
  * The one CTA: a square, flat button in caps. Hover swaps the fill and the
- * ink (colour only). Fixed widths with the label anchored left, so a font
- * swap moves nothing.
+ * ink (colour only). It fits its label; the fonts are display: optional, so
+ * they never swap in after first paint and the width never changes.
  */
 export function Cta({
   location,
@@ -38,8 +38,6 @@ export function Cta({
   href = BOOK_PATH,
   onBeforeNavigate,
 }: CtaProps) {
-  const width = { lg: "sm:w-[20rem]", md: "sm:w-[18.5rem]", sm: "sm:w-[16rem]" }[size];
-  const fixed = { lg: "w-[20rem]", md: "w-[18.5rem]", sm: "w-[16rem]" }[size];
   return (
     <Link
       href={href}
@@ -50,13 +48,13 @@ export function Cta({
       data-cta={location}
       className={cn(
         "group inline-block select-none font-display",
-        fluid ? "w-full" : full ? `w-full ${width}` : `${fixed} max-w-full`,
+        fluid ? "w-full" : full ? "w-full sm:w-auto" : "max-w-full",
         className,
       )}
     >
       <span
         className={cn(
-          "flex items-center justify-between gap-3 whitespace-nowrap border-2 font-[700] uppercase tracking-[0.1em] transition-colors duration-[var(--fast)]",
+          "flex items-center justify-between gap-5 whitespace-nowrap border-2 font-[700] uppercase tracking-[0.1em] transition-colors duration-[var(--fast)]",
           size === "lg" && "h-14 px-6 text-[1.125rem]",
           size === "md" && "h-12 px-5 text-[1.0625rem]",
           size === "sm" && "h-10 px-4 text-[1rem]",

@@ -16,11 +16,15 @@ export const TONE: Record<Block["tone"], string> = {
 /** Everything moves with transform only, on the same slow settle. */
 const MOVE = "transition-transform duration-[var(--slow)] ease-settle";
 
-/** The same climb as a thin strip, for the phone readout that rides under the header. */
-export function ScopeMiniBar({ q, domain }: { q: Quote; domain: number }) {
+/**
+ * The same climb as a thin strip, for the phone readouts (the entry card and the strip
+ * that rides under the header). `className` sets its height and spacing (default: a 6px
+ * strip, 8px below what is above it).
+ */
+export function ScopeMiniBar({ q, domain, className }: { q: Quote; domain: number; className?: string }) {
   const over = q.over > 0;
   return (
-    <div className="relative mt-2 h-1.5 overflow-hidden bg-bg-2 [container-type:inline-size]">
+    <div className={cn("relative overflow-hidden bg-bg-2 [container-type:inline-size]", className ?? "mt-2 h-1.5")}>
       {q.blocks.map((b) => (
         <span
           key={b.id}

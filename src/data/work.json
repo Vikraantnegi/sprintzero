@@ -20,7 +20,7 @@
       ],
       "cover": "site",
       "case": {
-        "summary": "Murmur turns a spoken idea into a product foundation: a PRD, a brand kit, a tech design, a roadmap, and a Jira board and Confluence space in your own Atlassian site. It's the studio's own product, and the first hour of a SprintZero sprint when a client arrives with a bare idea.",
+        "summary": "Murmur turns a spoken idea into a product foundation: a PRD, a brand kit, a tech design, a roadmap, and a Jira board and Confluence space in your own Atlassian site. It's the studio's own product.",
         "doesTitle": "What it does",
         "does": [
           "Record a voice memo about an idea; it's transcribed and structured",
@@ -46,11 +46,11 @@
           },
           {
             "image": "app-brand-kit",
-            "caption": "A brand kit from a real run (ShipReel)"
+            "caption": "A brand kit from a real run (Launch Reel)"
           },
           {
             "image": "app-engineering",
-            "caption": "An engineering brief from a real run (Fin Matter)"
+            "caption": "An engineering brief from a real run (Launch Reel)"
           }
         ]
       }
@@ -65,7 +65,7 @@
       "links": [],
       "cover": "foundation-jira",
       "case": {
-        "summary": "A creature battler for phones. Each exchange, you and the AI secretly pick which stat to fight on, then both reveal, and creature types tip the result. In a Gym 3v3 you lock in three creatures, earn XP and training points, and the winner can swap one of its creatures for one of the loser's. Wild capture is planned for later. The foundation came from a Murmur run of the same idea; the first working version, built in React Native, took two days.",
+        "summary": "A creature battler for phones. Each exchange, you and the AI secretly pick which stat to fight on, then both reveal, and creature types tip the result. In a Gym 3v3 you lock in three creatures, earn XP and training points, and the winner can swap one of its creatures for one of the loser's. Wild capture is planned for later. The foundation came from a run of our agentic pipeline on the same idea; the first working version, built in React Native, took two days.",
         "doesTitle": "What the foundation asked for",
         "does": [
           "Starter creature selection and a first roster",
@@ -174,7 +174,7 @@
       "links": [],
       "cover": "foundation-brand-kit",
       "case": {
-        "summary": "A browser-based app where an Indian family speaks their plot and household into a walkable 3D house model they can argue with. It's the step before the architect, and one that catalog pickers and menu-driven AI generators don't offer. The foundation came from a Murmur run of the idea (named Aavaas there); the first working version took two days.",
+        "summary": "A browser-based app where an Indian family speaks their plot and household into a walkable 3D house model they can argue with. It's the step before the architect, and one that catalog pickers and menu-driven AI generators don't offer. The foundation came from a run of our agentic pipeline on the idea (named Aavaas there); the first working version took two days.",
         "doesTitle": "What the foundation asked for",
         "does": [
           "A plain-language intake: plot, facing, road width, family and parking",

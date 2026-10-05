@@ -3,14 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Closing } from "@/components/home/Closing";
-import { MurmurLink, WorkLink } from "@/components/site/Links";
+import { WorkLink } from "@/components/site/Links";
 import { TickBullet } from "@/components/site/Section";
 import { STATUS } from "@/components/work/status";
 import { TimeSlider } from "@/components/work/TimeSlider";
 import { Trailer } from "@/components/work/Trailer";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { WorkJsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata, workDescription, workTitle } from "@/components/seo/metadata";
+import { SITE_NAME } from "@/lib/site";
 import { underline } from "@/lib/ui";
-import { builds, caseBuilds, getBuild, MURMUR_EXAMPLES_LIVE, workImage } from "@/lib/work";
+import { builds, caseBuilds, getBuild, workImage } from "@/lib/work";
 
 export function generateStaticParams() {
   return caseBuilds.map((b) => ({ slug: b.id }));
@@ -23,16 +25,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const b = getBuild(slug);
   if (!b?.case) return {};
-  const title = `${b.name}: MVP in ${b.time}`;
-  const description = `${b.what} Built by ${SITE_NAME}; the first working version took ${b.time}.`;
-  const og = `/og/work-${b.id}.png`;
-  return {
-    title,
-    description,
-    alternates: { canonical: `/work/${b.id}` },
-    openGraph: { type: "article", siteName: SITE_NAME, url: `/work/${b.id}`, title: `${title} · ${SITE_NAME}`, description, images: [{ url: og, width: 1200, height: 630 }] },
-    twitter: { card: "summary_large_image", title: `${title} · ${SITE_NAME}`, description, images: [og] },
-  };
+  // Each case page shares its own card: public/og/work-<id>.png (1200x630, brand/social/og-case.html).
+  return pageMetadata({
+    title: workTitle(b),
+    description: workDescription(b),
+    path: `/work/${b.id}`,
+    type: "article",
+    image: { url: `/og/work-${b.id}.png`, alt: `${b.name}: MVP in ${b.time}, built by ${SITE_NAME}` },
+  });
 }
 
 function Figure({
@@ -90,22 +90,10 @@ export default async function WorkPage({ params }: Props) {
   const c = b.case;
   const index = builds.findIndex((x) => x.id === b.id);
   const next = caseBuilds[(caseBuilds.findIndex((x) => x.id === b.id) + 1) % caseBuilds.length];
-  const hero = workImage(b.id, c.hero);
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: b.name,
-    description: c.summary,
-    url: `${SITE_URL}/work/${b.id}`,
-    image: `${SITE_URL}${hero.src}`,
-    creator: { "@id": `${SITE_URL}/#organization` },
-    ...(b.links[0] ? { sameAs: b.links.map((l) => l.href) } : {}),
-  };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <WorkJsonLd build={b} />
       <article data-section={`work-${b.id}`} data-label={b.name} className="frame pb-24 pt-10 md:pt-14">
         <nav aria-label="Breadcrumb" className="t-stamp flex items-center gap-3 text-ink">
           <span className="tri" aria-hidden />
@@ -159,7 +147,7 @@ export default async function WorkPage({ params }: Props) {
           <Figure
             build={b.id}
             image={c.hero}
-            caption={c.hero.startsWith("foundation") ? "From the Murmur run" : b.name}
+            caption={c.hero.startsWith("foundation") ? "From the pipeline run" : b.name}
             crop={heroCrop(b.id, c.hero)}
             priority
           />
@@ -196,6 +184,7 @@ export default async function WorkPage({ params }: Props) {
         {c.timeSlider ? (
           <section className="mt-16">
             <TimeSlider
+              build={b.id}
               caption={c.timeSlider.caption}
               stops={c.timeSlider.stops.map((s) => ({ image: workImage(b.id, s.image), label: s.label }))}
             />
@@ -210,19 +199,14 @@ export default async function WorkPage({ params }: Props) {
                   The foundation
                 </h2>
                 <p className="t-body mt-4 text-ink-2">
-                  A Murmur run of the idea: a voice memo in, and back out a PRD, a competitor map, a brand kit, an engineering brief,
-                  and a Jira board and Confluence space. These numbers come from the run itself.
+                  A run of our agentic pipeline on the idea: a voice memo in, and back out a PRD, a competitor map, a brand kit, an
+                  engineering brief, and a Jira board and Confluence space. These numbers come from the run itself.
                 </p>
-                {MURMUR_EXAMPLES_LIVE ? (
-                  <MurmurLink location="case_study" path={`/examples/${c.foundation.murmurExample}`} className="t-small mt-4">
-                    See the full run on Murmur
-                  </MurmurLink>
-                ) : null}
               </div>
               <dl className="grid grid-cols-2 gap-[2px] self-start overflow-hidden border-2 border-ink bg-ink sm:grid-cols-4 lg:col-span-7">
                 {[
                   { k: "Voice memo", v: c.foundation.memo },
-                  { k: "Murmur run", v: c.foundation.run },
+                  { k: "Pipeline run", v: c.foundation.run },
                   { k: "Epics", v: String(c.foundation.epics) },
                   { k: "Stories", v: String(c.foundation.stories) },
                 ].map((f) => (
@@ -240,18 +224,12 @@ export default async function WorkPage({ params }: Props) {
                   <Figure key={g.image} build={b.id} image={g.image} caption={g.caption} crop="4 / 5" sizes="(min-width: 768px) 40vw, 100vw" />
                 ))}
             </div>
-            {!MURMUR_EXAMPLES_LIVE ? (
-              <p className="t-small mt-6 text-ink-3">
-                Murmur makes these from a voice memo.{" "}
-                <MurmurLink location="case_study">See what Murmur makes</MurmurLink>
-              </p>
-            ) : null}
           </section>
         ) : null}
 
         {c.trailer ? (
           <section className="mt-16">
-            <Trailer id={c.trailer.youtube} poster={workImage(b.id, c.trailer.poster)} title={`${b.name} trailer`} />
+            <Trailer build={b.id} id={c.trailer.youtube} poster={workImage(b.id, c.trailer.poster)} title={`${b.name} trailer`} />
           </section>
         ) : null}
 

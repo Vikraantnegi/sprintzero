@@ -1,10 +1,11 @@
 import { Outbound } from "@/components/site/Links";
+import { Rich } from "@/components/site/Rich";
 import { Section } from "@/components/site/Section";
 import { operator } from "@/lib/content";
 import { CHANNELS, OPERATOR_HANDLE } from "@/lib/site";
 import { underline } from "@/lib/ui";
 
-/** One ridge, one person on the rope: the figure beside "Who builds it". */
+/** One ridge, one person on the rope: the figure beside "Who you work with". */
 const RIDGE = "M0 340L70 262L130 296L210 178L262 210L336 92L388 156L440 126L520 250";
 const HALO = "[paint-order:stroke] stroke-bg [stroke-linejoin:round] stroke-[5px]";
 
@@ -45,7 +46,7 @@ export function Operator() {
           </h2>
           {operator.body.map((p) => (
             <p key={p} data-reveal className="t-body-l mt-6 max-w-xl text-ink-2">
-              {p}
+              <Rich text={p} />
             </p>
           ))}
           <p data-reveal className="t-small mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-ink-2">

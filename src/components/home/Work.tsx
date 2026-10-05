@@ -1,15 +1,25 @@
 import { CaptureImage } from "@/components/brand/CaptureImage";
 import { Cta } from "@/components/site/Cta";
 import { WorkLink } from "@/components/site/Links";
+import { Rich } from "@/components/site/Rich";
 import { Section } from "@/components/site/Section";
 import { BuildLink } from "@/components/work/BuildLink";
-import { parseDays, Skyline } from "@/components/work/Skyline";
+import { parseDays } from "@/components/work/Skyline";
 import { STATUS } from "@/components/work/status";
 import { cn } from "@/lib/cn";
 import { work } from "@/lib/content";
 import { buildHref, builds, workImage, type Build } from "@/lib/work";
+import { WorkSlider } from "./WorkSlider";
 
 const num = (i: number) => String(i + 1).padStart(2, "0");
+
+/**
+ * One slide of the track: about 1.1 cards to a phone screen, 1.5 to a tablet
+ * and 2.3 to a desktop, so the next one always peeks in. Every slide is the
+ * height of the tallest (the track stretches them), and the captures keep
+ * their boxes, so nothing shifts as images arrive.
+ */
+const SLIDE = "w-[calc((100%-12px)/1.1)] shrink-0 snap-start sm:w-[calc((100%-20px)/1.5)] lg:w-[calc((100%-48px)/2.3)]";
 
 /**
  * One build as a card on the sheet: a framed capture, its name and kind, the
@@ -26,7 +36,7 @@ function Ascent({ b, i }: { b: Build; i: number }) {
   const more = b.case ? b.links : b.links.slice(1);
 
   return (
-    <article className="cartouche group/card relative flex h-full flex-col p-[22px] transition-colors duration-[var(--fast)] hover:border-route-text has-[a:focus-visible]:border-route-text">
+    <article className="cartouche group/card relative flex h-full flex-col p-5 transition-colors duration-[var(--fast)] hover:border-route-text has-[a:focus-visible]:border-route-text sm:p-[22px]">
       <div className="flex items-baseline justify-between gap-3">
         <p className="t-stamp text-ink">Nº {num(i)}</p>
         <p className="t-stamp-s text-right text-ink-3">{b.kind}</p>
@@ -34,17 +44,16 @@ function Ascent({ b, i }: { b: Build; i: number }) {
 
       <CaptureImage
         image={cover}
-        alt={`${b.name}${b.cover.startsWith("foundation") ? ", from its Murmur foundation run" : ""}`}
-        sizes="(min-width: 1024px) 360px, (min-width: 640px) 44vw, 92vw"
-        className="mt-3 aspect-[16/10]"
-        eager={i === 0}
+        alt={`${b.name}${b.cover.startsWith("foundation") ? ", from its agentic pipeline run" : ""}`}
+        sizes="(min-width: 1024px) 520px, (min-width: 640px) 62vw, 84vw"
+        className="mt-3 aspect-[16/10] sm:aspect-[2/1]"
       />
 
-      <h3 className="t-display-m mt-5 transition-colors duration-[var(--fast)] group-hover/card:text-route-text">{b.name}</h3>
+      <h3 className="t-display-m mt-4 transition-colors duration-[var(--fast)] group-hover/card:text-route-text">{b.name}</h3>
       <div className="mt-2 flex-1">
-        <p className="t-small max-w-[38ch] text-ink-2">{b.what}</p>
+        <p className="t-small max-w-[46ch] text-ink-2">{b.what}</p>
         {more.length ? (
-          <ul className="t-small mt-2 flex flex-wrap gap-x-5">
+          <ul className="t-small mt-1 flex flex-wrap gap-x-5">
             {more.map((l) => (
               <li key={l.href} className="relative z-10 flex min-h-11 items-center">
                 <WorkLink build={b.id} href={l.href}>
@@ -56,7 +65,7 @@ function Ascent({ b, i }: { b: Build; i: number }) {
         ) : null}
       </div>
 
-      <dl className="mt-5 grid grid-cols-2 border-t-2 border-ink">
+      <dl className="mt-4 grid grid-cols-2 border-t-2 border-ink">
         <div className="border-r border-rule py-3 pr-4">
           <dt className="t-stamp-s text-ink-3">MVP in</dt>
           <dd className="t-h3 mt-1 text-ink">{b.time}</dd>
@@ -90,26 +99,26 @@ function Ascent({ b, i }: { b: Build; i: number }) {
   );
 }
 
-/** The sixth place on the sheet is yours. */
+/** The last place on the track is yours. */
 function NextAscent() {
   return (
-    <div className="flex h-full flex-col justify-center gap-4 border-2 border-dashed border-ink-2 p-[22px] max-sm:py-10">
+    <div className="flex h-full flex-col justify-center gap-4 border-2 border-dashed border-ink-2 p-5 sm:p-[22px]">
       <p className="t-stamp-s text-ink-3">Next ascent</p>
-      <h3 className="t-display-m">Yours</h3>
+      <p className="t-display-m">Yours</p>
       <p className="t-small max-w-[34ch] text-ink-2">Bring a bare idea or a finished plan. One 30-minute call decides it.</p>
       <div className="mt-2">
-        <Cta location="work" size="sm" variant="solid" />
+        <Cta location="work" variant="solid" />
       </div>
     </div>
   );
 }
 
 /**
- * Recent builds as a range of peaks, "Past ascents": each build is a peak as
- * high as its first working version took long (the 72-hour sprint is the
- * dashed line), then the builds themselves as framed plates. Hover and focus
- * change colour only. Reveal is opacity and transform; the peaks draw their
- * outlines once.
+ * Recent builds, "Past ascents": the skyline first (each build a peak as high
+ * as its first working version took long, the 72-hour sprint the dashed
+ * line), and under it one sideways track of the builds as framed plates, the
+ * open slot last. The skyline steers the track (see WorkSlider). Hover and
+ * focus change colour only; the peaks draw their outlines once.
  */
 export function Work() {
   const items = builds.map((b, i) => ({ id: b.id, n: num(i), name: b.name, time: b.time, days: parseDays(b.time) }));
@@ -120,30 +129,22 @@ export function Work() {
           {work.title}
         </h2>
         <p data-reveal className="t-body-l text-ink-2 lg:col-span-4 lg:col-start-9 lg:self-end">
-          {work.body}
+          <Rich text={work.body} />
         </p>
       </div>
 
       <div className="mt-12 lg:mt-16">
-        <Skyline items={items} />
-      </div>
-
-      <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-8">
-        {builds.map((b, i) => (
-          <li
-            key={b.id}
-            id={`work-${b.id}`}
-            data-reveal
-            style={{ "--reveal-i": i % 3 } as React.CSSProperties}
-            className="scroll-mt-[calc(var(--header)+24px)]"
-          >
-            <Ascent b={b} i={i} />
+        <WorkSlider items={items}>
+          {builds.map((b, i) => (
+            <li key={b.id} id={`work-${b.id}`} className={cn(SLIDE, "scroll-mt-[84px]")}>
+              <Ascent b={b} i={i} />
+            </li>
+          ))}
+          <li className={SLIDE}>
+            <NextAscent />
           </li>
-        ))}
-        <li data-reveal style={{ "--reveal-i": builds.length % 3 } as React.CSSProperties}>
-          <NextAscent />
-        </li>
-      </ol>
+        </WorkSlider>
+      </div>
     </Section>
   );
 }

@@ -5,14 +5,15 @@
  */
 import type { Metadata } from "next";
 import { PageHead } from "@/components/site/PageHead";
+import { pageMetadata } from "@/components/seo/metadata";
 import { CONTACT_EMAIL, OPERATOR_LEGAL_NAME, OPERATOR_LOCATION, SITE_NAME } from "@/lib/site";
 import { underline } from "@/lib/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description: `How ${SITE_NAME} handles your data: what this site collects, why, who processes it, and how to reach us.`,
-  alternates: { canonical: "/privacy" },
-};
+  description: `How ${SITE_NAME} handles your data: what this site collects for bookings and analytics, the cookies it sets, who processes it and how to reach us.`,
+  path: "/privacy",
+});
 
 const LAST_UPDATED = "28 September 2026";
 
@@ -74,7 +75,7 @@ export default function PrivacyPage() {
               </Item>
               <Item term="Analytics">
                 We use PostHog Cloud (EU region) to see how the site is used. It records only events we define: pages viewed and
-                when you leave them, which sections you reached, which buttons and links you used, the choices you made in the
+                when you leave them, which sections you reached and how far down you scrolled, which buttons and links you used, the choices you made in the
                 scope builder, and whether a booking went through. With each event it records your referring site or campaign
                 link, your browser and device type, and an approximate location derived from your IP address. It does not record
                 what you type, your mouse movements or your screen: click tracking, session recordings and surveys are all off.

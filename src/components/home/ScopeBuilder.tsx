@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Readout } from "@/components/brand/Readout";
 import { Cta } from "@/components/site/Cta";
 import { track } from "@/lib/analytics";
@@ -20,13 +20,19 @@ import {
   type Scope,
 } from "@/lib/scope";
 import { BOOK_PATH, inr, PRICE } from "@/lib/site";
-import { ScopeMiniBar, TONE } from "./ScopeBar";
+import { TONE } from "./ScopeBar";
+import { ScopeChips, ScopeTick } from "./ScopeChips";
+import { ScopeEntry, ScopeStrip, useStrip } from "./ScopeReadouts";
 
 /*
  * "Fill the 72 hours": a compact checklist of what has to work on day three, and a
  * waterfall of the picks against the two price lines (56 hours: $1,500 and under;
  * 72 hours: $2,000, a full sprint). The result rides into /book (and Cal's form) as
  * ?scope=. The maths is in src/lib/scope.ts.
+ *
+ * Desktop (lg+): the checklist on the left, the climb and the rules on the right.
+ * Phones and tablets: a result card first (a live price, so it reads as a calculator),
+ * then the options as chips with a strip under the header, then the climb and the CTA.
  */
 
 const VERDICT = {
@@ -37,9 +43,9 @@ const VERDICT = {
 
 /** Names short enough for the chart's label column. */
 const short = (b: Block) =>
-  b.id === "ship" ? "Ship" : b.tone === "plan" ? b.label.replace(/ \(Murmur\)$/, "") : b.label.replace(/, sharing the core$/, "");
+  b.id === "ship" ? "Ship" : b.label.replace(/, sharing the core$/, "");
 
-const ROW = "h-[30px]";
+const ROW = "min-h-[30px] max-h-[52px] flex-1";
 const MOVE = "transition-transform duration-[var(--slow)] ease-settle";
 
 /** One option as a checklist row: a square box, the name, the hours. Same size picked or not. */
@@ -53,26 +59,9 @@ function Row({ choice, on, role, onClick }: { choice: Choice; on: boolean; role:
       title={choice.note}
       className="flex min-h-11 w-full items-center gap-3 border-b border-dotted border-rule-strong py-2 text-left transition-colors duration-[var(--fast)] last:border-b-0 hover:bg-tint"
     >
-      <span
-        aria-hidden
-        className={cn(
-          "grid size-[1.125rem] shrink-0 place-items-center border-2 transition-colors duration-[var(--fast)]",
-          on ? "border-route bg-route" : "border-ink-2 bg-transparent",
-        )}
-      >
-        {role === "checkbox" ? (
-          <span
-            className={cn(
-              "block h-[0.5625rem] w-[0.3125rem] -translate-y-px rotate-45 border-b-2 border-r-2 border-on-route transition-opacity duration-[var(--fast)]",
-              on ? "opacity-100" : "opacity-0",
-            )}
-          />
-        ) : (
-          <span className={cn("block size-1.5 bg-on-route transition-opacity duration-[var(--fast)]", on ? "opacity-100" : "opacity-0")} />
-        )}
-      </span>
-      <span className={cn("t-small min-w-0 flex-1 font-medium leading-[1.2]", on ? "text-ink" : "text-ink-2")}>{choice.label}</span>
-      <span className="t-stamp-s shrink-0 text-ink-3">{`${choice.hours}h`}</span>
+      <ScopeTick on={on} role={role} />
+      <span className="t-small min-w-0 flex-1 font-medium leading-[1.2] text-ink">{choice.label}</span>
+      <span className="t-stamp shrink-0 text-ink-2">{`${choice.hours}h`}</span>
     </button>
   );
 }
@@ -83,25 +72,10 @@ function Group({ title, hint, children }: { title: string; hint: string; childre
       <legend className="sr-only">{title}</legend>
       <div aria-hidden className="mb-1 flex items-baseline justify-between gap-4">
         <p className="t-h3 text-ink">{title}</p>
-        <p className="t-stamp-s shrink-0 whitespace-nowrap text-ink-3">{hint}</p>
+        <p className="t-stamp shrink-0 whitespace-nowrap text-ink-2">{hint}</p>
       </div>
       {children}
     </fieldset>
-  );
-}
-
-/** The hours in three fixed cells (a leading 0 stays dim), so 99 to 100 hours never moves anything. */
-function Hours({ hours, label }: { hours: number; label?: string }) {
-  const n = Math.min(hours, 999);
-  return (
-    <span className="inline-flex">
-      {n < 100 ? (
-        <span aria-hidden className="inline-block w-[0.5em] text-center text-ink-3">
-          0
-        </span>
-      ) : null}
-      <Readout value={String(n)} label={label} />
-    </span>
   );
 }
 
@@ -141,52 +115,65 @@ function Waterfall({ blocks, hours, domain }: { blocks: Block[]; hours: number; 
     return { x: `calc(${at(start)} - 100% - 6px)`, tone: "text-ink" };
   };
 
+  const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+
   return (
-    <div aria-hidden className="select-none">
+    <div aria-hidden className="flex h-full select-none flex-col">
+      {/* Phones: the plot is too narrow to hang the price lines' names on the lines, so they sit in a key. */}
+      <div className="mb-3 flex flex-col gap-1 sm:hidden">
+        <p className="t-stamp-s flex items-center gap-2 text-route-text">
+          <span className="h-3.5 w-0 border-l-2 border-dashed border-route" />
+          {FLOOR_UP_TO}H · {usd(PRICE.min)} at or under
+        </p>
+        <p className="t-stamp-s flex items-center gap-2 text-ink">
+          <span className="h-3.5 w-0 border-l-2 border-dotted border-ink" />
+          {CLOCK}H · {usd(PRICE.max)} full sprint
+        </p>
+      </div>
       {/* Axis labels and the two price lines' names */}
       <div className="flex">
         <div className="w-[6.75rem] shrink-0 sm:w-[9.5rem]" />
-        <div className="relative h-[3.25rem] min-w-0 flex-1 [container-type:inline-size]">
+        <div className="relative h-[1.5rem] min-w-0 flex-1 [container-type:inline-size] sm:h-[3.6rem]">
           {[0, 24, 48].map((h) => (
             <span
               key={h}
-              className="t-stamp-s absolute bottom-0 left-0 whitespace-nowrap text-ink-3 transition-transform duration-[var(--slow)] ease-settle"
+              className="t-stamp absolute bottom-0 left-0 whitespace-nowrap text-ink-2 transition-transform duration-[var(--slow)] ease-settle"
               style={{ opacity: crowded && h > 0 ? 0 : 1, transform: `translateX(calc(${at(h)} + ${h === 0 ? 0 : -8}px))` }}
             >
               {h}H
             </span>
           ))}
           <span
-            className={cn("t-stamp-s absolute left-0 top-0 whitespace-nowrap text-ink", MOVE)}
+            className={cn("t-stamp absolute left-0 top-0 whitespace-nowrap text-ink max-sm:hidden", MOVE)}
             style={{ transform: `translateX(calc(${at(CLOCK)} - 100% - 6px))` }}
           >
-            {CLOCK}H · {PRICE.max.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 })} full sprint
+            {CLOCK}H · {usd(PRICE.max)} full sprint
           </span>
           <span
-            className={cn("t-stamp-s absolute left-0 top-[1.1rem] whitespace-nowrap text-route-text", MOVE)}
+            className={cn("t-stamp absolute left-0 top-[1.25rem] whitespace-nowrap text-route-text max-sm:hidden", MOVE)}
             style={{ transform: `translateX(calc(${at(FLOOR_UP_TO)} - 100% - 6px))` }}
           >
-            {FLOOR_UP_TO}H · {PRICE.min.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 })} at or under
+            {FLOOR_UP_TO}H · {usd(PRICE.min)} at or under
           </span>
         </div>
       </div>
 
-      <div className="border-y-2 border-ink">
+      <div className="flex flex-1 flex-col border-y-2 border-ink">
         {blocks.map((b) => {
           const t = tag(b.start, b.hours);
           return (
             <div key={b.id} className={cn("flex", ROW)} style={{ animation: "rise var(--base) var(--ease-snap) both" }}>
-              <p className="flex w-[6.75rem] shrink-0 items-center justify-end pr-3 text-right text-[0.8125rem] font-medium leading-[1.1] text-ink-2 sm:w-[9.5rem]">
+              <p className="flex w-[6.75rem] shrink-0 items-center justify-end pr-3 text-right text-[0.875rem] font-semibold leading-[1.1] text-ink sm:w-[9.5rem]">
                 <span className="line-clamp-2">{short(b)}</span>
               </p>
               <div className="relative min-w-0 flex-1 [container-type:inline-size]">
                 {guides}
                 <span
-                  className={cn("absolute inset-y-[5px] left-0 w-full origin-left", MOVE, TONE[b.tone])}
+                  className={cn("absolute top-1/2 left-0 h-5 w-full -translate-y-1/2 origin-left", MOVE, TONE[b.tone])}
                   style={{ transform: `translateX(${(b.start / domain) * 100}%) scaleX(${b.hours / domain})` }}
                 />
                 <span
-                  className={cn("t-stamp-s absolute left-0 top-1/2 -mt-[0.65em] whitespace-nowrap", MOVE, t.tone)}
+                  className={cn("absolute left-0 top-1/2 -mt-[0.55em] whitespace-nowrap font-display text-[1.0625rem] font-[700] leading-none tracking-[0.04em]", MOVE, t.tone)}
                   style={{ transform: `translateX(${t.x})` }}
                 >
                   {b.hours}H
@@ -198,24 +185,24 @@ function Waterfall({ blocks, hours, domain }: { blocks: Block[]; hours: number; 
 
         {/* What is left of the sprint, or what does not fit */}
         <div className={cn("flex border-t border-dotted border-rule-strong", ROW)}>
-          <p className="flex w-[6.75rem] shrink-0 items-center justify-end pr-3 text-right text-[0.8125rem] font-medium leading-[1.1] text-ink-2 sm:w-[9.5rem]">
+          <p className="flex w-[6.75rem] shrink-0 items-center justify-end pr-3 text-right text-[0.875rem] font-semibold leading-[1.1] text-ink sm:w-[9.5rem]">
             {over ? "Over" : "Spare"}
           </p>
           <div className="relative min-w-0 flex-1 [container-type:inline-size]">
             {guides}
             {over ? (
               <span
-                className="hatch absolute inset-y-[5px] left-0 w-full origin-left border-2 border-route transition-transform duration-[var(--slow)] ease-settle"
+                className="hatch absolute top-1/2 left-0 h-5 w-full -translate-y-1/2 origin-left border-2 border-route transition-transform duration-[var(--slow)] ease-settle"
                 style={{ transform: `translateX(${(CLOCK / domain) * 100}%) scaleX(${(hours - CLOCK) / domain})` }}
               />
             ) : (
               <span
-                className="absolute inset-y-[5px] left-0 w-full origin-left border-2 border-dashed border-ink-3 transition-transform duration-[var(--slow)] ease-settle"
+                className="absolute top-1/2 left-0 h-5 w-full -translate-y-1/2 origin-left border-2 border-dashed border-ink-3 transition-transform duration-[var(--slow)] ease-settle"
                 style={{ transform: `translateX(${(hours / domain) * 100}%) scaleX(${(CLOCK - hours) / domain})` }}
               />
             )}
             <span
-              className={cn("t-stamp-s absolute left-0 top-1/2 -mt-[0.65em] whitespace-nowrap", MOVE, over ? "bg-surface px-1 text-route-text" : "text-ink-3")}
+              className={cn("absolute left-0 top-1/2 -mt-[0.55em] whitespace-nowrap font-display text-[1.0625rem] font-[700] leading-none tracking-[0.04em]", MOVE, over ? "bg-surface px-1 text-route-text" : "text-ink-2")}
               style={{ transform: `translateX(calc(${at(over ? hours : CLOCK)} - 100% - 8px))` }}
             >
               {over ? `${hours - CLOCK}H OVER` : `${CLOCK - hours}H SPARE`}
@@ -231,13 +218,40 @@ export function ScopeBuilder({ per, aside }: { per?: string; aside?: React.React
   const [scope, setScope] = useState<Scope>(DEFAULT_SCOPE);
   const [started, setStarted] = useState(false);
   const q = useMemo(() => quote(scope), [scope]);
+  const entryRef = useRef<HTMLDivElement>(null);
+  const chipsRef = useRef<HTMLDivElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
+  const strip = useStrip(entryRef, chipsRef, resultRef);
 
-  const touch = (next: Scope) => {
+  const touch = (next: Scope, change: { group: "kind" | "feature" | "plan"; option: string; on: boolean }) => {
     if (!started) {
       setStarted(true);
       track.scopeStarted(next.kinds.join(","));
     }
+    track.scopeOptionToggled({ ...change, hours: quote(next).hours });
     setScope(next);
+  };
+
+  /** The three ways to change the scope, shared by the desktop checklist and the phone chips. */
+  const toggleKind = (id: string) => {
+    const on = scope.kinds.includes(id);
+    // Always at least one build type: the last one can't be switched off.
+    if (on && scope.kinds.length === 1) return;
+    touch({ ...scope, kinds: on ? scope.kinds.filter((x) => x !== id) : [...scope.kinds, id] }, { group: "kind", option: id, on: !on });
+  };
+  const toggleFeature = (id: string) => {
+    const on = scope.features.includes(id);
+    touch({ ...scope, features: on ? scope.features.filter((x) => x !== id) : [...scope.features, id] }, { group: "feature", option: id, on: !on });
+  };
+  const pickPlan = (id: string) => touch({ ...scope, plan: id }, { group: "plan", option: id, on: true });
+
+  /** The strip's price: down to the climb, the price and the CTA (focus follows for keyboards). */
+  const jump = () => {
+    const el = resultRef.current;
+    if (!el) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+    el.focus({ preventScroll: true });
   };
 
   const domain = Math.max(CLOCK, q.hours);
@@ -245,97 +259,65 @@ export function ScopeBuilder({ per, aside }: { per?: string; aside?: React.React
   const href = `${BOOK_PATH}?scope=${encodeURIComponent(encodeScope(scope))}`;
 
   return (
-    <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-8">
-      {/* Phones: the readouts ride under the header while choosing (the chart is further down). */}
-      <div
-        className="sticky top-[var(--header)] z-10 -mx-[var(--gutter)] border-y-2 border-ink bg-bg px-[var(--gutter)] py-2.5 lg:hidden"
-        aria-hidden
-      >
-        <div className="flex items-baseline justify-between">
-          <p className="t-display-m text-ink">
-            <Hours hours={q.hours} />
-            <span className="t-stamp-s ml-1.5 text-ink-3">/{CLOCK}h</span>
-          </p>
-          <p className="t-display-m text-ink">
-            {q.price ? null : <span className="t-stamp-s mr-1.5 text-ink-3">est.</span>}
-            <Readout value={priceText} />
-          </p>
-        </div>
-        <ScopeMiniBar q={q} domain={domain} />
-      </div>
+    <div className="grid gap-y-6 lg:grid-cols-12 lg:gap-x-8">
+      {/* Phones and tablets: the result first, so the builder reads as a calculator from the start. */}
+      <ScopeEntry ref={entryRef} q={q} domain={domain} priceText={priceText} per={per} />
+      <ScopeStrip q={q} domain={domain} priceText={priceText} show={strip} onJump={jump} />
+      <ScopeChips ref={chipsRef} scope={scope} onKind={toggleKind} onFeature={toggleFeature} onPlan={pickPlan} />
 
-      {/* Choices: one bordered checklist */}
-      <div className="flex flex-col gap-6 border-2 border-ink bg-surface p-5 sm:p-6 lg:col-span-5 lg:self-start">
+      {/* Desktop: one bordered checklist */}
+      <div className="hidden flex-col gap-6 border-2 border-ink bg-surface p-6 lg:col-span-5 lg:flex">
         <Group title="What are you building?" hint={`${scope.kinds.length} picked`}>
           <div role="group" aria-label="What are you building?">
-            {KINDS.map((k) => {
-              const on = scope.kinds.includes(k.id);
-              // Always at least one build type: the last one can't be switched off.
-              const last = on && scope.kinds.length === 1;
-              return (
-                <Row
-                  key={k.id}
-                  choice={k}
-                  role="checkbox"
-                  on={on}
-                  onClick={() => {
-                    if (last) return;
-                    touch({ ...scope, kinds: on ? scope.kinds.filter((x) => x !== k.id) : [...scope.kinds, k.id] });
-                  }}
-                />
-              );
-            })}
+            {KINDS.map((k) => (
+              <Row key={k.id} choice={k} role="checkbox" on={scope.kinds.includes(k.id)} onClick={() => toggleKind(k.id)} />
+            ))}
           </div>
         </Group>
         <Group title="What has to work on day three?" hint={`${scope.features.length} picked`}>
           <div role="group" aria-label="What has to work on day three?">
-            {FEATURES.map((f) => {
-              const on = scope.features.includes(f.id);
-              return (
-                <Row
-                  key={f.id}
-                  choice={f}
-                  role="checkbox"
-                  on={on}
-                  onClick={() =>
-                    touch({ ...scope, features: on ? scope.features.filter((x) => x !== f.id) : [...scope.features, f.id] })
-                  }
-                />
-              );
-            })}
+            {FEATURES.map((f) => (
+              <Row key={f.id} choice={f} role="checkbox" on={scope.features.includes(f.id)} onClick={() => toggleFeature(f.id)} />
+            ))}
           </div>
         </Group>
         <Group title="Where do you start?" hint="Pick one">
           <div role="radiogroup" aria-label="Where do you start?">
             {PLANS.map((p) => (
-              <Row key={p.id} choice={p} role="radio" on={scope.plan === p.id} onClick={() => touch({ ...scope, plan: p.id })} />
+              <Row key={p.id} choice={p} role="radio" on={scope.plan === p.id} onClick={() => pickPlan(p.id)} />
             ))}
           </div>
         </Group>
       </div>
 
       {/* The result: the climb, then the price */}
-      <div className="lg:col-span-7">
-        <div className="cartouche p-5 sm:p-8">
+      <div className="flex flex-col gap-4 lg:col-span-7 lg:gap-8">
+        <div
+          ref={resultRef}
+          id="scope-result"
+          tabIndex={-1}
+          className="cartouche flex flex-col p-5 sm:p-8 lg:flex-1"
+        >
           <div className="flex flex-col gap-1 border-b-2 border-ink pb-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-            <p className="t-stamp-s text-ink">Your 72 hours, as a climb</p>
-            <p className="t-stamp-s text-ink-3">{`${q.hours} of ${CLOCK} hours`}</p>
+            <p className="t-stamp text-ink">Your 72 hours, as a climb</p>
+            <p className="t-stamp text-ink-2">{`${q.hours} of ${CLOCK} hours`}</p>
           </div>
 
-          <div className="mt-4 min-h-[14rem]">
+          <div className="mt-4 flex min-h-[14rem] flex-1 flex-col">
             <Waterfall blocks={q.blocks} hours={q.hours} domain={domain} />
           </div>
 
-          <div className="mt-6 grid gap-5 border-t-2 border-ink pt-6 sm:grid-cols-[1fr_auto] sm:items-end sm:gap-8">
-            <div>
-              <p className="t-stamp-s text-ink-3">{q.price ? "Price" : "Estimate"}</p>
-              <p className="t-numeral mt-1 text-ink">
+          {/* Phones: the price was already big in the entry card, so here it shares a row with the INR line. */}
+          <div className="mt-6 grid gap-5 border-t-2 border-ink pt-6 max-sm:mt-5 max-sm:gap-4 max-sm:pt-5 sm:grid-cols-[1fr_auto] sm:items-end sm:gap-8">
+            <div className="max-sm:grid max-sm:grid-cols-[auto_1fr] max-sm:items-end max-sm:gap-x-4">
+              <p className="t-stamp-s text-ink-3 max-sm:col-span-2">{q.price ? "Price" : "Estimate"}</p>
+              <p className="t-numeral mt-1 text-ink max-sm:text-[2.75rem]">
                 <Readout
                   value={priceText}
                   label={q.price ? `${priceText}${per ? ` ${per}` : ""}` : `About ${priceText}, an estimate`}
                 />
               </p>
-              <p className="t-stamp-s mt-2 h-[2.6em] whitespace-nowrap text-ink-3">
+              <p className="t-stamp-s mt-2 h-[2.6em] whitespace-nowrap text-ink-3 max-sm:mb-[0.1em] max-sm:mt-0">
                 {q.price ? `${inr(q.price)} in INR` : `≈ ${inr(q.estimate)} in INR`}
                 <br />
                 {q.price ? (per ?? "") : "More than one sprint"}
@@ -369,7 +351,7 @@ export function ScopeBuilder({ per, aside }: { per?: string; aside?: React.React
             {VERDICT[q.verdict]} <span className="font-normal text-ink-3">Your choices go with you to the booking form.</span>
           </p>
         </div>
-        {aside ? <div className="mt-8">{aside}</div> : null}
+        {aside}
       </div>
     </div>
   );

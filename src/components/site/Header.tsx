@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { Wordmark } from "@/components/brand/Mark";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import { Cta } from "./Cta";
 import { underline } from "./Links";
@@ -52,6 +53,7 @@ export function Header() {
 
   const href = (id: string) => (onHome ? `#${id}` : `/#${id}`);
 
+  // The full nav, toggle and CTA need about 1180px; below that the menu button carries them.
   return (
     <>
       <a
@@ -61,12 +63,12 @@ export function Header() {
         Skip to content
       </a>
       <header className="fixed inset-x-0 top-0 z-50 h-[var(--header)] border-b-2 border-ink bg-bg">
-        <div className="frame grid h-full grid-cols-[1fr_auto] items-center gap-6 md:grid-cols-[1fr_auto_1fr]">
+        <div className="frame grid h-full grid-cols-[1fr_auto] items-center gap-6 min-[1180px]:grid-cols-[1fr_auto_1fr]">
           <Link href="/" aria-label="SprintZero Studios, home" className="justify-self-start text-[1.125rem] text-ink md:text-[1.25rem]">
             <Wordmark />
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-7 md:flex lg:gap-9">
+          <nav aria-label="Primary" className="hidden items-center gap-8 min-[1180px]:flex">
             {LINKS.map((l) => (
               <a
                 key={l.id}
@@ -78,7 +80,7 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-3 justify-self-end md:flex">
+          <div className="hidden items-center gap-3 justify-self-end min-[1180px]:flex">
             <ThemeToggle className="hidden xl:inline-flex" />
             <Cta location="header" size="sm" />
           </div>
@@ -86,23 +88,33 @@ export function Header() {
           <button
             ref={toggleRef}
             type="button"
-            className="-mr-2 flex size-11 items-center justify-center justify-self-end md:hidden"
+            className="-mr-2 flex size-11 items-center justify-center justify-self-end min-[1180px]:hidden"
             aria-expanded={open}
             aria-controls={panelId}
             aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => {
+              if (!open) track.navMenuOpened();
+              setOpen((v) => !v);
+            }}
           >
-            <span className="relative block h-3 w-6" aria-hidden>
+            {/* Three bars; open, the outer two cross into an X and the middle one fades. */}
+            <span className="relative block h-[14px] w-6" aria-hidden>
               <span
                 className={cn(
                   "absolute left-0 top-0 h-[2px] w-6 bg-ink transition-transform duration-[var(--base)] ease-snap",
-                  open && "translate-y-[5px] rotate-45",
+                  open && "translate-y-[6px] rotate-45",
+                )}
+              />
+              <span
+                className={cn(
+                  "absolute left-0 top-[6px] h-[2px] w-6 bg-ink transition-opacity duration-[var(--fast)]",
+                  open && "opacity-0",
                 )}
               />
               <span
                 className={cn(
                   "absolute bottom-0 left-0 h-[2px] w-6 bg-ink transition-transform duration-[var(--base)] ease-snap",
-                  open && "-translate-y-[5px] -rotate-45",
+                  open && "-translate-y-[6px] -rotate-45",
                 )}
               />
             </span>
@@ -114,7 +126,7 @@ export function Header() {
         id={panelId}
         ref={panelRef}
         hidden={!open}
-        className="survey-grid fixed inset-x-0 bottom-0 top-[var(--header)] z-40 overflow-y-auto bg-bg md:hidden"
+        className="survey-grid fixed inset-x-0 bottom-0 top-[var(--header)] z-40 overflow-y-auto bg-bg min-[1180px]:hidden"
       >
         <nav aria-label="Mobile" className="frame flex min-h-full flex-col pb-8 pt-4">
           {LINKS.map((l, i) => (

@@ -6,7 +6,7 @@ export const OPERATOR_LEGAL_NAME = "SprintZero Studios (OPC) Private Limited";
 export const OPERATOR = "Asuma";
 export const OPERATOR_HANDLE = "@AsumaCodes";
 export const OPERATOR_LOCATION = "Chandigarh, India";
-export const CONTACT_EMAIL = "hey@trymurmur.studio";
+export const CONTACT_EMAIL = "asuma.codes@gmail.com";
 
 /** The one CTA label. Same words as Murmur's SprintZero band. */
 export const CTA_LABEL = "Book a 30-minute call";

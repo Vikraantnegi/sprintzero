@@ -4,7 +4,9 @@
  * Confirmed by the operator (28 September 2026): the hours per choice, the
  * 8-hour ship block, the $1,500 / $2,000 split at 56 hours, and "more than one
  * sprint" past 72 (the call decides: cut to fit or two sprints), shown with an
- * estimate at the sprint's own hourly rate. Several build types can be picked:
+ * estimate at the sprint's own hourly rate. Kickoff (6 October 2026): the plan now comes from the
+ * agentic pipeline before booking, so either starting point opens the sprint with the same 2-hour
+ * walkthrough of the plan (it was 2h for an idea and 0h for your own documents). Several build types can be picked:
  * the biggest counts in full and each extra one at two-thirds, since they share
  * the login, data model and deploy pipeline (confirmed 28 September). Change
  * them here and everything else follows: the ruler, the price, the booking
@@ -47,8 +49,8 @@ export const FEATURES: Choice[] = [
 ];
 
 export const PLANS: Choice[] = [
-  { id: "idea", label: "Just the idea", hours: 2, note: "Murmur turns the call into a foundation first" },
-  { id: "docs", label: "A PRD or designs", hours: 0, note: "The build starts from your documents" },
+  { id: "idea", label: "Just the idea", hours: 2, note: "The pipeline's plan, walked through together at T+00" },
+  { id: "docs", label: "A PRD or designs", hours: 2, note: "Your documents, walked through together at T+00" },
 ];
 
 /** At least one build type; features and plan as picked. */
@@ -98,7 +100,7 @@ export function quote(scope: Scope): Quote {
     blocks.push({ id, label, hours, start: t, tone });
     t += hours;
   };
-  add(`plan-${plan.id}`, plan.id === "idea" ? "Foundation (Murmur)" : "Read your docs", plan.hours, "plan");
+  add(`plan-${plan.id}`, "Kickoff", plan.hours, "plan");
   kinds.forEach((k, i) =>
     i === 0
       ? add(`kind-${k.id}`, k.label, k.hours, "core")

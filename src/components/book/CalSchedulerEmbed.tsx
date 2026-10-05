@@ -110,10 +110,14 @@ export function CalSchedulerEmbed() {
         });
       };
 
+      const onFailed = () => track.schedulerFailed();
+
       cal("on", { action: "linkReady", callback: onReady });
+      cal("on", { action: "linkFailed", callback: onFailed });
       cal("on", { action: "bookingSuccessfulV2", callback: onBooked });
       off = () => {
         cal("off", { action: "linkReady", callback: onReady });
+        cal("off", { action: "linkFailed", callback: onFailed });
         cal("off", { action: "bookingSuccessfulV2", callback: onBooked });
       };
     })();

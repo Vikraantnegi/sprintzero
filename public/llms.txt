@@ -1,40 +1,61 @@
 # SprintZero Studios
 
-> A one-operator studio in Chandigarh, India, that builds and deploys a working MVP in one fixed 72-hour sprint. Fixed scope, $1,500 to $2,000 per sprint (₹1,35,000 to ₹1,80,000). The client owns the code, the infrastructure and the keys.
+> SprintZero Studios is a 72-hour MVP studio: it builds and deploys a working MVP in one fixed 72-hour sprint, for $1,500 to $2,000, with one point of contact, Asuma, from the first call to the handover. The client owns the code, the infrastructure and the keys.
 
-SprintZero Studios is run by one person, Asuma (@AsumaCodes), who scopes, builds, deploys and hands over every project. Capacity is two to four sprints a month.
+Bring a bare idea or a finished plan. Within half an hour of sharing the idea, an agentic pipeline turns it into a product foundation (a PRD, a brand kit, a tech design and a Jira board), enough to judge the plan before booking the sprint. Five MVPs built so far, each in a week or less. By design, the studio takes on two to four sprints a month, so every build gets full attention. Based in Chandigarh, India; invoiced in USD, or in INR at ₹90 to the dollar.
 
-## Price
+## Key facts
 
-$1,500 for a scope that fits one sprint with room to spare; $2,000 for a full 72-hour sprint; larger scopes are cut to fit or split across sprints on the call (the scope builder estimates them at $2,000 plus about $28 for each hour past 72). The price is fixed in writing before any payment. Invoiced in USD, or in INR at ₹90 to the dollar. If the agreed scope isn't live at 72 hours and the scope hasn't changed, work continues at no extra cost and the delivery invoice drops 5% per day late, up to 25%.
+- What you get: a deployed, working MVP (not a prototype or a clickable mock), the code in your repo, the infrastructure in your accounts, the keys, and a walkthrough recording.
+- Who you work with: Asuma (@AsumaCodes), one point of contact for the scope, every decision during the sprint and the deliverables, backed by the studio's agentic pipeline.
+- Price: $1,500 to $2,000 per 72-hour sprint (₹1,35,000 to ₹1,80,000), fixed in writing before any payment.
+- Support: 30 days of bug fixes and questions on what shipped. New features after handover are quoted separately.
+- Schedule: most sprints run Friday to Sunday ("Base camp Friday. Summit Monday."); urgent ones can run midweek.
+- Contact: asuma.codes@gmail.com, or book a 30-minute call at https://sprint0.trymurmur.studio/book
 
 ## How a sprint works
 
-- Before the clock: a 30-minute call about what should ship and whether it fits 72 hours; then the scope and price in writing, and 50% paid against an invoice.
-- T+00h: the clock starts. A client with a bare idea gets a foundation from Murmur (a PRD, a brand kit, a tech design and a Jira board); a client with their own plan starts from it.
-- T+00 to 24h: architecture, data model, auth and the deploy pipeline. A build link is shared on day one and updated daily.
-- T+24 to 60h: the core flows, built for real rather than mocked, tested against real user paths.
-- T+60 to 72h: production deploy, final pass, walkthrough recording.
-- T+72h: the repo, infrastructure and keys transfer to the client; the second 50% is invoiced.
-- After: 30 days of support on what shipped. New features and later support are quoted separately.
+Before the clock:
 
-Most sprints run Friday to Sunday; urgent ones can run midweek. Invoices in USD or INR.
+1. The call (30 minutes): walk through the idea, or the plan you already have, and work out whether it fits 72 hours, and what fits if it doesn't.
+2. The plan (within half an hour): the agentic pipeline turns what you shared into a product foundation: a PRD, a brand kit, a tech design and a Jira board. Came with your own plan? The build starts from yours.
+3. Scope and price, fixed in writing; you pick a start slot.
+4. The start payment, against an invoice.
 
-## Recent builds (time to a working MVP)
+The 72 hours:
 
-- [Murmur](https://sprint0.trymurmur.studio/work/murmur), 3 days: voice memo to PRD, brand kit, tech design and Jira board. Live: https://www.trymurmur.studio
-- [Creature Clash](https://sprint0.trymurmur.studio/work/creature-clash), 2 days: a creature battler for phones, built in React Native from a Murmur foundation (2:56 memo, 9m 22s run, 12 epics, 47 stories). Not public yet.
-- [Sukhna Lake 3D](https://sprint0.trymurmur.studio/work/sukhna-lake-3d), 1 day: a winter-morning jog around Chandigarh's Sukhna Lake in the browser, built with three.js. Live: https://sukhna-lake.trymurmur.studio
-- [Aawas 3D](https://sprint0.trymurmur.studio/work/aawas-3d), 2 days: a browser app where an Indian family speaks their plot and household into a walkable 3D house model, from a Murmur foundation (1:57 memo, 7m 42s run, 11 epics, 39 stories). Live link soon.
-- Propel, 1 week: an AI marketing CRM. Live: https://trypropel.ai
+- T+00h, Kickoff: the clock starts on your slot with a short kickoff to walk through the plan, and the build begins.
+- T+00 to 24h, Foundations: architecture, data model, auth and the deploy pipeline. A build link on day one, updated every day after.
+- T+24 to 60h, Build: the core flows from the board, built for real rather than mocked, and tested against the paths your users will take.
+- T+60 to 72h, Ship: production deploy, a last pass on the paths that matter, and a walkthrough recording of everything that shipped.
+- T+72h, Handover: the repo, the infrastructure and the keys move to you. The balance is invoiced on delivery.
+
+After: 30 days of support on what shipped.
+
+## Price
+
+- $1,500 when the scope fits one sprint with room to spare; $2,000 for a full 72-hour sprint.
+- Bigger scopes are cut to fit or planned as a second sprint on the call; the scope builder on the home page estimates the extra at about $28 for each hour past 72.
+- If the agreed scope isn't live at T+72 and the scope hasn't changed, work continues at no extra cost and the delivery invoice drops by 5% of the sprint price for each day it runs over, up to 25%.
+- Every sprint includes the plan (if you don't have one), the MVP deployed to production, a daily build link, a walkthrough recording, the repo, infrastructure and keys, and 30 days of support.
+
+## Recent builds (time to the first working version)
+
+- [Murmur](https://sprint0.trymurmur.studio/work/murmur), 3 days, web app, live: talk through an idea, get back a PRD, a brand kit, a tech design and a Jira board. https://www.trymurmur.studio
+- [Creature Clash](https://sprint0.trymurmur.studio/work/creature-clash), 2 days, mobile game in React Native, not public yet: a creature battler where you duel on stats and creature types, then take a team of three into a gym.
+- [Sukhna Lake 3D](https://sprint0.trymurmur.studio/work/sukhna-lake-3d), 1 day, 3D in the browser with three.js, live: a winter-morning jog around Chandigarh's Sukhna Lake. https://sukhna-lake.trymurmur.studio
+- [Aawas 3D](https://sprint0.trymurmur.studio/work/aawas-3d), 2 days, AI tool in 3D, link soon: an Indian family speaks their plot and household into a walkable 3D house model they can argue with.
+- Propel, 1 week, web app, live: an AI marketing CRM. https://trypropel.ai
 
 ## Key pages
 
-- [Home](https://sprint0.trymurmur.studio/): how a sprint runs, recent builds, a scope builder that prices a build, FAQ
-- [Book a 30-minute call](https://sprint0.trymurmur.studio/book)
-- [About](https://sprint0.trymurmur.studio/about)
-- [Contact](https://sprint0.trymurmur.studio/contact)
+- [Home](https://sprint0.trymurmur.studio/): the agentic pipeline, how a sprint runs, recent builds, a scope builder that prices a build, the FAQ
+- [Book a 30-minute call](https://sprint0.trymurmur.studio/book): what the call covers and what happens after it
+- [About](https://sprint0.trymurmur.studio/about): one point of contact, why 72 hours, track record, availability
+- [Contact](https://sprint0.trymurmur.studio/contact): email and support terms
 
-## Related
+## Optional
 
-- [Murmur](https://www.trymurmur.studio/): turns a spoken idea into a product foundation (PRD, brand kit, tech design, Jira board). SprintZero builds from that foundation.
+- [Full version](https://sprint0.trymurmur.studio/llms-full.txt): every FAQ answer in full and each case study's summary
+- [Privacy Policy](https://sprint0.trymurmur.studio/privacy)
+- Channels: [YouTube](https://youtube.com/@AsumaCodes), [X](https://x.com/AsumaCodes), [GitHub](https://github.com/AsumaCodes)

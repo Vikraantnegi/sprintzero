@@ -16,13 +16,13 @@
       "src": "/work/murmur/app-brand-kit.jpg",
       "width": 1600,
       "height": 2000,
-      "source": "murmur/public/runs/shipreel/brand.jpg"
+      "source": "murmur/public/runs/launchreel/brand.jpg"
     },
     "app-engineering": {
       "src": "/work/murmur/app-engineering.jpg",
       "width": 1600,
       "height": 2000,
-      "source": "murmur/public/runs/fin-matter/engineering.jpg"
+      "source": "murmur/public/runs/launchreel/engineering.jpg"
     }
   },
   "sukhna-lake-3d": {
@@ -34,33 +34,33 @@
     },
     "promenade": {
       "src": "/work/sukhna-lake-3d/promenade.jpg",
-      "width": 1200,
-      "height": 675,
-      "source": "sukhna-lake-3d-jogging/docs/shots/cmp-r2-bright.jpg"
+      "width": 2560,
+      "height": 1440,
+      "source": "sukhna-lake-3d-jogging@3af1070 window.__shot 2560x1440 (ink 3.4): r2 spot s 1960, d +3.2, az 335, pitch -4, first person, bright 09:15"
     },
     "overview-sunrise": {
       "src": "/work/sukhna-lake-3d/overview-sunrise.jpg",
-      "width": 1200,
-      "height": 675,
-      "source": "sukhna-lake-3d-jogging/docs/shots/cmp-overview-sunrise.jpg"
+      "width": 2560,
+      "height": 1440,
+      "source": "sukhna-lake-3d-jogging@3af1070 window.__shot 2560x1440 (ink 3.4): P overview bearing 200, sunrise 07:19"
     },
     "bench-predawn": {
       "src": "/work/sukhna-lake-3d/bench-predawn.jpg",
-      "width": 1200,
-      "height": 675,
-      "source": "sukhna-lake-3d-jogging/docs/shots/cmp-bench-predawn.jpg"
+      "width": 2560,
+      "height": 1440,
+      "source": "sukhna-lake-3d-jogging@3af1070 window.__shot 2560x1440 (ink 3.4): seated on the bench at s 1645 (az 53.1, pitch -5.7, boom 3), pre-dawn 06:55"
     },
     "bench-sunrise": {
       "src": "/work/sukhna-lake-3d/bench-sunrise.jpg",
-      "width": 1200,
-      "height": 675,
-      "source": "sukhna-lake-3d-jogging/docs/shots/cmp-bench-sunrise.jpg"
+      "width": 2560,
+      "height": 1440,
+      "source": "sukhna-lake-3d-jogging@3af1070 window.__shot 2560x1440 (ink 3.4): seated on the bench at s 1645 (az 53.1, pitch -5.7, boom 3), sunrise 07:19"
     },
     "bench-bright": {
       "src": "/work/sukhna-lake-3d/bench-bright.jpg",
-      "width": 1200,
-      "height": 675,
-      "source": "sukhna-lake-3d-jogging/docs/shots/cmp-bench-bright.jpg"
+      "width": 2560,
+      "height": 1440,
+      "source": "sukhna-lake-3d-jogging@3af1070 window.__shot 2560x1440 (ink 3.4): seated on the bench at s 1645 (az 53.1, pitch -5.7, boom 3), bright 09:15"
     }
   },
   "propel": {

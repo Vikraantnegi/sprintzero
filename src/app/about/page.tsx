@@ -1,23 +1,19 @@
 import type { Metadata } from "next";
 import { Cta } from "@/components/site/Cta";
-import { MurmurLink, Outbound, WorkLink } from "@/components/site/Links";
+import { Outbound, WorkLink } from "@/components/site/Links";
 import { Block, PageHead } from "@/components/site/PageHead";
+import { Rich } from "@/components/site/Rich";
+import { PageJsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/components/seo/metadata";
 import { operator } from "@/lib/content";
 import { builds } from "@/lib/work";
-import { CAPACITY, CHANNELS, OPERATOR, OPERATOR_HANDLE, OPERATOR_LOCATION, SITE_NAME } from "@/lib/site";
+import { CAPACITY, CHANNELS, OPERATOR, OPERATOR_HANDLE, SITE_NAME } from "@/lib/site";
 import { underline } from "@/lib/ui";
 
-const TITLE = "About";
-const DESCRIPTION =
-  "SprintZero Studios is one operator, Asuma, in Chandigarh: fixed-scope MVPs built and deployed in 72-hour sprints, with the code, infra and keys handed over.";
+const TITLE = "About the 72-hour MVP studio";
+const DESCRIPTION = `${SITE_NAME} builds MVPs in fixed 72-hour sprints, with ${OPERATOR} as one point of contact from first call to handover. ${builds.length} MVPs built, each in a week or less.`;
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: "/about" },
-  openGraph: { type: "website", siteName: SITE_NAME, url: "/about", title: `${TITLE} · ${SITE_NAME}`, description: DESCRIPTION },
-  twitter: { card: "summary_large_image", title: `${TITLE} · ${SITE_NAME}`, description: DESCRIPTION },
-};
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/about" });
 
 /** One figure on the ridge: three contours and the route marker. Static, decorative. */
 function Ridge() {
@@ -36,10 +32,11 @@ function Ridge() {
 export default function AboutPage() {
   return (
     <section data-section="about" data-label="About" className="frame pb-24 pt-10 md:pt-14">
+      <PageJsonLd type="AboutPage" path="/about" name={`${TITLE} · ${SITE_NAME}`} description={DESCRIPTION} />
       <PageHead
         stamp="About"
-        title="One operator. No agency theatre."
-        intro={`SprintZero Studios is Asuma, working alone from ${OPERATOR_LOCATION}. The person who scopes your MVP on the call is the person who builds it, deploys it and hands you the keys.`}
+        title="A studio with one point of contact."
+        intro="SprintZero Studios builds MVPs in fixed 72-hour sprints. You deal with **one person, Asuma**, from the first call to the handover: the person who scopes your MVP is the person who builds it, deploys it and hands you the keys."
       />
 
       <div className="mt-14 flex flex-col gap-14 md:mt-16">
@@ -50,7 +47,6 @@ export default function AboutPage() {
                 <span className="tri" aria-hidden />
                 {operator.stamp}
               </p>
-              <p className="t-stamp-s whitespace-nowrap text-ink-3">{OPERATOR_LOCATION}</p>
             </div>
             <h2 className="t-display-m mt-5">{OPERATOR}</h2>
             <p className="t-body-l mt-2 text-ink-2">{operator.title}</p>
@@ -69,24 +65,21 @@ export default function AboutPage() {
         </div>
 
         <Block title="Why 72 hours">
-          <p className="t-body-l text-ink-2">
-            A hard clock and a fixed scope beat an open-ended retainer. The scope is agreed in writing before anything starts, so the 72
-            hours go to building rather than meetings. When something doesn&apos;t fit, it&apos;s cut or moved on the call, not
-            discovered on day three.
+          <p data-reveal className="t-body-l text-ink-2">
+            <Rich text="**A hard clock and a fixed scope beat an open-ended retainer.** The scope is agreed in writing before anything starts, so the 72 hours go to __building, not meetings__. When something doesn't fit, it's cut or moved on the call, not discovered on day three." />
           </p>
         </Block>
 
         <Block title="Where the plan comes from">
-          <p className="t-body-l text-ink-2">
-            Bring a bare idea and the call becomes the plan: Murmur, the studio&apos;s own product, turns it into a PRD, a brand kit, a
-            tech design and a Jira board at the start of the sprint. Bring your own documents and the build starts from those.
+          <p data-reveal className="t-body-l text-ink-2">
+            <Rich text="Share a bare idea on the call and our __agentic pipeline__ turns it into a product foundation **within half an hour**: a PRD, a brand kit, a tech design and a Jira board, ==enough to judge the plan before you book==. Bring your own documents and the build starts from those." />
           </p>
-          <MurmurLink location="about" className="t-small mt-4">
-            See what Murmur makes
-          </MurmurLink>
         </Block>
 
-        <Block title="What exists already">
+        <Block title="Track record">
+          <p className="t-body-l mb-6 text-ink-2">
+            <Rich text={`**${builds.length} MVPs, each built in a week or less.** Every time below is how long the first working version took.`} />
+          </p>
           <ul className="border-t border-rule">
             {builds.map((b) => (
               <li key={b.id} className="grid gap-1 border-b border-rule py-5 sm:grid-cols-[1fr_auto] sm:gap-6">
@@ -108,14 +101,16 @@ export default function AboutPage() {
           </ul>
         </Block>
 
-        <Block title="Capacity">
-          <p className="t-body-l text-ink-2">
-            One person means small capacity: {CAPACITY}. Most sprints run Friday to Sunday; urgent ones can run midweek.
+        <Block title="Availability">
+          <p data-reveal className="t-body-l text-ink-2">
+            <Rich text={`**By design, SprintZero takes on ${CAPACITY}**, so every build gets full attention. Most sprints run Friday to Sunday; urgent ones can run midweek.`} />
           </p>
         </Block>
 
         <Block title={`Built in public as ${OPERATOR_HANDLE}`}>
-          <p className="t-body text-ink-2">Work, process and shipping notes, under one handle everywhere.</p>
+          <p className="t-body text-ink-2">
+            <Rich text="**Work, process and shipping notes**, under one handle everywhere." />
+          </p>
           <div className="t-small mt-4 flex flex-wrap gap-6">
             {CHANNELS.map((c) => (
               <a key={c.href} href={c.href} target="_blank" rel="noopener" className="group inline-flex items-center gap-1.5 text-ink-2 hover:text-ink">

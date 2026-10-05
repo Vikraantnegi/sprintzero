@@ -5,12 +5,15 @@ import posthog from "posthog-js";
  * providers.tsx). Never put an email, a name or free text a visitor typed into
  * a property.
  *
- * Funnel, in order:
- *   $pageview → section_viewed → book_cta_clicked (cta_location)
- *   → book_page_viewed → scheduler_loaded → discovery_call_booked
- * Scope builder: scope_builder_started → scope_builder_completed (on its CTA,
- *   with kinds, features, hours, price, estimate, verdict) → the same booking steps.
- * Side paths: murmur_link_clicked, work_link_clicked, faq_opened, theme_changed.
+ * Every event, its properties and the funnels built on them: docs/analytics.md.
+ *
+ * Main funnel: $pageview → book_cta_clicked (cta_location) → book_page_viewed
+ *   → scheduler_loaded → discovery_call_booked.
+ * Everything else adds context: section_viewed, scroll_depth, link_clicked,
+ * button_clicked (both from one delegated listener in Observers), hero_camp_reached,
+ * scope_option_toggled, scope_builder_started / _completed, case_study_viewed,
+ * time_slider_used, trailer_played, faq_opened, nav_menu_opened, theme_changed,
+ * work_link_clicked, email_clicked, not_found_viewed, scheduler_failed.
  */
 
 type Props = Record<string, string | number | boolean | null | undefined>;
@@ -62,6 +65,24 @@ export const track = {
   bookPageViewed: (props?: Props) => capture("book_page_viewed", props),
   schedulerLoaded: () => capture("scheduler_loaded"),
   callBooked: (props: Props) => capture("discovery_call_booked", props),
+  schedulerFailed: () => capture("scheduler_failed"),
+
+  /** Any link or button, from the delegated listener in Observers. label is the control's own visible text. */
+  linkClicked: (props: { href: string; kind: "anchor" | "internal" | "external" | "mailto"; label: string; section: string }) =>
+    capture("link_clicked", props),
+  buttonClicked: (props: { label: string; section: string }) => capture("button_clicked", props),
+  emailClicked: (section: string) => capture("email_clicked", { section }),
+  scrollDepth: (percent: 25 | 50 | 75 | 100) => capture("scroll_depth", { percent }),
+  notFoundViewed: (path: string) => capture("not_found_viewed", { path }),
+  caseStudyViewed: (build: string) => capture("case_study_viewed", { build }),
+
+  /** The hero climb: the first time a visitor scrolls the climber past each camp on this page view. */
+  heroCampReached: (camp: "t24" | "t60" | "t72") => capture("hero_camp_reached", { camp }),
+  scopeOptionToggled: (props: { group: "kind" | "feature" | "plan"; option: string; on: boolean; hours: number }) =>
+    capture("scope_option_toggled", props),
+  timeSliderUsed: (build: string, stop: string) => capture("time_slider_used", { build, stop }),
+  trailerPlayed: (build: string) => capture("trailer_played", { build }),
+  navMenuOpened: () => capture("nav_menu_opened"),
 };
 
 /* ---------- First touch ----------

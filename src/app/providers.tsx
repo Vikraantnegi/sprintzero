@@ -15,6 +15,9 @@ function PageViews() {
     const search = searchParams?.toString();
     track.pageViewed(`${window.location.origin}${pathname}${search ? `?${search}` : ""}`);
     if (pathname === "/book") track.bookPageViewed({ has_scope: Boolean(searchParams?.get("scope")) });
+    const work = pathname.match(/^\/work\/([^/]+)/);
+    if (work) track.caseStudyViewed(work[1]);
+    if (document.querySelector("[data-not-found]")) track.notFoundViewed(pathname);
   }, [pathname, searchParams]);
 
   return null;

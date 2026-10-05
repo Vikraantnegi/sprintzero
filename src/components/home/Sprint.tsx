@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Readout } from "@/components/brand/Readout";
 import { Cta } from "@/components/site/Cta";
 import { MurmurLink } from "@/components/site/Links";
+import { Rich } from "@/components/site/Rich";
 import { Section } from "@/components/site/Section";
 import { sprint, type SprintStep } from "@/lib/content";
 import { cn } from "@/lib/cn";
@@ -25,14 +26,15 @@ const SUMMIT: Pt = [396, 98];
 
 /** Where each step's pin sits on the sheet, and which side its label goes. */
 const PINS: Record<string, { at: Pt; left?: boolean }> = {
-  call: { at: [60, 512] },
-  scope: { at: [112, 462] },
-  start: { at: [176, 412] },
-  foundations: { at: [268, 350] },
+  call: { at: [56, 522] },
+  plan: { at: [90, 485] },
+  scope: { at: [126, 447] },
+  start: { at: [190, 392] },
+  foundations: { at: [272, 352] },
   build: { at: [322, 262], left: true },
   ship: { at: [364, 178], left: true },
   handover: { at: SUMMIT, left: true },
-  support: { at: [452, 312], left: true },
+  support: { at: [452, 292], left: true },
 };
 
 /** A point halfway between two pins, pushed sideways so the route switches back. */
@@ -44,7 +46,16 @@ function bend(a: Pt, b: Pt, m: number): Pt {
 }
 
 const P = (id: string) => PINS[id].at;
-const APPROACH = through([[22, 548], P("call"), bend(P("call"), P("scope"), 10), P("scope"), bend(P("scope"), P("start"), -10), P("start")]);
+const APPROACH = through([
+  [22, 548],
+  P("call"),
+  bend(P("call"), P("plan"), 8),
+  P("plan"),
+  bend(P("plan"), P("scope"), -8),
+  P("scope"),
+  bend(P("scope"), P("start"), 8),
+  P("start"),
+]);
 const ROUTE = through([
   P("start"),
   bend(P("start"), P("foundations"), 18),
@@ -155,7 +166,7 @@ export function Sprint() {
           {sprint.title}
         </h2>
         <p data-reveal className="t-body-l text-ink-2 lg:col-span-5">
-          {sprint.intro}
+          <Rich text={sprint.intro} />
         </p>
       </div>
 

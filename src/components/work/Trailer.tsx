@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { track } from "@/lib/analytics";
 import type { WorkImage } from "@/lib/work";
 
 /**
@@ -9,7 +10,7 @@ import type { WorkImage } from "@/lib/work";
  * plate and a square play button; the privacy-enhanced embed loads on click,
  * into a box that already has its final size.
  */
-export function Trailer({ id, poster, title }: { id: string; poster: WorkImage; title: string }) {
+export function Trailer({ build, id, poster, title }: { build: string; id: string; poster: WorkImage; title: string }) {
   const [playing, setPlaying] = useState(false);
   return (
     <figure className="overflow-hidden border-2 border-ink bg-surface">
@@ -27,7 +28,10 @@ export function Trailer({ id, poster, title }: { id: string; poster: WorkImage; 
             className="absolute inset-0 size-full"
           />
         ) : (
-          <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0" aria-label={`Play: ${title}`}>
+          <button type="button" onClick={() => {
+              track.trailerPlayed(build);
+              setPlaying(true);
+            }} className="group absolute inset-0" aria-label={`Play: ${title}`}>
             <Image src={poster.src} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
             <span className="absolute left-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center border-2 border-ink bg-route text-on-route transition-colors duration-[var(--fast)] group-hover:bg-bg group-hover:text-route-text sm:size-20">
               <svg viewBox="0 0 16 16" className="ml-1 size-6 sm:size-7" aria-hidden>

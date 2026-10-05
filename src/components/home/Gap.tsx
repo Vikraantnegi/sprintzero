@@ -1,13 +1,18 @@
+import { Rich } from "@/components/site/Rich";
 import { Section } from "@/components/site/Section";
 import { cn } from "@/lib/cn";
 import { gap } from "@/lib/content";
 import { contourRings, polyline, through, type Pt } from "./gapSprintArt";
+import { GapPipeline } from "./GapPipeline";
+import { GapSlides } from "./GapSlides";
+import { fontHand } from "./hand";
 
 /**
  * "The gap": three routes up the same mountain. The diagrams are decorative
  * (aria-hidden); the comparison itself is a real table on wide screens and a
- * definition list per route on phones, so the data reads the same either way.
- * SprintZero's route is the short red one.
+ * definition list per route on phones (one swipeable slide each, the direct
+ * line first), so the data reads the same either way. SprintZero's route is
+ * the short red one.
  */
 
 const W = 450;
@@ -46,15 +51,21 @@ const CAMPS: { at: Pt; label: string }[] = [
 
 const TAGS = ["The long way round", "Lost in the fog", "The direct line"] as const;
 
+/** On phones the direct line comes first, then the two long ways round. */
+const PHONE_ORDER = [2, 0, 1] as const;
+
 const SVG_TEXT = "[paint-order:stroke] stroke-bg [stroke-linejoin:round] stroke-[5px]";
 const MONO = cn("font-mono text-[16px] uppercase tracking-[0.04em] fill-ink-2", SVG_TEXT);
 const CAMP_LABEL = cn("font-display text-[21px] font-[700] tracking-[0.08em] fill-ink", SVG_TEXT);
 
-function Figure({ kind }: { kind: 0 | 1 | 2 }) {
+/** How much empty sky the phone slides crop off the top of each figure. */
+const CROP = 36;
+
+function Figure({ kind, compact = false }: { kind: 0 | 1 | 2; compact?: boolean }) {
   const us = kind === 2;
   return (
     <div className="relative">
-      <svg viewBox={`0 0 ${W} ${H}`} aria-hidden className="block h-auto w-full">
+      <svg viewBox={compact ? `0 ${CROP} ${W} ${H - CROP}` : `0 0 ${W} ${H}`} aria-hidden className="block h-auto w-full">
         <g opacity={0.6}>
           <use href={`#${RINGS_ID}`} />
         </g>
@@ -134,13 +145,36 @@ export function Gap() {
   return (
     <Section id="gap" stamp={gap.stamp} sheet="Sheet 02">
       <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
-        <h2 data-reveal className="t-display-l lg:col-span-7">
-          {gap.title}
-        </h2>
+        <div className="lg:col-span-7">
+          <h2 data-reveal className="t-display-l">
+            {gap.title}
+          </h2>
+          {/* A margin note in the same red as the route: a hand-drawn arrow up to the headline, then the note. */}
+          <div data-reveal style={{ "--reveal-i": 3 } as React.CSSProperties} className="relative mt-1 h-[4.75rem] text-route">
+            <svg
+              aria-hidden
+              viewBox="0 0 120 70"
+              fill="none"
+              className="absolute top-0 h-[4.25rem] w-[7.5rem] sm:h-[4.5rem] sm:w-[8rem]"
+              style={{ left: "clamp(4.5rem, 22vw, 20rem)" }}
+            >
+              <path className="draw" pathLength={1} d="M106 56 C 68 68, 20 58, 17 14" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+              <path className="draw" style={{ "--draw-i": 1 } as React.CSSProperties} pathLength={1} d="M5 27 L17 9 L29 25" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <p
+              className={`${fontHand.className} absolute top-[1.4rem] -rotate-3 whitespace-nowrap text-[clamp(1.75rem,3.2vw,2.5rem)] leading-none`}
+              style={{ left: "calc(clamp(4.5rem, 22vw, 20rem) + 6.5rem)" }}
+            >
+              {gap.note}
+            </p>
+          </div>
+        </div>
         <p data-reveal className="t-body-l text-ink-2 lg:col-span-5">
-          {gap.body}
+          <Rich text={gap.body} />
         </p>
       </div>
+
+      <GapPipeline />
 
       <svg aria-hidden width={0} height={0} className="absolute">
         <defs>
@@ -211,27 +245,36 @@ export function Gap() {
         </tbody>
       </table>
 
-      {/* Phones: one framed card per route, the same five questions as a definition list. */}
-      <div className="mt-12 grid gap-8 md:hidden">
-        {gap.columns.map((c, i) => (
-          <article
-            key={c}
-            data-reveal
-            style={{ "--reveal-i": i } as React.CSSProperties}
-            className={cn("bg-surface", i === us ? "border-[3px] border-route" : "border-2 border-ink")}
-          >
-            <Figure kind={i as 0 | 1 | 2} />
-            <h3 className={cn("t-display-m border-t-2 px-5 pt-4", i === us ? "border-t-route" : "border-t-ink")}>{c}</h3>
-            <dl className="px-5 pb-3 pt-2">
-              {gap.rows.map((r, ri) => (
-                <div key={r.label} className={cn("grid grid-cols-[6.25rem_1fr] gap-3 py-3", ri > 0 && "border-t border-rule")}>
-                  <dt className="t-stamp-s pt-1 text-ink-3">{r.label}</dt>
-                  <dd className={cn("t-body", i === us ? "font-[700] text-ink" : "text-ink-2")}>{r.values[i]}</dd>
-                </div>
-              ))}
-            </dl>
-          </article>
-        ))}
+      {/* Phones: one framed card per route, the same five questions as a definition list, side by side in a
+          swipeable track with the direct line first. Each slide is about 85% of the screen wide. */}
+      <div data-reveal className="mt-10 md:hidden">
+        <GapSlides labels={PHONE_ORDER.map((i) => gap.columns[i])} label="Three ways to get an MVP built, compared">
+          {PHONE_ORDER.map((i) => {
+            const c = gap.columns[i];
+            return (
+              <article
+                key={c}
+                aria-label={c}
+                className={cn(
+                  "w-[calc((100%+2*var(--gutter))*0.85)] shrink-0 snap-start snap-always bg-surface",
+                  i === us ? "border-[3px] border-route" : "border-2 border-ink",
+                )}
+              >
+                <Figure kind={i} compact />
+                {/* A label, not a heading: these cards stay in the HTML at every width and would add bare h3s to the outline. */}
+                <p className={cn("t-display-m border-t-2 px-4 pt-3.5", i === us ? "border-t-route" : "border-t-ink")}>{c}</p>
+                <dl className="px-4 pb-2 pt-1.5">
+                  {gap.rows.map((r, ri) => (
+                    <div key={r.label} className={cn("grid grid-cols-[6.25rem_1fr] gap-3 py-2.5", ri > 0 && "border-t border-rule")}>
+                      <dt className="t-stamp-s pt-1 text-ink-3">{r.label}</dt>
+                      <dd className={cn("t-body", i === us ? "font-[700] text-ink" : "text-ink-2")}>{r.values[i]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            );
+          })}
+        </GapSlides>
       </div>
     </Section>
   );
