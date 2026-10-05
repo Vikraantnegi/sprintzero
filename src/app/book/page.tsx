@@ -36,7 +36,10 @@ export default function BookPage() {
 
         <div className="grid content-start gap-9 md:grid-cols-3 md:gap-8 xl:col-span-3 xl:col-start-1 xl:row-start-1 xl:grid-cols-1 xl:gap-9">
           <div>
-            <p className="t-stamp-s mb-3 border-t-2 border-ink pt-4 text-ink-3">On the call</p>
+            <p className="t-stamp-s mb-3 flex items-center gap-2.5 border-t-2 border-ink pt-4 text-ink">
+              <span className="tri" aria-hidden />
+              On the call
+            </p>
             <ul className="flex flex-col gap-2.5">
               {booking.covers.map((c) => (
                 <li key={c} className="t-body flex gap-3 text-ink">
@@ -47,7 +50,10 @@ export default function BookPage() {
             </ul>
           </div>
           <div>
-            <p className="t-stamp-s mb-3 border-t-2 border-ink pt-4 text-ink-3">What to bring</p>
+            <p className="t-stamp-s mb-3 flex items-center gap-2.5 border-t-2 border-ink pt-4 text-ink">
+              <span className="tri" aria-hidden />
+              What to bring
+            </p>
             <p className="t-body text-ink-2">{booking.bring}</p>
             <p className="t-small mt-3 text-ink-2">Want a plan before the call? Murmur makes one from a voice memo.</p>
             <MurmurLink location="book" className="t-small mt-1.5">
@@ -55,11 +61,14 @@ export default function BookPage() {
             </MurmurLink>
           </div>
           <div>
-            <p className="t-stamp-s mb-3 border-t-2 border-ink pt-4 text-ink-3">After the call</p>
+            <p className="t-stamp-s mb-3 flex items-center gap-2.5 border-t-2 border-ink pt-4 text-ink">
+              <span className="tri" aria-hidden />
+              After the call
+            </p>
             <ol className="flex flex-col gap-2.5">
               {booking.after.map((a, i) => (
                 <li key={a} className="t-body flex gap-3 text-ink-2">
-                  <span className="t-stamp-s mt-[0.3em] w-5 shrink-0 text-ink-3">0{i + 1}</span>
+                  <span className="t-stamp-s mt-[0.3em] w-5 shrink-0 text-route-text">0{i + 1}</span>
                   {a}
                 </li>
               ))}

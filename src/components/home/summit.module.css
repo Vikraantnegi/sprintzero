@@ -1,0 +1,416 @@
+/* The Summit hero. Colours, type and rules come from the shared tokens, so both editions follow the theme toggle. */
+
+.root {
+  position: relative;
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.stage {
+  position: relative;
+  height: max(calc(100svh - var(--header)), 640px);
+  overflow: hidden;
+}
+
+/* ---- the map ---- */
+.mapWrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 88px;
+}
+.map {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--ink-2);
+}
+/* The contours get a layer of their own, so nothing that moves on top of them repaints them. */
+.mapStatic {
+  will-change: transform;
+  transform: translateZ(0);
+}
+.contour {
+  fill: none;
+  stroke: var(--hc, var(--cont));
+  stroke-width: var(--hw, 1);
+  stroke-opacity: var(--ho, 0.78);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.m6 {
+  stroke-width: var(--hw, 1.5);
+}
+.i24 {
+  stroke: var(--hc, var(--idx));
+  stroke-width: var(--hw, 2.4);
+  stroke-opacity: var(--ho, 1);
+}
+/* The contour you are standing on: a <use> of that path, drawn heavier in ink. */
+.hl {
+  --hc: var(--ink);
+  --hw: 3.4;
+  --ho: 1;
+  fill: none;
+}
+.routeBase {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1 9;
+}
+.walked {
+  fill: none;
+  stroke: var(--route);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.camp circle {
+  fill: var(--bg);
+  stroke: var(--route);
+  stroke-width: 3;
+  transition: fill 0.25s;
+}
+.camp.reached circle {
+  fill: var(--route);
+}
+.camp.summit circle {
+  fill: var(--route);
+  stroke: var(--bg);
+}
+.ct,
+.cs,
+.il {
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.ct {
+  font-family: var(--family-display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  fill: var(--ink);
+}
+.cs {
+  font-family: var(--family-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  fill: var(--ink-2);
+}
+.il {
+  font-family: var(--family-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  fill: var(--idx);
+}
+.climber {
+  fill: var(--ink);
+  stroke: var(--bg);
+  stroke-width: 3;
+}
+.pulse {
+  fill: var(--route);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ping 2.6s ease-out 5.4s infinite;
+}
+
+/* Hide the draw-in targets until GSAP runs (html.js is set before paint, and dropped after 4s if the app never hydrates). */
+:global(html.js) .contour {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+/* Once drawn, the lines are plain strokes again: no dash to compute on every repaint. */
+:global(html.js) .drawn .contour {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+}
+:global(html.js) .routeBase,
+:global(html.js) .camp,
+:global(html.js) .climber,
+:global(html.js) .pulse {
+  opacity: 0;
+}
+
+/* ---- headline card ---- */
+.left {
+  position: absolute;
+  z-index: 3;
+  left: max(20px, 4vw);
+  top: 28px;
+  width: min(620px, 92vw);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.card {
+  padding: 22px 34px 22px;
+}
+.eye {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.h {
+  font-family: var(--family-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(38px, min(5.1vw, 8vh), 76px);
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  margin: 14px 0 0;
+}
+.h span {
+  display: block;
+}
+.em {
+  color: var(--route);
+}
+.p {
+  margin: 14px 0 0;
+  color: var(--ink-2);
+}
+.cta {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.sec {
+  color: var(--ink);
+  font-family: var(--family-display);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+.sec:hover {
+  color: var(--route-text);
+}
+.terms {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--ink-3);
+}
+
+/* ---- the route log (live with scroll) ---- */
+.panel {
+  position: relative;
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  padding: 12px 22px 14px;
+}
+.pk {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink-3);
+}
+.pgrid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  margin-top: 6px;
+}
+.pr {
+  display: block;
+  min-width: 128px;
+  font-family: var(--family-display);
+  font-weight: 800;
+  font-size: 54px;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.pstamp {
+  margin: 0;
+  color: var(--route-text);
+}
+.pt {
+  margin: 2px 0 0;
+  font-family: var(--family-display);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.pb {
+  margin: 5px 0 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.8em;
+}
+.steps {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  flex: 1;
+  height: 6px;
+  background: var(--grid);
+  border: 1px solid var(--ink-3);
+  transition: background 0.25s;
+}
+.steps li[data-on="true"] {
+  background: var(--route);
+  border-color: var(--route);
+}
+
+/* ---- the build index ---- */
+.idx {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 88px;
+  background: var(--bg);
+  border-top: 2px solid var(--ink);
+  margin: 0;
+  padding: 0 max(20px, 4vw);
+  list-style: none;
+  display: grid;
+  grid-template-columns: auto repeat(5, minmax(0, 1fr));
+}
+.idx li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.idx .idxHead {
+  padding-right: 36px;
+  color: var(--ink-2);
+}
+.idx li > a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  padding: 0 20px 0 0;
+}
+.idxN {
+  color: var(--route-text);
+}
+.idxName {
+  font-family: var(--family-display);
+  font-weight: 700;
+  font-size: 23px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.idx li > a:hover .idxName {
+  color: var(--route-text);
+}
+.idxKind {
+  font-style: normal;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 900px) {
+  .stage {
+    height: auto;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+  }
+  .mapWrap {
+    position: relative;
+    inset: auto;
+    height: auto;
+    aspect-ratio: 1 / 1.05;
+    border-bottom: 2px solid var(--ink);
+  }
+  .ctext {
+    display: none;
+  }
+  .left {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    margin: 0 16px 8px;
+  }
+  .panel {
+    order: -1;
+    margin-top: -28px;
+    padding: 14px 18px 16px;
+  }
+  .pgrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .pr {
+    font-size: 52px;
+    min-width: 0;
+  }
+  .card {
+    padding: 26px 22px 22px;
+  }
+  .h {
+    font-size: clamp(42px, 12.6vw, 76px);
+  }
+  .idx {
+    position: static;
+    height: auto;
+    display: block;
+    padding: 8px 20px 24px;
+  }
+  .idx .idxHead {
+    display: none;
+  }
+  .idx li {
+    display: block;
+    border-bottom: 1px solid var(--ink-3);
+  }
+  .idx li > a {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}

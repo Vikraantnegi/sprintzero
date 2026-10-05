@@ -8,7 +8,7 @@ import { CAPACITY, INR_PER_USD, PRICE, PRICE_INR, inr } from "@/lib/site";
 export const hero = {
   stamp: "72-hour MVP studio · Chandigarh, India",
   // Explicit lines: the break points are fixed so a font swap can't reflow the hero.
-  lines: ["Clock starts", "Friday.", "Live by", "Monday."],
+  lines: ["Base camp Friday.", "Summit Monday."],
   body: "SprintZero builds your MVP in one fixed 72-hour sprint. Bring a bare idea or a finished plan. One operator builds it, deploys it, and hands you the code, the infrastructure and the keys.",
   terms: ["Fixed scope", PRICE.short, "50% to start"],
   secondary: { label: "Price your build", href: "#pricing" },

@@ -4,33 +4,37 @@
 <meta charset="utf-8">
 <link rel="stylesheet" href="../shared/brand.css">
 <script src="../shared/marks.js"></script>
+<script src="../shared/summit.js"></script>
 <script src="../shared/brand.js" defer></script>
 <title>SprintZero · OG</title>
 <style>
-  .artboard { padding: 56px 64px 48px; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; column-gap: 40px; }
-  .top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
-  .top [data-wordmark] { font-size: 26px; }
-  h1 { font-size: 92px; align-self: center; margin-top: 6px; }
-  .dial { grid-row: 2; grid-column: 2; align-self: center; height: 340px; margin-right: 56px; }
-  .screen { position: absolute; right: 0; top: 0; bottom: 0; width: 46%; opacity: .55; z-index: -1; }
-  .foot { grid-column: 1 / -1; }
-  .foot [data-dots] { --dh: 11px; margin-bottom: 16px; }
-  .foot .row { display: flex; justify-content: space-between; font-size: 15px; }
+  /* The share card: a survey sheet. The 72 hours as a mountain on the right, the offer in a cartouche on the left. */
+  .artboard { --nl: 18px; --tb: 46px; --gx: -12px; --gy: -6px; }
+  .card { position: absolute; z-index: 3; left: 48px; top: 48px; bottom: 76px; width: 600px; padding: 34px 38px 34px; display: flex; flex-direction: column; justify-content: space-between; }
+  .card [data-wordmark] { font-size: 28px; }
+  h1 { font-size: 104px; }
+  .stamp.lead { font-size: 14px; margin-bottom: 20px; }
+  .terms { font-size: 14px; color: var(--ink-2); }
+  .compass { position: absolute; z-index: 3; right: 48px; top: 46px; }
+  .scalebar { position: absolute; z-index: 3; right: 48px; bottom: 74px; }
+  .titleblock .stamp { font-size: 13px; }
 </style>
 </head>
 <body>
 <div class="artboard" data-w="1200" data-h="630">
-  <div class="ht-green fade-left screen"></div>
-  <div class="top">
+  <div data-summit data-scale="1.1" data-focus="summit" data-at="0.8 0.34" data-camps="t24,t60,t72" data-label="24"></div>
+  <div class="neatline"></div>
+  <div class="card cartouche">
     <span data-wordmark></span>
-    <span class="stamp" style="font-size:15px">sprint0.trymurmur.studio</span>
+    <div>
+      <p class="stamp lead ink">72-hour MVP studio</p>
+      <h1 class="display" data-fit="64"><span data-text><span class="line">Base camp Friday.</span><span class="line route">Summit Monday.</span></span></h1>
+    </div>
+    <p class="stamp terms">Fixed scope · from $1,500 · 50% to start</p>
   </div>
-  <h1 class="display"><span data-text><span class="line">Clock starts</span><span class="line">Friday.</span><span class="line">Live by</span><span class="line">Monday.</span></span></h1>
-  <span class="dial" data-mark="zero"></span>
-  <div class="foot">
-    <div data-dots></div>
-    <div class="row"><span class="stamp dot">72-hour MVP studio</span><span class="stamp">Fixed scope · from $1,500 · you own the code</span></div>
-  </div>
+  <div data-compass></div>
+  <div data-scalebar></div>
+  <div class="titleblock"><span class="stamp ink">Chandigarh, India · Fixed scope · You own the code</span><span class="stamp ink">sprint0.trymurmur.studio</span></div>
 </div>
 </body>
 </html>

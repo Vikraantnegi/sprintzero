@@ -3,12 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Closing } from "@/components/home/Closing";
-import { MurmurLink, Outbound, underline, WorkLink } from "@/components/site/Links";
+import { MurmurLink, WorkLink } from "@/components/site/Links";
 import { TickBullet } from "@/components/site/Section";
+import { STATUS } from "@/components/work/status";
 import { TimeSlider } from "@/components/work/TimeSlider";
 import { Trailer } from "@/components/work/Trailer";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
-import { builds, caseBuilds, getBuild, MURMUR_EXAMPLES_LIVE, workImage, type Build } from "@/lib/work";
+import { underline } from "@/lib/ui";
+import { builds, caseBuilds, getBuild, MURMUR_EXAMPLES_LIVE, workImage } from "@/lib/work";
 
 export function generateStaticParams() {
   return caseBuilds.map((b) => ({ slug: b.id }));
@@ -16,8 +18,6 @@ export function generateStaticParams() {
 export const dynamicParams = false;
 
 type Props = { params: Promise<{ slug: string }> };
-
-const STATUS: Record<Build["status"], string> = { live: "Live", "not-public": "Not public yet", soon: "Link soon" };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -53,7 +53,7 @@ function Figure({
 }) {
   const img = workImage(build, image);
   return (
-    <figure className="overflow-hidden rounded-[var(--radius-print)] border-2 border-ink bg-bg">
+    <figure className="overflow-hidden border-2 border-ink bg-surface">
       <figcaption className="flex items-center justify-between gap-4 border-b-2 border-ink px-4 py-2.5">
         <span className="t-stamp-s text-ink-2">{caption}</span>
         <span className="t-stamp-s shrink-0 text-ink-3">{img.source.startsWith("http") ? "Live capture" : "Real capture"}</span>
@@ -108,11 +108,11 @@ export default async function WorkPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <article data-section={`work-${b.id}`} data-label={b.name} className="frame pb-24 pt-10 md:pt-14">
         <nav aria-label="Breadcrumb" className="t-stamp flex items-center gap-3 text-ink">
-          <span className="size-2.5 rounded-full bg-pink" aria-hidden />
-          <Link href="/#work" className={`hover:text-ink ${underline}`}>
+          <span className="tri" aria-hidden />
+          <Link href="/#work" className={`hover:text-route-text ${underline}`}>
             Recent builds
           </Link>
-          <span className="text-ink-3">/ {String(index + 1).padStart(2, "0")}</span>
+          <span className="text-ink-3">/ Nº {String(index + 1).padStart(2, "0")}</span>
         </nav>
 
         <header className="mt-6 grid gap-8 lg:grid-cols-12 lg:gap-8">
@@ -122,21 +122,26 @@ export default async function WorkPage({ params }: Props) {
             </h1>
             <p className="t-body-l mt-6 max-w-2xl text-ink-2">{c.summary}</p>
           </div>
-          <dl className="grid grid-cols-2 content-end gap-x-6 gap-y-5 border-t-2 border-ink pt-5 lg:col-span-4 lg:col-start-9">
-            <div className="col-span-2">
+          <dl className="cartouche grid gap-5 self-end p-7 lg:col-span-4 lg:col-start-9">
+            <div>
               <dt className="t-stamp-s text-ink-3">MVP in</dt>
-              <dd className="t-numeral text-ink">{b.time}</dd>
+              <dd className="t-numeral mt-1 text-ink">{b.time}</dd>
             </div>
-            <div>
-              <dt className="t-stamp-s text-ink-3">Kind</dt>
-              <dd className="t-body mt-1 text-ink">{b.kind}</dd>
-            </div>
-            <div>
-              <dt className="t-stamp-s text-ink-3">Status</dt>
-              <dd className="t-body mt-1 text-ink">{STATUS[b.status]}</dd>
+            <div className="grid grid-cols-2 gap-x-6 border-t border-rule pt-4">
+              <div>
+                <dt className="t-stamp-s text-ink-3">Kind</dt>
+                <dd className="t-body mt-1 text-ink">{b.kind}</dd>
+              </div>
+              <div>
+                <dt className="t-stamp-s text-ink-3">Status</dt>
+                <dd className="t-body mt-1 flex items-center gap-2 text-ink">
+                  <span aria-hidden className={b.status === "live" ? "size-2.5 shrink-0 bg-route" : "size-2.5 shrink-0 border-2 border-ink-3"} />
+                  {STATUS[b.status]}
+                </dd>
+              </div>
             </div>
             {b.links.length ? (
-              <div className="col-span-2">
+              <div className="border-t border-rule pt-4">
                 <dt className="t-stamp-s text-ink-3">Open it</dt>
                 <dd className="t-small mt-1 flex flex-col gap-1">
                   {b.links.map((l) => (
@@ -160,10 +165,10 @@ export default async function WorkPage({ params }: Props) {
           />
         </div>
 
-        <section className="mt-16 grid gap-12 border-t-2 border-ink pt-8 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-7">
-            <h2 className="t-stamp mb-5 text-ink-3">{c.doesTitle}</h2>
-            <ul className="flex flex-col gap-3">
+        <section className="mt-16 grid gap-8 md:grid-cols-12">
+          <div className="cartouche p-6 sm:p-8 md:col-span-7">
+            <h2 className="t-h3 border-b border-rule pb-3">{c.doesTitle}</h2>
+            <ul className="mt-5 flex flex-col gap-3">
               {c.does.map((d) => (
                 <li key={d} className="t-body-l flex gap-3 text-ink">
                   <TickBullet />
@@ -171,14 +176,15 @@ export default async function WorkPage({ params }: Props) {
                 </li>
               ))}
             </ul>
-            {c.note ? <p className="t-small mt-6 text-ink-3">{c.note}</p> : null}
+            {c.note ? <p className="t-small mt-6 border-t border-rule pt-4 text-ink-3">{c.note}</p> : null}
           </div>
           {c.stack.length ? (
-            <div className="md:col-span-4 md:col-start-9">
-              <h2 className="t-stamp mb-5 text-ink-3">Stack</h2>
-              <ul className="border-t border-rule">
+            <div className="cartouche self-start p-6 sm:p-8 md:col-span-4 md:col-start-9">
+              <h2 className="t-h3 border-b border-rule pb-3">Stack</h2>
+              <ul className="mt-2">
                 {c.stack.map((s) => (
-                  <li key={s} className="t-body border-b border-rule py-2.5 text-ink">
+                  <li key={s} className="t-body flex items-center gap-3 border-b border-rule py-2.5 text-ink last:border-b-0">
+                    <span aria-hidden className="size-2 shrink-0 bg-cont" />
                     {s}
                   </li>
                 ))}
@@ -213,16 +219,16 @@ export default async function WorkPage({ params }: Props) {
                   </MurmurLink>
                 ) : null}
               </div>
-              <dl className="grid grid-cols-2 gap-[2px] self-start overflow-hidden rounded-[var(--radius-print)] border-2 border-ink bg-ink sm:grid-cols-4 lg:col-span-7">
+              <dl className="grid grid-cols-2 gap-[2px] self-start overflow-hidden border-2 border-ink bg-ink sm:grid-cols-4 lg:col-span-7">
                 {[
                   { k: "Voice memo", v: c.foundation.memo },
                   { k: "Murmur run", v: c.foundation.run },
                   { k: "Epics", v: String(c.foundation.epics) },
                   { k: "Stories", v: String(c.foundation.stories) },
                 ].map((f) => (
-                  <div key={f.k} className="flex flex-col-reverse gap-1 bg-tint-green p-4">
+                  <div key={f.k} className="flex flex-col-reverse gap-1 bg-surface p-4">
                     <dt className="t-stamp-s text-ink-2">{f.k}</dt>
-                    <dd className="t-display-m text-ink [font-stretch:70%]">{f.v}</dd>
+                    <dd className="t-display-m text-ink">{f.v}</dd>
                   </div>
                 ))}
               </dl>
@@ -258,16 +264,19 @@ export default async function WorkPage({ params }: Props) {
         ) : null}
 
         <nav aria-label="Next build" className="mt-20 border-t-2 border-ink pt-6">
-          <Link href={`/work/${next.id}`} className="group flex items-baseline justify-between gap-6">
+          <Link href={`/work/${next.id}`} className="group flex items-end justify-between gap-6">
             <span>
-              <span className="t-stamp-s block text-ink-3">Next build</span>
-              <span className="t-display-l mt-2 block transition-transform duration-[var(--base)] ease-snap group-hover:translate-x-1">
-                {next.name}
+              <span className="t-stamp-s flex items-center gap-3 text-ink-3">
+                <span className="tri" aria-hidden />
+                Next build
               </span>
+              <span className="t-display-l mt-3 block transition-colors duration-[var(--fast)] group-hover:text-route-text">{next.name}</span>
             </span>
-            <span className="t-stamp-s text-ink-2">
+            <span className="t-stamp-s flex shrink-0 items-center gap-3 pb-2 text-ink-2">
               MVP in {next.time}
-              <Outbound className="ml-2" />
+              <svg viewBox="0 0 16 12" aria-hidden className="h-3 w-4 shrink-0 transition-transform duration-[var(--fast)] ease-snap group-hover:translate-x-[3px]" fill="none">
+                <path d="M1 6h13M9.5 1.5L14 6l-4.5 4.5" stroke="currentColor" strokeWidth="1.8" />
+              </svg>
             </span>
           </Link>
         </nav>

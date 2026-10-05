@@ -7,7 +7,7 @@ import { Rail } from "@/components/site/Rail";
 import { StickyCta } from "@/components/site/StickyCta";
 import { OrganizationJsonLd } from "@/components/seo/JsonLd";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
-import { fontDisplay, fontMono } from "./fonts";
+import { fontDisplay, fontMono, fontText } from "./fonts";
 import { PostHogProvider } from "./providers";
 import "./globals.css";
 
@@ -25,8 +25,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ECEEEA" },
-    { media: "(prefers-color-scheme: dark)", color: "#0D0F14" },
+    { media: "(prefers-color-scheme: light)", color: "#EEE8D8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D1417" },
   ],
 };
 
@@ -43,12 +43,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${fontDisplay.variable} ${fontMono.variable}`}
+      className={`${fontDisplay.variable} ${fontText.variable} ${fontMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
       </head>
-      <body className="min-h-svh bg-bg font-display text-ink">
+      <body className="min-h-svh bg-bg font-sans text-ink">
         <OrganizationJsonLd />
         <PostHogProvider>
           <Header />

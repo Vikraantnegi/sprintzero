@@ -16,9 +16,9 @@ type Theme = "light" | "dark";
 function calVars(edition: Theme) {
   const c = tokens.color[edition];
   return {
-    "cal-brand": c.pink.$value,
-    "cal-brand-emphasis": c.green.$value,
-    "cal-brand-text": c["on-ink"].$value,
+    "cal-brand": c.route.$value,
+    "cal-brand-emphasis": c["route-text"].$value,
+    "cal-brand-text": c["on-route"].$value,
     "cal-bg": c.surface.$value,
     "cal-bg-emphasis": c["bg-2"].$value,
     "cal-bg-subtle": c.bg.$value,
@@ -31,8 +31,8 @@ function calVars(edition: Theme) {
     "cal-border-subtle": c.rule.$value,
     "cal-border-booker": "transparent",
     "cal-border-booker-width": "0px",
-    "cal-radius": "6px",
-    "cal-radius-md": "6px",
+    "cal-radius": "0px",
+    "cal-radius-md": "0px",
   };
 }
 
@@ -86,7 +86,7 @@ export function CalSchedulerEmbed() {
       cal("ui", {
         theme,
         hideEventTypeDetails: false,
-        styles: { branding: { brandColor: tokens.color[theme].pink.$value } },
+        styles: { branding: { brandColor: tokens.color[theme].route.$value } },
         cssVarsPerTheme: { light: calVars("light"), dark: calVars("dark") },
       });
 

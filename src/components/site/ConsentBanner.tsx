@@ -14,14 +14,16 @@ const subscribe = (cb: () => void) => {
   };
 };
 
-/** Same weight for both answers: neither is the "real" button. */
-const choiceClass =
-  "t-small h-11 flex-1 whitespace-nowrap rounded-[var(--radius-print)] border-2 border-ink bg-bg px-2 font-[700] text-ink transition-colors duration-[var(--fast)] hover:bg-tint-pink";
+/** Both answers look the same: same size, place and weight, so neither reads as the real button. Flat, square, caps like the CTA. */
+const choiceBase =
+  "h-11 flex-1 whitespace-nowrap border-2 border-ink bg-surface px-2 font-display text-[1rem] font-[700] uppercase tracking-[0.08em] text-ink transition-colors duration-[var(--fast)] hover:bg-ink hover:text-bg";
+const allowClass = choiceBase;
+const declineClass = choiceBase;
 
 /**
  * The analytics choice. Asks on its own only on a European time zone, before
  * anything is stored (src/lib/consent.ts); anyone can reopen it from the
- * footer's "Cookie settings". A fixed card over the page, so it moves nothing.
+ * footer's "Cookie settings". A fixed cartouche over the page, so it moves nothing.
  */
 export function ConsentBanner() {
   const pending = useSyncExternalStore(subscribe, needsChoice, () => false);
@@ -53,10 +55,10 @@ export function ConsentBanner() {
     <section
       role="region"
       aria-label="Cookie choice"
-      className="fixed inset-x-3 bottom-3 z-[60] animate-[rise_var(--base)_var(--ease-snap)_both] rounded-[var(--radius-print)] border-2 border-ink bg-bg p-5 shadow-[6px_6px_0_0_var(--tint-pink)] sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[26rem]"
+      className="fixed inset-x-3 bottom-3 z-[60] animate-[rise_var(--base)_var(--ease-snap)_both] border-2 border-ink bg-surface p-5 [outline-offset:-9px] [outline:1px_solid_var(--ink)] sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[26rem]"
     >
       <p className="t-stamp-s flex items-center gap-2.5 text-ink">
-        <span className="size-2 rounded-full bg-pink" aria-hidden />
+        <span className="tri" aria-hidden />
         Cookies · your choice
         {settings ? <span className="ml-auto text-ink-3">Analytics now {settings}</span> : null}
       </p>
@@ -68,10 +70,10 @@ export function ConsentBanner() {
         </Link>
       </p>
       <div className="mt-4 flex gap-3">
-        <button type="button" className={choiceClass} onClick={() => choose("granted")}>
+        <button type="button" className={allowClass} onClick={() => choose("granted")}>
           Allow analytics
         </button>
-        <button type="button" className={choiceClass} onClick={() => choose("denied")}>
+        <button type="button" className={declineClass} onClick={() => choose("denied")}>
           No thanks
         </button>
       </div>

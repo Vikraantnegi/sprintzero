@@ -1,8 +1,10 @@
+import { TILE } from "../../../brand/geometry.mjs";
 import tokens from "../../../brand/tokens.json";
 
 /**
- * The film's colours: Day print from brand/tokens.json (the same source as the
- * site), plus the fixed riso black of the tile and the band.
+ * The film's colours: the Survey edition from brand/tokens.json (the same
+ * source as the site), plus the Night paper/ink and the survey-ink of the tile
+ * and the route-red band.
  */
 const L = tokens.color.light;
 const D = tokens.color.dark;
@@ -10,17 +12,26 @@ const D = tokens.color.dark;
 export const C = {
   paper: L.bg.$value,
   paper2: L["bg-2"].$value,
+  surface: L.surface.$value,
+  tint: L.tint.$value,
   ink: L.ink.$value,
   ink2: L["ink-2"].$value,
   ink3: L["ink-3"].$value,
-  pink: L.pink.$value,
-  green: L.green.$value,
-  pinkText: L["pink-text"].$value,
-  tintPink: L["tint-pink"].$value,
-  tintGreen: L["tint-green"].$value,
+  /** The route: fills, markers, display type 24px and up. */
+  route: L.route.$value,
+  /** The route for small text. */
+  routeText: L["route-text"].$value,
+  /** Contour brown (lines only) and the index contour. */
+  cont: L.cont.$value,
+  idx: L.idx.$value,
+  onRoute: L["on-route"].$value,
+  grid: L.grid.$value,
+  rule: L.rule.$value,
   night: D.bg.$value,
   nightInk: D.ink.$value,
-  riso: "#19171A",
+  /** Survey ink as printed on the tile and on a route-red band. */
+  survey: TILE.ink,
 } as const;
 
-export const RADIUS = 10;
+/** Square corners everywhere. */
+export const RADIUS = 0;

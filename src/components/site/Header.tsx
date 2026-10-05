@@ -10,27 +10,20 @@ import { underline } from "./Links";
 import { ThemeToggle } from "./ThemeToggle";
 
 const LINKS = [
-  { id: "sprint", label: "How it works" },
-  { id: "work", label: "Work" },
+  { id: "sprint", label: "The route" },
+  { id: "work", label: "Past ascents" },
   { id: "pricing", label: "Price" },
   { id: "faq", label: "Questions" },
 ] as const;
 
+/** The title strip of the sheet: always on, ruled in ink along the bottom. */
 export function Header() {
   const pathname = usePathname();
   const onHome = pathname === "/";
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   // Close the menu on route change.
   const [lastPath, setLastPath] = useState(pathname);
@@ -67,29 +60,26 @@ export function Header() {
       >
         Skip to content
       </a>
-      <header
-        className={cn(
-          "fixed inset-x-0 top-0 z-50 h-[var(--header)] border-b-2 bg-bg transition-colors duration-[var(--base)]",
-          scrolled || open ? "border-ink" : "border-transparent",
-        )}
-      >
+      <header className="fixed inset-x-0 top-0 z-50 h-[var(--header)] border-b-2 border-ink bg-bg">
         <div className="frame grid h-full grid-cols-[1fr_auto] items-center gap-6 md:grid-cols-[1fr_auto_1fr]">
-          <Link href="/" aria-label="SprintZero Studios, home" className="text-[1rem] text-ink md:text-[1.125rem]">
+          <Link href="/" aria-label="SprintZero Studios, home" className="justify-self-start text-[1.125rem] text-ink md:text-[1.25rem]">
             <Wordmark />
           </Link>
 
-          {/* Fixed boxes, text anchored left: a font swap can't slide the links. */}
-          <nav aria-label="Primary" className="hidden items-center md:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-7 md:flex lg:gap-9">
             {LINKS.map((l) => (
-              <span key={l.id} className={l.id === "sprint" ? "w-[7.25rem]" : l.id === "faq" ? "w-[5.75rem]" : "w-[3.75rem]"}>
-                <a href={href(l.id)} className={cn("t-small text-ink-2 hover:text-ink", underline)}>
-                  {l.label}
-                </a>
-              </span>
+              <a
+                key={l.id}
+                href={href(l.id)}
+                className={cn("font-display text-base font-[600] uppercase tracking-[0.14em] text-ink hover:text-route-text", underline)}
+              >
+                {l.label}
+              </a>
             ))}
           </nav>
 
-          <div className="hidden justify-self-end md:block">
+          <div className="hidden items-center gap-3 justify-self-end md:flex">
+            <ThemeToggle className="hidden xl:inline-flex" />
             <Cta location="header" size="sm" />
           </div>
 
@@ -105,14 +95,14 @@ export function Header() {
             <span className="relative block h-3 w-6" aria-hidden>
               <span
                 className={cn(
-                  "absolute left-0 top-0 h-[1.5px] w-6 bg-ink transition-transform duration-[var(--base)] ease-snap",
-                  open && "translate-y-[5.25px] rotate-45",
+                  "absolute left-0 top-0 h-[2px] w-6 bg-ink transition-transform duration-[var(--base)] ease-snap",
+                  open && "translate-y-[5px] rotate-45",
                 )}
               />
               <span
                 className={cn(
-                  "absolute bottom-0 left-0 h-[1.5px] w-6 bg-ink transition-transform duration-[var(--base)] ease-snap",
-                  open && "-translate-y-[5.25px] -rotate-45",
+                  "absolute bottom-0 left-0 h-[2px] w-6 bg-ink transition-transform duration-[var(--base)] ease-snap",
+                  open && "-translate-y-[5px] -rotate-45",
                 )}
               />
             </span>
@@ -124,7 +114,7 @@ export function Header() {
         id={panelId}
         ref={panelRef}
         hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-[var(--header)] z-40 overflow-y-auto bg-bg md:hidden"
+        className="survey-grid fixed inset-x-0 bottom-0 top-[var(--header)] z-40 overflow-y-auto bg-bg md:hidden"
       >
         <nav aria-label="Mobile" className="frame flex min-h-full flex-col pb-8 pt-4">
           {LINKS.map((l, i) => (

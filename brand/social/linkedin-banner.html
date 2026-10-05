@@ -4,23 +4,30 @@
 <meta charset="utf-8">
 <link rel="stylesheet" href="../shared/brand.css">
 <script src="../shared/marks.js"></script>
+<script src="../shared/summit.js"></script>
 <script src="../shared/brand.js" defer></script>
 <title>SprintZero · LinkedIn banner</title>
 <style>
-  /* The profile photo covers the left: copy starts at x=560. */
-  .artboard { padding: 44px 64px 34px 560px; display: flex; flex-direction: column; justify-content: space-between; }
-  .screen { position: absolute; left: 0; top: 0; bottom: 0; width: 560px; z-index: -1; opacity: .7; -webkit-mask-image: linear-gradient(to right, #000 30%, transparent); mask-image: linear-gradient(to right, #000 30%, transparent); }
-  h1 { font-size: 60px; }
-  [data-dots] { --dh: 9px; margin-bottom: 10px; }
-  .row { display: flex; justify-content: space-between; font-size: 13px; }
+  /* The profile photo covers the left: the cartouche starts at x=560. */
+  .artboard { --gx: -12px; --gy: -10px; }
+  .card { position: absolute; z-index: 3; left: 560px; top: 28px; bottom: 28px; width: 470px; padding: 18px 30px 18px; display: flex; flex-direction: column; justify-content: space-between; }
+  .card .stamp { font-size: 12px; }
+  h1 { font-size: 70px; }
+  .url { position: absolute; z-index: 3; right: 30px; top: 20px; font-size: 12px; background: var(--bg); padding: 3px 8px; }
+  .neatline { --nl: 10px; }
+  .card .ruler-labels { margin-top: 6px; }
 </style>
 </head>
 <body>
 <div class="artboard" data-w="1584" data-h="396">
-  <div class="ht-pink screen"></div>
-  <p class="stamp dot" style="font-size:13px">SprintZero Studios · 72-hour MVP studio</p>
-  <h1 class="display"><span data-text><span class="line">Clock starts Friday.</span><span class="line">Live by Monday.</span></span></h1>
-  <div><div data-dots></div><div class="row"><span class="stamp">Fixed scope · from $1,500</span><span class="stamp">sprint0.trymurmur.studio</span></div></div>
+  <div data-summit data-scale="1.3" data-focus="summit" data-at="0.86 0.28" data-camps="t60,t72" data-label="20"></div>
+  <div class="neatline"></div>
+  <div class="card cartouche">
+    <p class="stamp lead ink">SprintZero Studios · 72-hour MVP studio</p>
+    <h1 class="display" data-fit="48"><span data-text><span class="line">Base camp Friday.</span><span class="line route">Summit Monday.</span></span></h1>
+    <div><div data-ruler style="--rh:14px"></div><div class="ruler-labels"><span class="stamp">T+00</span><span class="stamp">T+24</span><span class="stamp">T+48</span><span class="stamp">T+72</span></div></div>
+  </div>
+  <p class="stamp ink url">Fixed scope · from $1,500 · sprint0.trymurmur.studio</p>
 </div>
 </body>
 </html>

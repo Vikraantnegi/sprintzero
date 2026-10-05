@@ -7,9 +7,11 @@ import { cn } from "@/lib/cn";
 const TICKS = 72;
 
 /**
- * Desktop only (1400px+): the page as 72 halftone dots, one per hour of the
- * sprint. They ink in pink as you scroll; the current section's name sits at
- * the foot. Fixed position and colour changes only, so it never moves the layout.
+ * Desktop only (1400px+): an altimeter along the left edge, one tick per hour
+ * of the sprint (long at every 6th, longest at 0, 24, 48 and 72). The ticks
+ * ink in route red as you scroll, with a triangle at the current height; the
+ * current section's name sits at the foot. Fixed position and colour changes
+ * only, so it never moves the layout.
  */
 export function Rail() {
   const pathname = usePathname();
@@ -48,19 +50,21 @@ export function Rail() {
       aria-hidden
       className="pointer-events-none fixed bottom-6 left-0 top-[calc(var(--header)+24px)] z-30 hidden w-[var(--rail)] flex-col items-center min-[1400px]:flex"
     >
-      <div className="flex flex-1 flex-col items-center justify-between">
+      <div className="flex flex-1 flex-col-reverse items-start justify-between pl-3">
         {Array.from({ length: TICKS + 1 }, (_, i) => {
-          // Halftone ramp: dots grow with the hour, and ink in pink as you read.
-          const size = 2 + (i / TICKS) * 4;
+          const major = i % 24 === 0;
+          const mid = i % 6 === 0;
           return (
-            <span
-              key={i}
-              className={cn(
-                "block rounded-full transition-colors duration-[var(--fast)]",
-                i === 0 ? "bg-green" : i <= lit ? "bg-pink" : "bg-rule-strong",
-              )}
-              style={{ width: size, height: size }}
-            />
+            <span key={i} className="relative flex items-center">
+              <span
+                className={cn(
+                  "block h-[2px] transition-colors duration-[var(--fast)]",
+                  major ? "w-6" : mid ? "w-4" : "w-2",
+                  i <= lit ? "bg-route" : "bg-rule-strong",
+                )}
+              />
+              {i === lit ? <span className="tri absolute left-[calc(100%+4px)] top-1/2 -translate-y-1/2 rotate-90" /> : null}
+            </span>
           );
         })}
       </div>

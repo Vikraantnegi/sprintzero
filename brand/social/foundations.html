@@ -5,72 +5,88 @@
 <title>SprintZero · brand foundations</title>
 <link rel="stylesheet" href="../shared/brand.css">
 <script src="../shared/marks.js"></script>
+<script src="../shared/summit.js"></script>
 <script src="../shared/brand.js" defer></script>
 <style>
-  .artboard { height: auto; min-height: var(--h); padding: 72px 80px 96px; }
+  .artboard { height: auto; min-height: var(--h); padding: 64px 80px 96px; }
   section { border-top: 2px solid var(--ink); padding-top: 22px; margin-top: 72px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; }
-  section > h2 { font-family: var(--family-mono); font-size: 13px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); display: flex; gap: 10px; align-items: baseline; }
-  section > h2::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--pink); flex: none; }
-  .lead { font-size: 21px; max-width: 62ch; }
+  section > h2 { font-family: var(--family-mono); font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); display: flex; gap: 12px; align-items: baseline; }
+  section > h2::before { content: ""; width: 13px; height: 11px; background: var(--route); clip-path: polygon(50% 0, 100% 100%, 0 100%); flex: none; }
+  .lead { font-size: 21px; max-width: 64ch; }
   .head { display: flex; justify-content: space-between; align-items: center; }
   .head [data-wordmark] { font-size: 34px; }
-  .title { font-size: 168px; margin-top: 64px; }
+  .title { font-size: 190px; margin-top: 56px; }
   .grid { display: grid; gap: 24px; }
-  .g2 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); }
-  .tile { border: 2px solid var(--ink); border-radius: var(--radius-print); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
-  .cap, .spec { font-family: var(--family-mono); font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); }
-  .mark-xl { height: 300px; } .mark-m { height: 120px; } .mark-s { height: 40px; } .mark-xs { height: 16px; }
-  .tile-m, .tile-s, .tile-xs { flex: none; } .tile-m { width: 132px; height: 132px; border-radius: 22px; overflow: hidden; } .tile-s { width: 32px; height: 32px; border-radius: 6px; overflow: hidden; } .tile-xs { width: 16px; height: 16px; border-radius: 3px; overflow: hidden; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .tile { background: var(--surface); border: 2px solid var(--ink); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .cap { font-family: var(--family-mono); font-size: 12px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); line-height: 1.4; }
+  .spec { font-family: var(--family-mono); font-size: 12px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); line-height: 1.4; }
+  .mark-xl { height: 300px; }
+  .tile-m, .tile-s, .tile-xs { flex: none; overflow: hidden; }
+  .tile-m { width: 132px; height: 132px; }
+  .tile-s { width: 32px; height: 32px; }
+  .tile-xs { width: 16px; height: 16px; }
   .tile-m [data-mark], .tile-s [data-mark], .tile-xs [data-mark] { display: block; width: 100%; height: 100%; }
-  .on-band { background: var(--pink); color: #19171a; --ink-3: rgba(25, 23, 26, 0.72); padding: 18px 20px; border-radius: 4px; }
-  .ed { padding: 24px; background: var(--bg); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--radius-print); }
+  .on-band { padding: 18px 20px; }
+  .ed { padding: 24px; background: var(--bg); color: var(--ink); border: 2px solid var(--ink); }
   .ed + .ed { margin-top: 20px; }
-  .sw-row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; }
-  .sw { height: 84px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--rule); }
-  .sw-row p { font-family: var(--family-mono); font-size: 11px; margin-top: 8px; color: var(--ink-2); line-height: 1.5; }
-  .ed .spec { margin-bottom: 14px; }
-  .over { position: relative; height: 84px; }
-  .over i { position: absolute; width: 64%; height: 64%; border-radius: 50%; }
-  .over i.g { left: 4%; top: 4%; background: var(--green); }
-  .over i.p { right: 4%; bottom: 4%; background: var(--pink); mix-blend-mode: var(--blend); }
+  .ed .spec { margin-bottom: 14px; color: var(--ink-2); }
+  .sw-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px 12px; }
+  .sw { height: 64px; border: 1px solid var(--rule-strong); }
+  .sw-row p { font-family: var(--family-mono); font-size: 12px; margin-top: 8px; color: var(--ink-2); line-height: 1.45; letter-spacing: 0.02em; }
+  .sw-row p b { display: block; font-weight: 500; color: var(--ink); text-transform: uppercase; letter-spacing: 0.1em; }
   ul.rules { list-style: none; display: grid; gap: 10px; font-size: 17px; }
   ul.rules li { display: flex; gap: 12px; color: var(--ink-2); line-height: 1.45; }
-  ul.rules li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-top: .5em; flex: none; }
-  ul.rules.no li::before { background: var(--pink); }
-  .ht { height: 120px; border-radius: 4px; }
-  .ramp [data-dots] { --dh: 16px; }
-  .ramp-labels { display: flex; justify-content: space-between; margin-top: 12px; }
-  .sheet { border: 2px solid var(--ink); border-radius: var(--radius-print); background: var(--bg); position: relative; }
-  .sheet::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--tint-pink); transform: translate(8px, 8px); z-index: -1; }
-  .sheet-head { display: flex; justify-content: space-between; border-bottom: 2px solid var(--ink); padding: 12px 18px; }
-  .sheet .inner { padding: 22px 18px; }
+  ul.rules li::before { content: ""; width: 8px; height: 8px; background: var(--cont); margin-top: 0.5em; flex: none; }
+  ul.rules.no li::before { background: var(--route); }
+  .sheet-map { position: relative; height: 420px; border: 2px solid var(--ink); background-color: var(--bg); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: var(--grid-size) var(--grid-size); overflow: hidden; }
+  .sheet-map .tab { position: absolute; z-index: 3; left: 14px; top: 14px; font-size: 12px; }
+  .cartouche-demo { padding: 28px 30px; }
+  .ramp-labels { display: flex; justify-content: space-between; margin-top: 10px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--ink); border-radius: var(--radius-print); padding: 8px 12px; font-weight: 700; font-size: 14px; font-stretch: 105%; }
-  .chip.on { background: var(--pink); color: var(--on-ink); }
-  .chip small { font-family: var(--family-mono); font-weight: 500; font-size: 11px; opacity: .8; }
-  .zine { background: var(--tint-pink); border: 2px solid var(--ink); padding: 14px 14px 18px; transform: rotate(-1.2deg); position: relative; }
-  .zine .riso { height: 170px; border: 2px solid var(--ink); background: var(--tint-pink); overflow: hidden; }
-  .zine .riso img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; filter: grayscale(1) contrast(1.2) brightness(1.02); mix-blend-mode: var(--blend); }
-  .zine h3 { font-size: 30px; margin-top: 12px; }
-  .zine .rubber { margin-top: 12px; font-size: 12px; }
+  .chip { display: inline-flex; align-items: center; gap: 10px; border: 2px solid var(--ink); padding: 8px 12px; font-family: var(--family-display); font-weight: 700; font-size: 17px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .chip.on { background: var(--route); border-color: var(--route); color: var(--on-route); }
+  .chip small { font-family: var(--family-mono); font-weight: 400; font-size: 12px; letter-spacing: 0.1em; }
+  .fig { position: relative; }
+  .fig .plate { height: 200px; }
+  .fig .plate img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .fig .tab { position: absolute; left: 10px; top: 10px; font-size: 12px; z-index: 2; }
+  .sheet-head { display: flex; justify-content: space-between; border-bottom: 2px solid var(--ink); padding: 12px 18px; }
+  .order .inner { padding: 22px 18px; }
 </style>
 </head>
 <body>
 <div class="artboard" data-w="1440" data-h="1000">
   <div class="head">
     <span data-wordmark></span>
-    <p class="stamp" style="font-size:13px">Brand foundations · v2.1 · September 2026</p>
+    <p class="stamp ink" style="font-size:13px">Brand foundations · v3.0 · October 2026</p>
   </div>
-  <h1 class="display title"><span>Riso Press.</span></h1>
-  <p class="body lead" style="margin-top:32px">A small print shop that ships on a deadline. Two spot inks, fluorescent pink and riso green, printed flat on paper: halftone dots, duotone photos, crooked rubber stamps, zine pages. Type prints in one solid ink. Every sprint is an issue: printed Friday, in your hands Monday.</p>
+  <h1 class="display title"><span>Summit <span class="route">Window.</span></span></h1>
+  <p class="body lead" style="margin-top:32px">The 72 hours drawn as a mountain. A survey sheet with 72 contour lines, one per hour, and a route from base camp on Friday to the summit on Monday. Exact, calm, cartographic: paper, ink, brown contours and one red route. Every sprint is a climb with four camps (T+0, T+24, T+60, T+72) and a handover at the top.</p>
+
+  <section>
+    <h2>The map</h2>
+    <div>
+      <div class="sheet-map">
+        <div data-summit data-scale="0.8" data-focus="summit" data-at="0.62 0.13" data-camps="base:below:nosub,t24,t60,t72" data-sub="1" data-label="20" data-idx="1"></div>
+        <span class="tab stamp ink">Sheet 1 of 1 · The summit window</span>
+      </div>
+      <ul class="rules" style="margin-top:24px">
+        <li>72 contour lines, one per hour of the sprint. Every 6th is a little heavier and every 24th (24, 48, 72) is an index contour in the darker brown.</li>
+        <li>One red route climbs from base camp to the summit through four camps: T+0 clock starts, T+24 foundations done, T+60 build done, T+72 handover. The summit is a filled marker.</li>
+        <li>The survey grid is a 120px square behind everything. Sheets carry a neatline, a north arrow, the coordinates of Chandigarh and a scale bar: 1 contour = 1 hour.</li>
+      </ul>
+    </div>
+  </section>
 
   <section>
     <h2>The mark</h2>
     <div class="grid g3">
-      <div class="tile" style="grid-row: span 2; align-items:center; justify-content:center"><span class="mark-xl" data-mark="zero"></span><p class="cap">The slashed zero · pink on paper</p></div>
-      <div class="tile"><div style="display:flex; align-items:flex-end; gap:18px"><span class="tile-m"><span data-mark="tile"></span></span><span class="tile-s"><span data-mark="tile"></span></span><span class="tile-xs"><span data-mark="tile"></span></span></div><p class="cap">Tile · avatars, app icons, favicon · 132, 32, 16px</p></div>
-      <div class="tile" style="gap:16px"><span data-wordmark style="font-size:22px"></span><span class="on-band band"><span data-wordmark style="font-size:22px"></span></span><p class="cap">Lockup · on paper and on the pink band</p></div>
-      <div class="tile" style="grid-column: span 2"><ul class="rules"><li>The zero from code fonts: a stadium with a slash through it, so it can't be read as the letter O. SprintZero, spelled the way developers write it.</li><li>One solid ink: pink on paper, pink on the riso-black tile, riso black on the pink band. Clear space: half the zero's width.</li><li>Never outline, rotate, double or offset it, and never put it in a circle.</li></ul></div>
+      <div class="tile" style="grid-row: span 2; align-items:center; justify-content:center"><span class="mark-xl" data-mark="zero"></span><p class="cap">The slashed zero · route red on paper</p></div>
+      <div class="tile"><div style="display:flex; align-items:flex-end; gap:18px"><span class="tile-m"><span data-mark="tile"></span></span><span class="tile-s"><span data-mark="tile"></span></span><span class="tile-xs"><span data-mark="tile"></span></span></div><p class="cap">Tile · avatars, app icons, favicon · 132, 32, 16px · square</p></div>
+      <div class="tile" style="gap:16px"><span data-wordmark style="font-size:26px"></span><span class="on-band band"><span data-wordmark style="font-size:26px"></span></span><p class="cap">Lockup · on paper and on the route-red band</p></div>
+      <div class="tile" style="grid-column: span 2"><ul class="rules"><li>The zero from code fonts: a stadium with a slash through it, so it can't be read as the letter O. SprintZero, spelled the way developers write it.</li><li>One solid ink: route red on paper, route red on the survey-ink tile (#1B1A17), survey ink on a route-red band. Clear space: half the zero's width on every side.</li><li>Lockup: the zero, then SPRINTZERO in Barlow Condensed 800 tracked +0.14em, then STUDIOS in IBM Plex Mono. The zero is 1.15× the cap height.</li><li>Never recolour it outside those inks, outline, rotate, skew, double or offset it, or put it in a circle.</li></ul></div>
     </div>
   </section>
 
@@ -78,59 +94,52 @@
     <h2>Colour</h2>
     <div>
       <div class="ed" data-theme="light">
-        <p class="spec">Day print · white paper · inks multiply · the primary edition</p>
-        <div class="sw-row">
-          <div><div class="sw" style="background:var(--bg)"></div><p>paper<br><span data-hex="--bg"></span></p></div>
-          <div><div class="sw" style="background:var(--ink)"></div><p>ink<br><span data-hex="--ink"></span></p></div>
-          <div><div class="sw" style="background:var(--pink)"></div><p>pink<br><span data-hex="--pink"></span></p></div>
-          <div><div class="sw" style="background:var(--green)"></div><p>green<br><span data-hex="--green"></span></p></div>
-          <div><div class="over"><i class="g"></i><i class="p"></i></div><p>overprint<br><span data-hex="--overprint"></span></p></div>
-          <div><div class="sw" style="background:var(--tint-pink)"></div><p>tint-pink<br><span data-hex="--tint-pink"></span></p></div>
-          <div><div class="sw" style="background:var(--tint-green)"></div><p>tint-green<br><span data-hex="--tint-green"></span></p></div>
-          <div><div class="sw" style="background:var(--pink-text)"></div><p>pink-text · 5.7:1<br><span data-hex="--pink-text"></span></p></div>
-        </div>
+        <p class="spec">Survey · warm survey paper, ink, brown contours, a vermilion route · the primary edition</p>
+        <div class="sw-row" data-swatches="light"></div>
       </div>
       <div class="ed" data-theme="dark">
-        <p class="spec">Night print · charcoal paper · inks screen, so overlaps go light</p>
-        <div class="sw-row">
-          <div><div class="sw" style="background:var(--bg)"></div><p>paper<br><span data-hex="--bg"></span></p></div>
-          <div><div class="sw" style="background:var(--ink)"></div><p>ink<br><span data-hex="--ink"></span></p></div>
-          <div><div class="sw" style="background:var(--pink)"></div><p>pink<br><span data-hex="--pink"></span></p></div>
-          <div><div class="sw" style="background:var(--green)"></div><p>green<br><span data-hex="--green"></span></p></div>
-          <div><div class="over"><i class="g"></i><i class="p"></i></div><p>overprint<br><span data-hex="--overprint"></span></p></div>
-          <div><div class="sw" style="background:var(--tint-pink)"></div><p>tint-pink<br><span data-hex="--tint-pink"></span></p></div>
-          <div><div class="sw" style="background:var(--tint-green)"></div><p>tint-green<br><span data-hex="--tint-green"></span></p></div>
-          <div><div class="sw" style="background:var(--pink-text)"></div><p>pink-text<br><span data-hex="--pink-text"></span></p></div>
-        </div>
+        <p class="spec">Night · the same sheet at night: deep teal-black, chalk ink, pale-teal contours, a coral route</p>
+        <div class="sw-row" data-swatches="dark"></div>
       </div>
-      <ul class="rules" style="margin-top:24px"><li>Pink is the action: the CTA, the mark, the playhead. Green is structure: the plate under buttons, bars, highlights. Headlines print in ink.</li><li>Pink and green never set small text; use their -text variants. One full pink band per page, at most.</li></ul>
+      <ul class="rules" style="margin-top:24px"><li>Red is the route and the action: the CTA, markers, the climber's trail, the mark. Brown is the land: contours and map rules. Headlines print in ink.</li><li>Route red is for fills and display type of 24px and up (3.9:1 on the paper). Small red text uses route-text (5.7:1). Contour brown is for lines, never text. Labels use ink-3 or darker and never go below 12px.</li></ul>
     </div>
   </section>
 
   <section>
     <h2>Type</h2>
     <div class="grid" style="gap:28px">
-      <div><p class="display" style="font-size:96px"><span>Clock starts Friday.</span></p><p class="spec" style="margin-top:14px">Anybody · width 120 · weight 900 · tracking −0.045em · headlines, one solid ink</p></div>
+      <div><p class="display" style="font-size:112px"><span>Base camp Friday.</span></p><p class="spec" style="margin-top:14px">Barlow Condensed · 800 · caps · tracking −0.005em · leading 0.9 · headlines, numerals, card titles, buttons, map labels</p></div>
       <div class="grid g2" style="align-items:end">
-        <div><p class="numeral" style="font-size:132px"><span>72h $1,500</span></p><p class="spec" style="margin-top:14px">Anybody · width 62 · weight 900 · tabular · numerals</p></div>
-        <div><p class="body" style="font-size:20px;color:var(--ink)">One operator builds it, deploys it, and hands you the code, the infrastructure and the keys.</p><p class="spec" style="margin-top:14px">Anybody · width 100 · weight 400 · body</p></div>
+        <div><p class="numeral" style="font-size:96px;white-space:nowrap"><span>72H $1,500</span></p><p class="spec" style="margin-top:14px">Barlow Condensed · 800 · tabular · numerals</p></div>
+        <div><p class="body" style="font-size:20px;color:var(--ink)">One operator builds it, deploys it, and hands you the code, the infrastructure and the keys.</p><p class="spec" style="margin-top:14px">Barlow · 400 · sentence case · reading text</p></div>
       </div>
-      <div><p class="stamp" style="font-size:15px;color:var(--ink)">T+24–60H · Build · 50% on delivery</p><p class="spec" style="margin-top:12px">DM Mono · weight 500 · +0.04em · uppercase · stamps and timestamps only</p></div>
+      <div><p class="stamp ink" style="font-size:15px">T+24–60H · Build · 50% on delivery</p><p class="spec" style="margin-top:12px">IBM Plex Mono · 400–500 · +0.1em · uppercase · sheet labels, coordinates, hours, stamps · 12px minimum</p></div>
     </div>
   </section>
 
   <section>
-    <h2>Print</h2>
+    <h2>Sheet</h2>
     <div class="grid g3" style="align-items:start">
-      <div class="grid" style="gap:12px"><div class="ht ht-pink"></div><div class="ht ht-green" style="height:60px"></div><p class="cap">Halftone screens · real dots, never a gradient wash</p></div>
-      <div class="grid" style="gap:18px; align-content:start; justify-items:start"><span class="rubber" style="font-size:22px">MVP in 2 days</span><span class="rubber" style="font-size:16px;transform:rotate(4deg)">Real capture</span><p class="cap">Rubber stamps · mono, boxed, a little crooked · they land with a thud</p></div>
-      <div class="zine"><div class="riso"><img src="../../public/work/sukhna-lake-3d/promenade.jpg" alt=""></div><h3 class="display" style="font-stretch:115%"><span>Sukhna Lake 3D</span></h3><span class="rubber">MVP in 1 day</span></div>
+      <div class="grid" style="gap:14px">
+        <div class="cartouche cartouche-demo"><p class="stamp lead ink" style="font-size:13px">Cartouche</p><p class="h3" style="font-size:26px;margin-top:12px">Cards are bordered sheets with a double rule</p></div>
+        <p class="cap">Cartouche · 2px ink border, a hairline inside it, square corners</p>
+      </div>
+      <div class="grid" style="gap:14px">
+        <div class="fig"><div class="plate"><img src="../../public/work/sukhna-lake-3d/promenade.jpg" alt=""></div><span class="tab stamp ink">Plate 03 · 1 day</span></div>
+        <p class="cap">Plate · a real capture framed like a figure, with its label tab</p>
+      </div>
+      <div class="grid" style="gap:18px; align-content:start">
+        <div style="display:flex; gap:18px; align-items:center"><span class="tri" style="font-size:30px"></span><span class="stamp ink" style="font-size:13px">Route triangle · benchmark</span></div>
+        <div data-scalebar style="--sb:140px; align-items:flex-start"></div>
+        <div data-compass style="align-items:flex-start"></div>
+        <p class="cap">Survey marks · every label in mono caps</p>
+      </div>
     </div>
     <div></div>
-    <div class="ramp">
-      <div data-dots></div>
-      <div class="ramp-labels"><span class="stamp" style="color:var(--pink-text)">T+00 · clock starts</span><span class="stamp">T+24</span><span class="stamp">T+48</span><span class="stamp">T+72 · handover</span></div>
-      <ul class="rules" style="margin-top:24px"><li>The 72-hour ruler is a halftone ramp: one dot per hour, day boundaries in pink. It shows real sprint stages, never a fake countdown.</li><li>Captures print as duotones: a grayscale proof multiplied into a tint. The full-colour print fades in on hover.</li></ul>
+    <div>
+      <div data-ruler style="--rh:22px"></div>
+      <div class="ramp-labels"><span class="stamp" style="color:var(--route-text)">T+00 · clock starts</span><span class="stamp">T+24</span><span class="stamp">T+48</span><span class="stamp">T+72 · handover</span></div>
+      <ul class="rules" style="margin-top:24px"><li>The 72-hour ruler has a tick per hour, taller every 6, and a red tick on each day boundary. It shows real sprint stages, never a fake countdown.</li><li>Captures are shown as they are, in full colour, in a plate. No duotone, no filters.</li></ul>
     </div>
   </section>
 
@@ -138,12 +147,12 @@
     <h2>Components</h2>
     <div class="grid g2" style="align-items:start">
       <div class="grid" style="gap:22px; justify-items:start">
-        <span class="cta" style="font-size:17px"><span class="face">Book a 30-minute call <span data-arrow></span></span></span>
-        <span class="cta line" style="font-size:17px"><span class="face">Book a 30-minute call <span data-arrow></span></span></span>
+        <span class="cta" style="font-size:22px">Book a 30-minute call <span data-arrow></span></span>
+        <span class="cta line" style="font-size:22px">Book a 30-minute call <span data-arrow></span></span>
         <div class="chips"><span class="chip on">SaaS web app <small>30H</small></span><span class="chip">AI tool <small>30H</small></span><span class="chip">Payments <small>8H</small></span></div>
-        <p class="spec">One CTA label everywhere. 6px corners, never a pill. The face sits on a green plate and presses into it on hover.</p>
+        <p class="spec">One CTA label everywhere. Square corners, never a pill, no shadow. Route red is the action.</p>
       </div>
-      <div class="sheet">
+      <div class="cartouche order" style="padding:0">
         <div class="sheet-head"><span class="spec" style="color:var(--ink)">Order slip · draft</span><span class="spec">Fixed in writing before you pay</span></div>
         <div class="inner"><p class="numeral" style="font-size:72px"><span>$1,500–2,000</span></p><ul class="rules" style="margin-top:18px;font-size:15px"><li>The MVP, built and deployed to production</li><li>The repo, infrastructure and keys, transferred to you</li></ul></div>
       </div>
@@ -152,16 +161,36 @@
 
   <section>
     <h2>Motion</h2>
-    <ul class="rules"><li>Print, not flow. Stamps land with a small thud; pages lift and straighten; numbers drop into their cells.</li><li>Only transform and opacity animate, so the layout never shifts. The hero paints on the first frame.</li><li>prefers-reduced-motion: everything lands in its final state at once.</li></ul>
+    <ul class="rules"><li>Survey, not flow: lines draw, markers appear, the climber moves with the scroll. Contours draw in level by level; the route and its camps follow.</li><li>Only transform, opacity and stroke-dashoffset animate, so the layout never shifts. The hero is the only pinned, scrubbed piece.</li><li>prefers-reduced-motion: everything lands in its final state at once.</li></ul>
   </section>
 
   <section>
     <h2>Voice</h2>
     <div class="grid g2">
-      <ul class="rules"><li>Plain and specific: hours, prices, what's handed over.</li><li>Every number is real: build times, capacity (two to four sprints a month), the price range.</li><li>First person is the operator, Asuma. Never a pretend team.</li></ul>
-      <ul class="rules no"><li>No em dashes. No "unlock", "elevate", "seamless", "leverage".</li><li>No invented testimonials, logos, metrics or scarcity.</li><li>Never: gradients, glows, glass, blobs, pill buttons, doubled or misregistered type, film grain, blue, emoji, stock icons.</li></ul>
+      <ul class="rules"><li>Plain and specific: hours, prices, what's handed over. The map can lend its words: sheet, contour, camp, route, summit, ascent, benchmark.</li><li>Every number is real: build times, capacity (two to four sprints a month), the price range.</li><li>First person is the operator, Asuma. Never a pretend team.</li></ul>
+      <ul class="rules no"><li>No em dashes. No "unlock", "elevate", "seamless", "leverage".</li><li>No invented testimonials, logos, metrics or scarcity.</li><li>Never: gradients, glows, glass, blobs, pill buttons, drop shadows, film grain, blue, purple, emoji, stock icons, doubled or misregistered type.</li></ul>
     </div>
   </section>
 </div>
+<script>
+  /* Swatches for both editions. Hex values are read from the tokens at render time (brand.js [data-hex]); the contrast ratios are on the edition's paper. */
+  (function () {
+    var edition = {
+      light: [
+        ["bg", "Survey paper"], ["bg-2", "Sunken paper"], ["surface", "Surface"], ["tint", "Tint"], ["ink", "Ink 14.2:1"], ["ink-2", "Ink 2 7.7:1"],
+        ["ink-3", "Ink 3 5.2:1"], ["route", "Route 3.9:1"], ["route-text", "Route text 5.7:1"], ["cont", "Contour"], ["idx", "Index 8.8:1"], ["on-route", "On route 4.8:1"],
+      ],
+      dark: [
+        ["bg", "Night paper"], ["bg-2", "Sunken paper"], ["surface", "Surface"], ["tint", "Tint"], ["ink", "Ink 15.9:1"], ["ink-2", "Ink 2 9.4:1"],
+        ["ink-3", "Ink 3 6.7:1"], ["route", "Route 6.6:1"], ["route-text", "Route text 8.1:1"], ["cont", "Contour 5.4:1"], ["idx", "Index 13.3:1"], ["on-route", "On route 6.6:1"],
+      ],
+    };
+    document.querySelectorAll("[data-swatches]").forEach(function (el) {
+      el.innerHTML = edition[el.dataset.swatches].map(function (s) {
+        return '<div><div class="sw" style="background:var(--' + s[0] + ')"></div><p><b>' + s[1] + '</b><span data-hex="--' + s[0] + '"></span></p></div>';
+      }).join("");
+    });
+  })();
+</script>
 </body>
 </html>

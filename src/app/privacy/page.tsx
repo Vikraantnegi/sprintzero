@@ -4,9 +4,9 @@
  * src/components/book/* (Cal.com), src/components/work/Trailer.tsx (YouTube). Update both together.
  */
 import type { Metadata } from "next";
-import { underline } from "@/components/site/Links";
 import { PageHead } from "@/components/site/PageHead";
 import { CONTACT_EMAIL, OPERATOR_LEGAL_NAME, OPERATOR_LOCATION, SITE_NAME } from "@/lib/site";
+import { underline } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -24,17 +24,20 @@ const Mail = () => (
 
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="flex flex-col gap-4 border-t-2 border-ink pt-6">
-      <h2 className="t-h3 text-ink">{title}</h2>
-      <div className="t-body flex flex-col gap-4 text-ink-2">{children}</div>
+    <section className="flex flex-col gap-4 border-t-2 border-ink pt-5">
+      <h2 className="t-h3 flex items-center gap-3 text-ink">
+        <span className="tri" aria-hidden />
+        {title}
+      </h2>
+      <div className="t-body flex flex-col gap-4 text-ink-2 [&>p]:max-w-[66ch]">{children}</div>
     </section>
   );
 }
 
 function Item({ term, children }: { term: string; children: React.ReactNode }) {
   return (
-    <li className="grid gap-1 border-b border-rule py-3 sm:grid-cols-[9rem_1fr] sm:gap-6">
-      <span className="t-stamp-s pt-1 text-ink-3">{term}</span>
+    <li className="grid gap-1 border-b border-rule py-4 sm:grid-cols-[9rem_1fr] sm:gap-6">
+      <span className="t-stamp-s pt-1.5 text-ink-3">{term}</span>
       <span>{children}</span>
     </li>
   );
@@ -46,7 +49,7 @@ export default function PrivacyPage() {
       <div className="mx-auto max-w-3xl">
         <PageHead stamp="Legal" title="Privacy Policy" />
         <p className="t-stamp-s mt-4 text-ink-3">Last updated · {LAST_UPDATED}</p>
-        <p className="t-body-l mt-8 text-ink-2">
+        <p className="t-body-l mt-8 max-w-[62ch] text-ink-2">
           This page explains what personal data {SITE_NAME} collects when you use this website, why, who processes it, and how
           to reach us. It describes what the site actually does, in plain language. It is not a certification of any particular
           compliance regime.

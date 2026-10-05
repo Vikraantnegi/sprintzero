@@ -1,81 +1,120 @@
-"use client";
-
-import Link from "next/link";
-import { RisoImage } from "@/components/brand/RisoImage";
+import { CaptureImage } from "@/components/brand/CaptureImage";
+import { Cta } from "@/components/site/Cta";
+import { WorkLink } from "@/components/site/Links";
 import { Section } from "@/components/site/Section";
-import { track } from "@/lib/analytics";
+import { BuildLink } from "@/components/work/BuildLink";
+import { parseDays, Skyline } from "@/components/work/Skyline";
+import { STATUS } from "@/components/work/status";
 import { cn } from "@/lib/cn";
 import { work } from "@/lib/content";
 import { buildHref, builds, workImage, type Build } from "@/lib/work";
 
-/** Each issue sits a little crooked on the wall; hover straightens it. */
-const TILT = [-1.4, 0.9, -0.7, 1.2, -1];
+const num = (i: number) => String(i + 1).padStart(2, "0");
 
-function Issue({ b, i }: { b: Build; i: number }) {
+/**
+ * One build as a card on the sheet: a framed capture, its name and kind, the
+ * time its first working version took and where it stands. The whole card
+ * opens the case (or, for a build without one, the live product); the
+ * build's other links sit above that and stay their own links.
+ */
+function Ascent({ b, i }: { b: Build; i: number }) {
   const href = buildHref(b) ?? "#";
   const external = !b.case;
   const cover = workImage(b.id, b.cover);
-  const ink = i % 2 === 0 ? "pink" : "green";
-  const inner = (
-    <>
-      <div className="flex items-baseline justify-between gap-3 px-5 pt-4">
-        <p className="t-stamp text-ink">No. {String(i + 1).padStart(2, "0")}</p>
-        <p className="t-stamp-s text-ink-2">{b.kind}</p>
+  const live = b.status === "live";
+  const label = b.case ? "Open the case" : `Open ${b.links[0]?.label ?? b.name}`;
+  const more = b.case ? b.links : b.links.slice(1);
+
+  return (
+    <article className="cartouche group/card relative flex h-full flex-col p-[22px] transition-colors duration-[var(--fast)] hover:border-route-text has-[a:focus-visible]:border-route-text">
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="t-stamp text-ink">Nº {num(i)}</p>
+        <p className="t-stamp-s text-right text-ink-3">{b.kind}</p>
       </div>
-      <div className="mx-5 mt-3 border-2 border-ink">
-        <RisoImage
-          image={cover}
-          alt={`${b.name}${b.cover.startsWith("foundation") ? ", from its Murmur foundation run" : ""}`}
-          sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 92vw"
-          ink={ink}
-          className="aspect-[4/3]"
-        />
+
+      <CaptureImage
+        image={cover}
+        alt={`${b.name}${b.cover.startsWith("foundation") ? ", from its Murmur foundation run" : ""}`}
+        sizes="(min-width: 1024px) 360px, (min-width: 640px) 44vw, 92vw"
+        className="mt-3 aspect-[16/10]"
+        eager={i === 0}
+      />
+
+      <h3 className="t-display-m mt-5 transition-colors duration-[var(--fast)] group-hover/card:text-route-text">{b.name}</h3>
+      <div className="mt-2 flex-1">
+        <p className="t-small max-w-[38ch] text-ink-2">{b.what}</p>
+        {more.length ? (
+          <ul className="t-small mt-2 flex flex-wrap gap-x-5">
+            {more.map((l) => (
+              <li key={l.href} className="relative z-10 flex min-h-11 items-center">
+                <WorkLink build={b.id} href={l.href}>
+                  {l.label}
+                </WorkLink>
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
-      <div className="relative px-5 pb-6 pt-5">
-        <h3 className="t-display-m">
-          {b.name}
-        </h3>
-        <p className="t-small mt-2 max-w-[34ch] text-ink-2">{b.what}</p>
-        <div className="mt-5 flex items-end justify-between">
-          <span
-            className="stamp-land t-stamp inline-block rounded-[var(--radius-print)] border-2 border-pink-text px-2.5 py-1 text-pink-text"
-            style={{ "--stamp-rot": `${i % 2 ? 3 : -4}deg` } as React.CSSProperties}
-          >
-            MVP in {b.time}
-          </span>
-          <span aria-hidden className="text-ink transition-transform duration-[var(--base)] ease-snap group-hover:translate-x-1">
-            <svg viewBox="0 0 16 16" className="size-5">
-              <path d={external ? "M4 12L12 4M6 4h6v6" : "M2 8h11M9 4l4 4-4 4"} fill="none" stroke="currentColor" strokeWidth="2" />
-            </svg>
-          </span>
+
+      <dl className="mt-5 grid grid-cols-2 border-t-2 border-ink">
+        <div className="border-r border-rule py-3 pr-4">
+          <dt className="t-stamp-s text-ink-3">MVP in</dt>
+          <dd className="t-h3 mt-1 text-ink">{b.time}</dd>
         </div>
+        <div className="py-3 pl-4">
+          <dt className="t-stamp-s text-ink-3">Status</dt>
+          <dd className="t-stamp mt-2 flex items-center gap-2 text-ink">
+            <span aria-hidden className={cn("size-2.5 shrink-0", live ? "bg-route" : "border-2 border-ink-3")} />
+            {STATUS[b.status]}
+          </dd>
+        </div>
+      </dl>
+
+      <div className="border-t border-rule">
+        <BuildLink
+          build={b.id}
+          href={href}
+          external={external}
+          className="inline-flex min-h-11 items-center gap-2 font-display text-[1.0625rem] font-[700] uppercase tracking-[0.1em] text-ink transition-colors duration-[var(--fast)] after:absolute after:inset-0 group-hover/card:text-route-text"
+        >
+          <span>
+            {label}
+            <span className="sr-only">: {b.name}</span>
+          </span>
+          <svg viewBox="0 0 16 12" aria-hidden className="h-3 w-4 shrink-0 transition-transform duration-[var(--fast)] ease-snap group-hover/card:translate-x-[3px]" fill="none">
+            <path d={external ? "M3 9L13 3M7 2.5h6V8.5" : "M1 6h13M9.5 1.5L14 6l-4.5 4.5"} stroke="currentColor" strokeWidth="1.8" />
+          </svg>
+        </BuildLink>
       </div>
-    </>
+    </article>
   );
-  const cls = cn(
-    "group block h-full border-2 border-ink transition-transform duration-[var(--slow)] ease-settle [transform:rotate(var(--tilt))] hover:[transform:translateY(-4px)] focus-visible:[transform:none]",
-    ink === "pink" ? "bg-tint-pink" : "bg-tint-green",
-  );
-  const style = { "--tilt": `${TILT[i % TILT.length]}deg` } as React.CSSProperties;
-  return external ? (
-    <a href={href} target="_blank" rel="noopener" className={cls} style={style} onClick={() => track.workLinkClicked(b.id, href)}>
-      {inner}
-    </a>
-  ) : (
-    <Link href={href} className={cls} style={style} onClick={() => track.workLinkClicked(b.id, href)}>
-      {inner}
-    </Link>
+}
+
+/** The sixth place on the sheet is yours. */
+function NextAscent() {
+  return (
+    <div className="flex h-full flex-col justify-center gap-4 border-2 border-dashed border-ink-2 p-[22px] max-sm:py-10">
+      <p className="t-stamp-s text-ink-3">Next ascent</p>
+      <h3 className="t-display-m">Yours</h3>
+      <p className="t-small max-w-[34ch] text-ink-2">Bring a bare idea or a finished plan. One 30-minute call decides it.</p>
+      <div className="mt-2">
+        <Cta location="work" size="sm" variant="solid" />
+      </div>
+    </div>
   );
 }
 
 /**
- * Recent builds as a zine wall: each build is an issue with a riso-duotone
- * cover (full colour on hover), its MVP time as a rubber stamp, and a
- * slight tilt that straightens when you point at it. Transform and opacity only.
+ * Recent builds as a range of peaks, "Past ascents": each build is a peak as
+ * high as its first working version took long (the 72-hour sprint is the
+ * dashed line), then the builds themselves as framed plates. Hover and focus
+ * change colour only. Reveal is opacity and transform; the peaks draw their
+ * outlines once.
  */
 export function Work() {
+  const items = builds.map((b, i) => ({ id: b.id, n: num(i), name: b.name, time: b.time, days: parseDays(b.time) }));
   return (
-    <Section id="work" stamp={work.stamp}>
+    <Section id="work" stamp={work.stamp} sheet="Sheet 04">
       <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
         <h2 data-reveal className="t-display-l lg:col-span-7">
           {work.title}
@@ -85,7 +124,11 @@ export function Work() {
         </p>
       </div>
 
-      <ol className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-12">
+      <div className="mt-12 lg:mt-16">
+        <Skyline items={items} />
+      </div>
+
+      <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-8">
         {builds.map((b, i) => (
           <li
             key={b.id}
@@ -94,9 +137,12 @@ export function Work() {
             style={{ "--reveal-i": i % 3 } as React.CSSProperties}
             className="scroll-mt-[calc(var(--header)+24px)]"
           >
-            <Issue b={b} i={i} />
+            <Ascent b={b} i={i} />
           </li>
         ))}
+        <li data-reveal style={{ "--reveal-i": builds.length % 3 } as React.CSSProperties}>
+          <NextAscent />
+        </li>
       </ol>
     </Section>
   );

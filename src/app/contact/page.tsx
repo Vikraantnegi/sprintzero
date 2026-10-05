@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Cta } from "@/components/site/Cta";
-import { underline } from "@/components/site/Links";
 import { Block, PageHead } from "@/components/site/PageHead";
 import { TickBullet } from "@/components/site/Section";
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
+import { underline } from "@/lib/ui";
 
 const TITLE = "Contact";
 const DESCRIPTION =
@@ -32,11 +32,16 @@ export default function ContactPage() {
         intro="One person runs this studio, and email goes to that person."
       />
 
-      <div className="mt-16 flex flex-col gap-14">
+      <div className="mt-14 flex flex-col gap-14 md:mt-16">
         <Block title="Email">
-          <a href={`mailto:${CONTACT_EMAIL}`} className={`t-display-m break-all text-ink hover:text-pink-text ${underline}`}>
-            {CONTACT_EMAIL}
-          </a>
+          <div data-reveal className="cartouche p-6 sm:p-8">
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className={`t-display-m inline-block break-all !normal-case !tracking-normal text-ink hover:text-route-text ${underline}`}
+            >
+              {CONTACT_EMAIL}
+            </a>
+          </div>
         </Block>
 
         <Block title="Support">
@@ -51,11 +56,13 @@ export default function ContactPage() {
         </Block>
 
         <Block title="Scoping a sprint?">
-          <p className="t-body-l text-ink-2">
-            A 30-minute call is faster than email for that. You&apos;ll leave knowing whether it fits 72 hours and what it costs.
-          </p>
-          <div className="mt-6">
-            <Cta location="contact" size="lg" full />
+          <div data-reveal className="cartouche p-6 sm:p-8">
+            <p className="t-body-l text-ink-2">
+              A 30-minute call is faster than email for that. You&apos;ll leave knowing whether it fits 72 hours and what it costs.
+            </p>
+            <div className="mt-6">
+              <Cta location="contact" size="lg" full />
+            </div>
           </div>
         </Block>
       </div>

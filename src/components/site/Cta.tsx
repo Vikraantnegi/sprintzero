@@ -7,7 +7,7 @@ import { BOOK_PATH, CTA_LABEL } from "@/lib/site";
 
 type CtaProps = {
   location: CtaLocation;
-  /** solid: pink face (the default). line: paper face, ink border. inverse: ink face (on the pink band). */
+  /** solid: route-red fill (the default). line: paper face, ink border. inverse: ink fill (on a route-red band). */
   variant?: "solid" | "line" | "inverse";
   size?: "md" | "lg" | "sm";
   className?: string;
@@ -23,9 +23,9 @@ type CtaProps = {
 };
 
 /**
- * The one CTA, printed: a face on a green plate, out of register. Hover
- * nudges the face toward register, press lands it (transform only). Fixed
- * widths with the label anchored left, so a font swap moves nothing.
+ * The one CTA: a square, flat button in caps. Hover swaps the fill and the
+ * ink (colour only). Fixed widths with the label anchored left, so a font
+ * swap moves nothing.
  */
 export function Cta({
   location,
@@ -38,8 +38,8 @@ export function Cta({
   href = BOOK_PATH,
   onBeforeNavigate,
 }: CtaProps) {
-  const width = { lg: "sm:w-[19.5rem]", md: "sm:w-[17.5rem]", sm: "sm:w-[15.25rem]" }[size];
-  const fixed = { lg: "w-[19.5rem]", md: "w-[17.5rem]", sm: "w-[15.25rem]" }[size];
+  const width = { lg: "sm:w-[20rem]", md: "sm:w-[18.5rem]", sm: "sm:w-[16rem]" }[size];
+  const fixed = { lg: "w-[20rem]", md: "w-[18.5rem]", sm: "w-[16rem]" }[size];
   return (
     <Link
       href={href}
@@ -49,25 +49,25 @@ export function Cta({
       }}
       data-cta={location}
       className={cn(
-        "printed group inline-block select-none rounded-[var(--radius-print)] font-display",
+        "group inline-block select-none font-display",
         fluid ? "w-full" : full ? `w-full ${width}` : `${fixed} max-w-full`,
         className,
       )}
     >
       <span
         className={cn(
-          "face flex items-center justify-between gap-3 whitespace-nowrap font-[800] tracking-[-0.01em] [font-stretch:108%]",
-          size === "lg" && "h-14 px-6 text-[1.0625rem]",
-          size === "md" && "h-12 px-5 text-[0.9375rem]",
-          size === "sm" && "h-10 px-4 text-[0.875rem]",
-          variant === "solid" && "bg-pink text-on-ink",
-          variant === "line" && "border-2 border-ink bg-bg text-ink",
-          variant === "inverse" && "bg-ink text-bg",
+          "flex items-center justify-between gap-3 whitespace-nowrap border-2 font-[700] uppercase tracking-[0.1em] transition-colors duration-[var(--fast)]",
+          size === "lg" && "h-14 px-6 text-[1.125rem]",
+          size === "md" && "h-12 px-5 text-[1.0625rem]",
+          size === "sm" && "h-10 px-4 text-[1rem]",
+          variant === "solid" && "border-route bg-route text-on-route group-hover:bg-bg group-hover:text-route-text",
+          variant === "line" && "border-ink bg-bg text-ink group-hover:bg-ink group-hover:text-bg",
+          variant === "inverse" && "border-ink bg-ink text-bg group-hover:bg-transparent group-hover:text-ink",
         )}
       >
         <span>{label}</span>
-        <svg viewBox="0 0 16 16" aria-hidden className="size-[1.05em] shrink-0 transition-transform duration-[var(--fast)] ease-snap group-hover:translate-x-[3px]">
-          <path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="2.2" />
+        <svg viewBox="0 0 16 12" aria-hidden className="h-3 w-4 shrink-0 transition-transform duration-[var(--fast)] ease-snap group-hover:translate-x-[3px]" fill="none">
+          <path d="M1 6h13M9.5 1.5L14 6l-4.5 4.5" stroke="currentColor" strokeWidth="1.8" />
         </svg>
       </span>
     </Link>
