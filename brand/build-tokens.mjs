@@ -80,7 +80,8 @@ const outputs = [
 let stale = 0;
 for (const [file, content] of outputs) {
   const rel = path.relative(root, file);
-  const current = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
+  // Compare without line endings: a Windows checkout (core.autocrlf) holds these files with CRLF.
+  const current = fs.existsSync(file) ? fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n") : null;
   if (current === content) continue;
   if (check) {
     console.error(`stale: ${rel}`);

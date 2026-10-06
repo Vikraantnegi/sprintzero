@@ -1,4 +1,5 @@
 import posthog from "posthog-js";
+import { analyticsAllowed } from "@/lib/consent";
 
 /**
  * Explicit events only: autocapture, surveys and recordings are off (see
@@ -41,9 +42,31 @@ function ready(): boolean {
   return typeof window !== "undefined" && posthog.__loaded === true && !posthog.has_opted_out_capturing();
 }
 
+/**
+ * Events from the first moments of a visit (the hero's section_viewed fires on mount)
+ * can come before PostHog has loaded. When analytics are allowed they wait here and go
+ * out once it's ready (flushPending, from providers.tsx). Nothing is held for a visitor
+ * who hasn't allowed analytics, so nothing from before a choice is ever sent.
+ */
+const pending: { event: string; properties?: Props }[] = [];
+const MAX_PENDING = 50;
+
 export function capture(event: string, properties?: Props): void {
-  if (!ready()) return;
-  posthog.capture(event, properties);
+  if (ready()) {
+    posthog.capture(event, properties);
+    return;
+  }
+  if (typeof window === "undefined" || posthog.__loaded || !analyticsAllowed()) return;
+  if (pending.length < MAX_PENDING) pending.push({ event, properties });
+}
+
+/** Sends what waited for PostHog to load, in order. Called after each page view; a no-op once the queue is empty. */
+export function flushPending(): void {
+  if (!ready()) {
+    pending.length = 0;
+    return;
+  }
+  for (const e of pending.splice(0)) posthog.capture(e.event, e.properties);
 }
 
 /** Only after explicit identity (a completed booking). */

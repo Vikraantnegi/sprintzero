@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import posthog from "posthog-js";
-import { registerFirstTouch, track } from "@/lib/analytics";
+import { flushPending, registerFirstTouch, track } from "@/lib/analytics";
 import { analyticsAllowed, clearAnalyticsStorage, CONSENT_EVENT } from "@/lib/consent";
 
 function PageViews() {
@@ -14,6 +14,8 @@ function PageViews() {
     if (!pathname || !posthog.__loaded) return;
     const search = searchParams?.toString();
     track.pageViewed(`${window.location.origin}${pathname}${search ? `?${search}` : ""}`);
+    // Anything that fired before PostHog loaded (the hero's section_viewed) goes out after the page view.
+    flushPending();
     if (pathname === "/book") track.bookPageViewed({ has_scope: Boolean(searchParams?.get("scope")) });
     const work = pathname.match(/^\/work\/([^/]+)/);
     if (work) track.caseStudyViewed(work[1]);
