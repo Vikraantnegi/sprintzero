@@ -11,7 +11,7 @@ import { caseBuilds, workImage } from "@/lib/work";
  */
 export const dynamic = "force-static";
 
-const LAST_MODIFIED = "2026-10-06";
+const LAST_MODIFIED = "2026-12-11";
 
 type Entry = MetadataRoute.Sitemap[number];
 

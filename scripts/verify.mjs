@@ -25,7 +25,7 @@ const base = opt("base", "http://localhost:3100");
 const out = opt("out", ".verify");
 const pages = opt(
   "pages",
-  "/,/book,/book?scope=saas~auth.payments~idea,/work/murmur,/work/creature-clash,/work/sukhna-lake-3d,/about,/contact,/privacy,/does-not-exist",
+  "/,/book,/book?scope=saas~auth.payments~idea,/work/murmur,/work/creature-clash,/work/sukhna-lake-3d,/work/propel,/about,/contact,/privacy,/does-not-exist",
 ).split(",");
 const widths = opt("widths", "1440,390").split(",").map(Number);
 const themes = opt("themes", "light,dark").split(",");
