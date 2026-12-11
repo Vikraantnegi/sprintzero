@@ -74,7 +74,7 @@ export const workTitle = (b: Build) => `${b.name}: MVP in ${b.time}`;
  */
 const WORK_DESCRIPTIONS: Record<string, (b: Build) => string> = {
   murmur: (b) =>
-    `${b.name}, an MVP built in ${b.time} by ${SITE_NAME}: say or type an idea and get back a plan a coding agent can build from: a PRD, a tech design, a brand kit and a roadmap. A live web app.`,
+    `${b.name}, an MVP built in ${b.time} by ${SITE_NAME}: turn a spoken or typed idea into a plan a coding agent can build from. A live web app.`,
   "creature-clash": (b) =>
     `${b.name}, a phone game MVP built in React Native in ${b.time}: duel on stats and creature types, then take a team of three into a gym. No public build yet.`,
   "sukhna-lake-3d": (b) =>

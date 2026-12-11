@@ -28,7 +28,7 @@
           "Claude writes the PRD, the tech design and the brand kit",
           "The epics and stories go on a board in Murmur, or in your own Jira and Confluence if you connect them",
           "Download the plan as Markdown, or have your coding agent pull it into the repo through Murmur's MCP server",
-          "The eleven public example runs took between 7m 31s and 11m 05s"
+          "Murmur's public example runs took between 7m 31s and 11m 05s"
         ],
         "stack": [
           "Next.js",
