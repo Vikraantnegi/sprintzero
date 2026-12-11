@@ -1,5 +1,6 @@
 import posthog from "posthog-js";
 import { analyticsAllowed } from "@/lib/consent";
+import { decodeScope, matchPreset, quote, type Scope } from "@/lib/scope";
 
 /**
  * Explicit events only: autocapture, surveys and recordings are off (see
@@ -10,9 +11,11 @@ import { analyticsAllowed } from "@/lib/consent";
  *
  * Main funnel: $pageview → book_cta_clicked (cta_location) → book_page_viewed
  *   → scheduler_loaded → discovery_call_booked.
+ * Scope funnel: scope_builder_started → scope_preset_picked (optional) → scope_builder_completed
+ *   → book_page_viewed → discovery_call_booked, all four after the builder carrying from_preset.
  * Everything else adds context: section_viewed, scroll_depth, link_clicked,
  * button_clicked (both from one delegated listener in Observers), hero_camp_reached,
- * scope_option_toggled, scope_builder_started / _completed, case_study_viewed,
+ * scope_option_toggled, scope_preset_picked, scope_builder_started / _completed, case_study_viewed,
  * time_slider_used, trailer_played, faq_opened, nav_menu_opened, theme_changed,
  * work_link_clicked, email_clicked, not_found_viewed, scheduler_failed.
  */
@@ -75,6 +78,28 @@ export function identify(distinctId: string, properties?: Props): void {
   posthog.identify(distinctId, properties);
 }
 
+/**
+ * What a scope looks like in an event: how big it is and whether it is exactly a preset's picks.
+ * from_preset is the funnel flag (a preset tapped and then edited counts as false: it is a custom scope by then).
+ * Ids and numbers only, never the visitor's own words.
+ */
+export function scopeProps(scope: Scope | null): Props {
+  if (!scope) return { has_scope: false, from_preset: false, preset: "none" };
+  const q = quote(scope);
+  const preset = matchPreset(scope);
+  return {
+    has_scope: true,
+    from_preset: Boolean(preset),
+    preset: preset?.id ?? "none",
+    scope_hours: q.hours,
+    scope_price: q.price,
+    scope_verdict: q.verdict,
+  };
+}
+
+/** The same, from the ?scope= value the builder puts on /book. */
+export const scopeParamProps = (raw: string | null | undefined): Props => scopeProps(decodeScope(raw));
+
 export const track = {
   pageViewed: (url: string) => capture("$pageview", { $current_url: url }),
   sectionViewed: (section: string) => capture("section_viewed", { section }),
@@ -101,6 +126,9 @@ export const track = {
 
   /** The hero climb: the first time a visitor scrolls the climber past each camp on this page view. */
   heroCampReached: (camp: "t24" | "t60" | "t72") => capture("hero_camp_reached", { camp }),
+  /** A preset tapped: it fills every pick at once, so it sends this instead of scope_option_toggled. */
+  scopePresetPicked: (props: { preset: string; hours: number; price: number | null; was_on: boolean }) =>
+    capture("scope_preset_picked", props),
   scopeOptionToggled: (props: { group: "kind" | "feature" | "plan"; option: string; on: boolean; hours: number }) =>
     capture("scope_option_toggled", props),
   timeSliderUsed: (build: string, stop: string) => capture("time_slider_used", { build, stop }),

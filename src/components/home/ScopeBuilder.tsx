@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import { Readout } from "@/components/brand/Readout";
 import { Cta } from "@/components/site/Cta";
-import { track } from "@/lib/analytics";
+import { scopeProps, track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import {
   CLOCK,
@@ -12,6 +12,7 @@ import {
   FEATURES,
   FLOOR_UP_TO,
   HOURLY,
+  isPreset,
   KINDS,
   PLANS,
   PRESETS,
@@ -219,6 +220,8 @@ function Waterfall({ blocks, hours, domain }: { blocks: Block[]; hours: number; 
 export function ScopeBuilder({ per, aside }: { per?: string; aside?: React.ReactNode }) {
   const [scope, setScope] = useState<Scope>(DEFAULT_SCOPE);
   const [started, setStarted] = useState(false);
+  // Any preset tapped in this visit to the builder, even if the picks were edited after.
+  const [presetTapped, setPresetTapped] = useState(false);
   const q = useMemo(() => quote(scope), [scope]);
   const entryRef = useRef<HTMLDivElement>(null);
   const chipsRef = useRef<HTMLDivElement>(null);
@@ -246,13 +249,16 @@ export function ScopeBuilder({ per, aside }: { per?: string; aside?: React.React
     touch({ ...scope, features: on ? scope.features.filter((x) => x !== id) : [...scope.features, id] }, { group: "feature", option: id, on: !on });
   };
   const pickPlan = (id: string) => touch({ ...scope, plan: id }, { group: "plan", option: id, on: true });
-  /** A preset replaces every pick at once (the click itself is logged as button_clicked by its label). */
+  /** A preset replaces every pick at once (the click is also logged as button_clicked by its label). */
   const pickPreset = (p: Preset) => {
     const next = { kinds: [...p.scope.kinds], features: [...p.scope.features], plan: p.scope.plan };
     if (!started) {
       setStarted(true);
       track.scopeStarted(next.kinds.join(","));
     }
+    const nq = quote(next);
+    track.scopePresetPicked({ preset: p.id, hours: nq.hours, price: nq.price, was_on: isPreset(scope, p) });
+    setPresetTapped(true);
     setScope(next);
   };
 
@@ -344,7 +350,8 @@ export function ScopeBuilder({ per, aside }: { per?: string; aside?: React.React
               size="lg"
               full
               href={href}
-              onBeforeNavigate={() =>
+              onBeforeNavigate={() => {
+                const sp = scopeProps(scope);
                 track.scopeCompleted({
                   kinds: scope.kinds.join(","),
                   kind_count: scope.kinds.length,
@@ -355,8 +362,11 @@ export function ScopeBuilder({ per, aside }: { per?: string; aside?: React.React
                   price: q.price,
                   estimate: q.estimate,
                   verdict: q.verdict,
-                })
-              }
+                  from_preset: sp.from_preset,
+                  preset: sp.preset,
+                  preset_tapped: presetTapped,
+                });
+              }}
             />
           </div>
 

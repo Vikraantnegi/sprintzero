@@ -3,7 +3,7 @@
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { useEffect, useRef, useState } from "react";
 import tokens from "@brand/tokens.json";
-import { identify, track } from "@/lib/analytics";
+import { identify, scopeParamProps, track } from "@/lib/analytics";
 import { CAL_LINK } from "@/lib/booking";
 import { cn } from "@/lib/cn";
 import { describe, kindsLabel } from "@/lib/scope";
@@ -107,6 +107,9 @@ export function CalSchedulerEmbed() {
           end_time: d.endTime,
           event_type_id: d.eventTypeId ?? undefined,
           status: d.status,
+          // Which scope (if any) this booking came with, read from the URL at booking time (the same
+          // source as book_page_viewed), so the funnel can split presets from custom scopes.
+          ...scopeParamProps(new URLSearchParams(window.location.search).get("scope")),
         });
       };
 
