@@ -3,7 +3,7 @@
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { useEffect, useRef, useState } from "react";
 import tokens from "@brand/tokens.json";
-import { identify, track } from "@/lib/analytics";
+import { identify, scopeProps, track } from "@/lib/analytics";
 import { CAL_LINK } from "@/lib/booking";
 import { cn } from "@/lib/cn";
 import { describe, kindsLabel } from "@/lib/scope";
@@ -55,6 +55,11 @@ export function CalSchedulerEmbed() {
   // Cal can say "ready" more than once per visit; the funnel step counts once.
   const loadedTracked = useRef(false);
   const scope = useScopeParam();
+  // Read by the booking callback, which is registered once per theme and must not hold a stale scope.
+  const scopeRef = useRef(scopeProps(null));
+  useEffect(() => {
+    scopeRef.current = scopeProps(scope);
+  }, [scope]);
   // Prefill the booking form with the scope builder's result, if one came along.
   const prefill: Record<string, string> = scope
     ? {
@@ -107,6 +112,8 @@ export function CalSchedulerEmbed() {
           end_time: d.endTime,
           event_type_id: d.eventTypeId ?? undefined,
           status: d.status,
+          // Which scope (if any) this booking came with, so the funnel can split presets from custom scopes.
+          ...scopeRef.current,
         });
       };
 

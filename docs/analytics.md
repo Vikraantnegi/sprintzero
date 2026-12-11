@@ -25,18 +25,31 @@ From the first visit (`sz_ft` cookie, 90 days): `ft_utm_source`, `ft_utm_medium`
 | `hero_camp_reached` | The hero climb passes a camp, first time per page view | `camp` (`t24`, `t60`, `t72`) |
 | `scope_builder_started` | First change in the scope builder | `kinds` |
 | `scope_option_toggled` | Every change in the scope builder | `group` (`kind`, `feature`, `plan`), `option`, `on`, `hours` (total after the change) |
-| `button_clicked` | A scope preset ("Launch page with checkout"); it fills every pick at once and sends no `scope_option_toggled` | `label` `Preset: Launch page with checkout`, `section` |
-| `scope_builder_completed` | The scope builder's booking button | `kinds`, `kind_count`, `features`, `feature_count`, `plan`, `hours`, `price`, `estimate`, `verdict` |
+| `scope_preset_picked` | A scope preset ("Launch page with checkout") tapped; it fills every pick at once and sends no `scope_option_toggled` (the tap also sends `button_clicked` with `label` `Preset: Launch page with checkout`) | `preset` (`launch`), `hours`, `price`, `was_on` (it was already the scope) |
+| `scope_builder_completed` | The scope builder's booking button | `kinds`, `kind_count`, `features`, `feature_count`, `plan`, `hours`, `price`, `estimate`, `verdict`, `from_preset`, `preset`, `preset_tapped` |
 | `faq_opened` | A question opened | `question` |
 | `work_link_clicked` | A build's own site, from a card or case page | `build`, `href` |
 | `case_study_viewed` | `/work/<build>` | `build` |
 | `time_slider_used` | The Sukhna time-of-day slider reaches a stop, first time each | `build`, `stop` |
 | `trailer_played` | A case-study trailer | `build` |
-| `book_page_viewed` | `/book` | `has_scope` |
+| `book_page_viewed` | `/book` | Scope properties (below) |
 | `scheduler_loaded` | The Cal.com booker is ready | |
 | `scheduler_failed` | The Cal.com booker failed to load | |
-| `discovery_call_booked` | A booking went through (Cal `bookingSuccessfulV2`); the visitor is identified by the booking uid | `booking_uid`, `start_time`, `end_time`, `event_type_id`, `status` |
+| `discovery_call_booked` | A booking went through (Cal `bookingSuccessfulV2`); the visitor is identified by the booking uid | `booking_uid`, `start_time`, `end_time`, `event_type_id`, `status`, and the scope properties (below) |
 | `not_found_viewed` | The 404 page | `path` |
+
+### Scope properties
+
+From `scopeProps()` in `src/lib/analytics.ts`, read from the `?scope=` the builder puts on `/book`:
+
+| Property | Value |
+|---|---|
+| `has_scope` | The visitor came from the scope builder |
+| `from_preset` | The scope is exactly a preset's picks. A preset tapped and then edited is `false`: by then it is a custom scope (`scope_builder_completed` keeps `preset_tapped` for that case) |
+| `preset` | The preset's id (`launch`), or `none` |
+| `scope_hours`, `scope_price`, `scope_verdict` | The quote, as the builder showed it (`scope_price` is empty past 72 hours) |
+
+PostHog's bot filter drops events from headless browsers, so `npm run verify` and other Playwright runs send nothing even with a key set.
 
 The CTA button sends both `book_cta_clicked` (use this one in funnels) and `link_clicked`.
 
@@ -51,8 +64,8 @@ Build each as a Funnel insight, conversion window 14 days, ordered steps, counte
    `book_page_viewed` → `scheduler_loaded` → `discovery_call_booked`
    Shows whether people leave at the page, the calendar, or after picking a slot. Watch `scheduler_failed` next to it.
 3. **Scope builder to booking**
-   `scope_builder_started` → `scope_builder_completed` → `discovery_call_booked`
-   Breakdown by `verdict` (`room`, `full`, `over`): does seeing the price help or scare.
+   `scope_builder_started` → `scope_builder_completed` → `book_page_viewed` (`has_scope` = true) → `scheduler_loaded` → `discovery_call_booked` (`has_scope` = true)
+   Breakdown by `verdict` (`room`, `full`, `over`): does seeing the price help or scare. Then by `from_preset`: presets against custom scopes.
 4. **Home page read-through**
    `$pageview` (URL = `/`) → `section_viewed` (gap) → `section_viewed` (sprint) → `section_viewed` (pricing) → `section_viewed` (faq) → `book_cta_clicked`
    Where people stop reading.
@@ -62,12 +75,15 @@ Build each as a Funnel insight, conversion window 14 days, ordered steps, counte
 6. **Proof to booking**
    `case_study_viewed` → `book_cta_clicked` → `discovery_call_booked`
    Breakdown by `build`: which case studies convert.
+7. **Launch preset to booking** (the Round 4 Sprint)
+   `scope_preset_picked` (`preset` = launch) → `scope_builder_completed` (`from_preset` = true) → `book_page_viewed` (`from_preset` = true) → `discovery_call_booked` (`from_preset` = true)
+   How many who tap the preset book it as is. Compare with funnel 3 filtered to `from_preset` = false.
 
 ## Dashboard
 
 One dashboard, "SprintZero site":
 
-- The six funnels above.
+- The seven funnels above.
 - Trends: unique visitors per day (`$pageview`), bookings per week (`discovery_call_booked`).
 - `book_cta_clicked` by `cta_location` (bar).
 - `section_viewed` by `section` (bar, unique users): how far the home page gets read.
@@ -75,3 +91,4 @@ One dashboard, "SprintZero site":
 - `faq_opened` by `question`.
 - `link_clicked` where `kind` = `external`, by `href`: which builds people go and look at.
 - `scope_builder_completed` by `verdict`, and the median of `hours`.
+- `discovery_call_booked` by `preset` (bar): bookings from the launch preset, from a custom scope (`none` with `has_scope`), and with no scope.

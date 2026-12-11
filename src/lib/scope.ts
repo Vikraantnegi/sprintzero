@@ -79,6 +79,11 @@ export function isPreset(scope: Scope, preset: Preset): boolean {
   return scope.plan === preset.scope.plan && same(scope.kinds, preset.scope.kinds) && same(scope.features, preset.scope.features);
 }
 
+/** The preset whose picks the scope holds exactly, if any (for analytics: "did this come from a preset"). */
+export function matchPreset(scope: Scope): Preset | undefined {
+  return PRESETS.find((p) => isPreset(scope, p));
+}
+
 /** The picked build types, biggest first (ties keep list order): the first counts in full. */
 export function pickedKinds(scope: Scope): Choice[] {
   const picked = KINDS.filter((k) => scope.kinds.includes(k.id));
