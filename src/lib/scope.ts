@@ -75,7 +75,8 @@ export const PRESETS: Preset[] = [
 
 /** True when the scope holds exactly the preset's picks (order doesn't matter). */
 export function isPreset(scope: Scope, preset: Preset): boolean {
-  const same = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x));
+  // Compared as sets, both ways, so a ?scope= with a repeated pick can't pass for the preset.
+  const same = (a: string[], b: string[]) => a.every((x) => b.includes(x)) && b.every((x) => a.includes(x));
   return scope.plan === preset.scope.plan && same(scope.kinds, preset.scope.kinds) && same(scope.features, preset.scope.features);
 }
 
@@ -163,8 +164,8 @@ export function encodeScope(s: Scope) {
 export function decodeScope(raw: string | null | undefined): Scope | null {
   if (!raw) return null;
   const [kindsRaw = "", feats = "", plan = "idea"] = raw.split("~");
-  const kinds = kindsRaw.split(".").filter((k) => KINDS.some((x) => x.id === k));
+  const kinds = [...new Set(kindsRaw.split("."))].filter((k) => KINDS.some((x) => x.id === k));
   if (!kinds.length) return null;
-  const features = feats.split(".").filter((f) => FEATURES.some((x) => x.id === f));
+  const features = [...new Set(feats.split("."))].filter((f) => FEATURES.some((x) => x.id === f));
   return { kinds, features, plan: PLANS.some((p) => p.id === plan) ? plan : "idea" };
 }
