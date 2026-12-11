@@ -185,6 +185,8 @@ What we built:
 - The Persistence Loop: a seven-stage retention framework, each stage with its leak, its fix and its metric
 - Pages for case studies, the blog, events, and free tools and Claude Skills
 
+Stack: Next.js, GSAP, Tailwind CSS.
+
 ## Channels
 
 Built in public as @AsumaCodes: https://youtube.com/@AsumaCodes, https://x.com/AsumaCodes, https://github.com/AsumaCodes

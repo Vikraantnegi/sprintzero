@@ -236,7 +236,11 @@
           "The Persistence Loop: a seven-stage retention framework, each stage with its leak, its fix and its metric",
           "Pages for case studies, the blog, events, and free tools and Claude Skills"
         ],
-        "stack": [],
+        "stack": [
+          "Next.js",
+          "GSAP",
+          "Tailwind CSS"
+        ],
         "hero": "site"
       }
     }
