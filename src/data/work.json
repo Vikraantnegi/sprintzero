@@ -234,16 +234,10 @@
           "Pages for startups, growth teams and enterprises",
           "Service pages: lifecycle strategy, campaign analytics, events and attribution, email deliverability",
           "The Persistence Loop: a seven-stage retention framework, each stage with its leak, its fix and its metric",
-          "Case studies, a blog, events, and free tools and Claude Skills"
+          "Pages for case studies, the blog, events, and free tools and Claude Skills"
         ],
         "stack": [],
-        "hero": "site",
-        "gallery": [
-          {
-            "image": "site-phone",
-            "caption": "The site on a phone"
-          }
-        ]
+        "hero": "site"
       }
     }
   ]
