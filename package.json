@@ -13,6 +13,8 @@
     "fonts": "node scripts/font-fallbacks.mjs",
     "brand:render": "node brand/render.mjs",
     "verify": "node scripts/verify.mjs",
+    "seo:check": "node scripts/seo-check.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "check": "npm run tokens:check && npm run typecheck && npm run motion:typecheck && npm run lint",
     "capture:work": "node scripts/capture-work.mjs",
     "motion:capture": "node motion/capture.mjs",

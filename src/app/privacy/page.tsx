@@ -5,15 +5,15 @@
  */
 import type { Metadata } from "next";
 import { PageHead } from "@/components/site/PageHead";
+import { PageJsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/components/seo/metadata";
 import { CONTACT_EMAIL, OPERATOR_LEGAL_NAME, OPERATOR_LOCATION, SITE_NAME } from "@/lib/site";
 import { underline } from "@/lib/ui";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Privacy Policy",
-  description: `How ${SITE_NAME} handles your data: what this site collects for bookings and analytics, the cookies it sets, who processes it and how to reach us.`,
-  path: "/privacy",
-});
+const TITLE = "Privacy Policy";
+const DESCRIPTION = `How ${SITE_NAME} handles your data: what this site collects for bookings and analytics, the cookies it sets, who processes it and how to reach us.`;
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/privacy" });
 
 const LAST_UPDATED = "28 September 2026";
 
@@ -47,6 +47,7 @@ function Item({ term, children }: { term: string; children: React.ReactNode }) {
 export default function PrivacyPage() {
   return (
     <article className="frame pb-24 pt-10 md:pt-14">
+      <PageJsonLd type="WebPage" path="/privacy" name={`${TITLE} · ${SITE_NAME}`} description={DESCRIPTION} />
       <div className="mx-auto max-w-3xl">
         <PageHead stamp="Legal" title="Privacy Policy" />
         <p className="t-stamp-s mt-4 text-ink-3">Last updated · {LAST_UPDATED}</p>
