@@ -25,6 +25,7 @@ From the first visit (`sz_ft` cookie, 90 days): `ft_utm_source`, `ft_utm_medium`
 | `hero_camp_reached` | The hero climb passes a camp, first time per page view | `camp` (`t24`, `t60`, `t72`) |
 | `scope_builder_started` | First change in the scope builder | `kinds` |
 | `scope_option_toggled` | Every change in the scope builder | `group` (`kind`, `feature`, `plan`), `option`, `on`, `hours` (total after the change) |
+| `button_clicked` | A scope preset ("Launch page with checkout"); it fills every pick at once and sends no `scope_option_toggled` | `label` `Preset: Launch page with checkout`, `section` |
 | `scope_builder_completed` | The scope builder's booking button | `kinds`, `kind_count`, `features`, `feature_count`, `plan`, `hours`, `price`, `estimate`, `verdict` |
 | `faq_opened` | A question opened | `question` |
 | `work_link_clicked` | A build's own site, from a card or case page | `build`, `href` |

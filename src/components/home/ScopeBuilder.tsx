@@ -14,14 +14,16 @@ import {
   HOURLY,
   KINDS,
   PLANS,
+  PRESETS,
   quote,
   type Block,
   type Choice,
+  type Preset,
   type Scope,
 } from "@/lib/scope";
 import { BOOK_PATH, inr, PRICE } from "@/lib/site";
 import { TONE } from "./ScopeBar";
-import { ScopeChips, ScopeTick } from "./ScopeChips";
+import { ScopeChips, ScopePreset, ScopeTick } from "./ScopeChips";
 import { ScopeEntry, ScopeStrip, useStrip } from "./ScopeReadouts";
 
 /*
@@ -244,6 +246,15 @@ export function ScopeBuilder({ per, aside }: { per?: string; aside?: React.React
     touch({ ...scope, features: on ? scope.features.filter((x) => x !== id) : [...scope.features, id] }, { group: "feature", option: id, on: !on });
   };
   const pickPlan = (id: string) => touch({ ...scope, plan: id }, { group: "plan", option: id, on: true });
+  /** A preset replaces every pick at once (the click itself is logged as button_clicked by its label). */
+  const pickPreset = (p: Preset) => {
+    const next = { kinds: [...p.scope.kinds], features: [...p.scope.features], plan: p.scope.plan };
+    if (!started) {
+      setStarted(true);
+      track.scopeStarted(next.kinds.join(","));
+    }
+    setScope(next);
+  };
 
   /** The strip's price: down to the climb, the price and the CTA (focus follows for keyboards). */
   const jump = () => {
@@ -263,10 +274,15 @@ export function ScopeBuilder({ per, aside }: { per?: string; aside?: React.React
       {/* Phones and tablets: the result first, so the builder reads as a calculator from the start. */}
       <ScopeEntry ref={entryRef} q={q} domain={domain} priceText={priceText} per={per} />
       <ScopeStrip q={q} domain={domain} priceText={priceText} show={strip} onJump={jump} />
-      <ScopeChips ref={chipsRef} scope={scope} onKind={toggleKind} onFeature={toggleFeature} onPlan={pickPlan} />
+      <ScopeChips ref={chipsRef} scope={scope} onKind={toggleKind} onFeature={toggleFeature} onPlan={pickPlan} onPreset={pickPreset} />
 
       {/* Desktop: one bordered checklist */}
       <div className="hidden flex-col gap-6 border-2 border-ink bg-surface p-6 lg:col-span-5 lg:flex">
+        <div className="flex flex-col gap-1.5">
+          {PRESETS.map((p) => (
+            <ScopePreset key={p.id} preset={p} scope={scope} onPick={pickPreset} />
+          ))}
+        </div>
         <Group title="What are you building?" hint={`${scope.kinds.length} picked`}>
           <div role="group" aria-label="What are you building?">
             {KINDS.map((k) => (

@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { cn } from "@/lib/cn";
-import { DEFAULT_SCOPE, FEATURES, KINDS, PLANS, type Choice, type Scope } from "@/lib/scope";
+import { DEFAULT_SCOPE, FEATURES, isPreset, KINDS, PLANS, PRESETS, quote, type Choice, type Preset, type Scope } from "@/lib/scope";
 
 /**
  * Phones and tablets (below lg): the same three questions as the desktop checklist, as
@@ -35,6 +35,33 @@ export function ScopeTick({ on, role }: { on: boolean; role: "radio" | "checkbox
         <span className={cn("block size-1.5 bg-on-route transition-opacity duration-[var(--fast)]", on ? "opacity-100" : "opacity-0")} />
       )}
     </span>
+  );
+}
+
+/**
+ * A one-tap preset, shared by the desktop checklist and the phone chips: it fills every pick at once
+ * (the picks stay editable) and shows as picked while the scope still matches it exactly.
+ */
+export function ScopePreset({ preset, scope, onPick }: { preset: Preset; scope: Scope; onPick: (p: Preset) => void }) {
+  const on = isPreset(scope, preset);
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      onClick={() => onPick(preset)}
+      data-track-label={`Preset: ${preset.label}`}
+      className={cn(
+        "flex min-h-11 w-full items-center gap-3 border-2 px-3 py-2 text-left transition-colors duration-[var(--fast)]",
+        on ? "border-route bg-tint" : "border-dashed border-ink-2 hover:bg-tint",
+      )}
+    >
+      <ScopeTick on={on} role="checkbox" />
+      <span className="min-w-0 flex-1">
+        <span className="block text-[0.9375rem] font-medium leading-[1.2] text-ink">{preset.label}</span>
+        <span className="t-small mt-0.5 block text-ink-3">{preset.note}</span>
+      </span>
+      <span className="t-stamp shrink-0 text-ink-2">{`${quote(preset.scope).hours}h`}</span>
+    </button>
   );
 }
 
@@ -95,12 +122,14 @@ export function ScopeChips({
   onKind,
   onFeature,
   onPlan,
+  onPreset,
   ref,
 }: {
   scope: Scope;
   onKind: (id: string) => void;
   onFeature: (id: string) => void;
   onPlan: (id: string) => void;
+  onPreset: (p: Preset) => void;
   ref?: React.Ref<HTMLDivElement>;
 }) {
   const featuresId = useId();
@@ -111,6 +140,12 @@ export function ScopeChips({
 
   return (
     <div ref={ref} className="flex flex-col gap-6 lg:hidden">
+      <div className="flex flex-col gap-1.5">
+        {PRESETS.map((p) => (
+          <ScopePreset key={p.id} preset={p} scope={scope} onPick={onPreset} />
+        ))}
+      </div>
+
       <Group step="01" title="What are you building?">
         <div role="group" aria-label="What are you building?" className={GRID}>
           {KINDS.map((k) => (
