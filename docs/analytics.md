@@ -44,8 +44,8 @@ From `scopeProps()` in `src/lib/analytics.ts`, read from the `?scope=` the build
 
 | Property | Value |
 |---|---|
-| `has_scope` | The visitor came from the scope builder |
-| `from_preset` | The scope is exactly a preset's picks. A preset tapped and then edited is `false`: by then it is a custom scope (`scope_builder_completed` keeps `preset_tapped` for that case) |
+| `has_scope` | `/book` has a `?scope=` that decodes to a valid scope (before this PR, any non-empty `?scope=`; a broken or outdated link now counts as false) |
+| `from_preset` | The scope is exactly a preset's picks (matched by picks, so a scope built by hand to the same picks counts too; `scope_preset_picked` and `preset_tapped` are the record of an actual tap). A preset tapped and then edited is `false`: by then it is a custom scope (`scope_builder_completed` keeps `preset_tapped` for that case) |
 | `preset` | The preset's id (`launch`), or `none` |
 | `scope_hours`, `scope_price`, `scope_verdict` | The quote, as the builder showed it (`scope_price` is empty past 72 hours) |
 
@@ -65,7 +65,7 @@ Build each as a Funnel insight, conversion window 14 days, ordered steps, counte
    Shows whether people leave at the page, the calendar, or after picking a slot. Watch `scheduler_failed` next to it.
 3. **Scope builder to booking**
    `scope_builder_started` → `scope_builder_completed` → `book_page_viewed` (`has_scope` = true) → `scheduler_loaded` → `discovery_call_booked` (`has_scope` = true)
-   Breakdown by `verdict` (`room`, `full`, `over`): does seeing the price help or scare. Then by `from_preset`: presets against custom scopes.
+   Breakdown by `verdict` (`room`, `full`, `over`): does seeing the price help or scare. Then by `from_preset`: presets against custom scopes. Set breakdown attribution to step 2 (`scope_builder_completed`): step 1 carries neither property.
 4. **Home page read-through**
    `$pageview` (URL = `/`) → `section_viewed` (gap) → `section_viewed` (sprint) → `section_viewed` (pricing) → `section_viewed` (faq) → `book_cta_clicked`
    Where people stop reading.
