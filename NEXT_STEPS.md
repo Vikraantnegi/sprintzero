@@ -2,6 +2,10 @@
 
 The revamp lives on `sprintzero-revamp`, with each later round stacked on the one before (`-round-2`, `-round-3`). Production stays on the old site until they merge.
 
+## Round 7: the Sprint as a scope preset (11 December 2026)
+
+- [x] One-tap preset "Launch page with checkout" above the scope builder's checklist and phone chips (`PRESETS` in `src/lib/scope.ts`): landing page + waitlist 12h, accounts 6h, payments 8h, kickoff 2h, ship 8h = 36h, so $1,500 by the existing rules. No price, term or page changes; the $499 offer stays off the site.
+
 ## Round 6: stale-facts refresh (11 December 2026, PR #13)
 
 - [x] Murmur's entry, case page, screens and share image match its relaunched site (say or type an idea; Jira and Confluence optional; Cloudflare Workers since 8 December).

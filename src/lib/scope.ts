@@ -57,6 +57,28 @@ export const PLANS: Choice[] = [
 export type Scope = { kinds: string[]; features: string[]; plan: string };
 export const DEFAULT_SCOPE: Scope = { kinds: ["saas"], features: ["auth"], plan: "idea" };
 
+/**
+ * One tap fills the builder with a common scope; every pick stays editable after. Built only from the
+ * choices above, so the hours and the price follow the same rules.
+ * "launch" is the Sprint approved 11 December 2026 (wording from product-kit docs/copy/sprint-page.md):
+ * kickoff 2h + landing page and waitlist 12h + accounts 6h + payments 8h + ship 8h = 36h, so $1,500.
+ */
+export type Preset = { id: string; label: string; note: string; scope: Scope };
+export const PRESETS: Preset[] = [
+  {
+    id: "launch",
+    label: "Launch page with checkout",
+    note: "A landing page that takes sign-ups, with one paid product and a test checkout",
+    scope: { kinds: ["landing"], features: ["auth", "payments"], plan: "idea" },
+  },
+];
+
+/** True when the scope holds exactly the preset's picks (order doesn't matter). */
+export function isPreset(scope: Scope, preset: Preset): boolean {
+  const same = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x));
+  return scope.plan === preset.scope.plan && same(scope.kinds, preset.scope.kinds) && same(scope.features, preset.scope.features);
+}
+
 /** The picked build types, biggest first (ties keep list order): the first counts in full. */
 export function pickedKinds(scope: Scope): Choice[] {
   const picked = KINDS.filter((k) => scope.kinds.includes(k.id));
