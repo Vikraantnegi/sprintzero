@@ -28,7 +28,7 @@ import { chromium } from "playwright-core";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const base = args.includes("--base") ? args[args.indexOf("--base") + 1] : "http://localhost:3100";
-const PAGES = ["/", "/book", "/work/murmur", "/work/creature-clash", "/work/sukhna-lake-3d", "/work/aawas-3d", "/about", "/contact", "/privacy", "/does-not-exist"];
+const PAGES = ["/", "/book", "/work/murmur", "/work/creature-clash", "/work/sukhna-lake-3d", "/about", "/contact", "/privacy", "/does-not-exist"];
 const CHROME = [process.env.CHROME_PATH, "C:/Program Files/Google/Chrome/Application/chrome.exe", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome"].find(
   (p) => p && existsSync(p),
 );

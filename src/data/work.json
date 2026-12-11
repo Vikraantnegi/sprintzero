@@ -37,7 +37,7 @@
           "Exa (web research)",
           "AssemblyAI (transcription)",
           "Jira and Confluence (optional)",
-          "Vercel"
+          "Cloudflare Workers"
         ],
         "hero": "site",
         "gallery": [
@@ -163,52 +163,6 @@
             "caption": "The start screen, live"
           }
         ]
-      }
-    },
-    {
-      "id": "aawas-3d",
-      "name": "Aawas 3D",
-      "kind": "AI tool, in 3D",
-      "what": "A browser app where an Indian family speaks their plot and household into a walkable 3D house model they can argue with.",
-      "time": "2 days",
-      "status": "soon",
-      "links": [],
-      "cover": "foundation-brand-kit",
-      "case": {
-        "summary": "A browser-based app where an Indian family speaks their plot and household into a walkable 3D house model they can argue with. It's the step before the architect, and one that catalog pickers and menu-driven AI generators don't offer. The foundation came from a run of our agentic pipeline on the idea (named Aavaas there); the first working version took two days.",
-        "doesTitle": "What the foundation asked for",
-        "does": [
-          "A plain-language intake: plot, facing, road width, family and parking",
-          "A Vastu preference: strict, light or none",
-          "Room-by-room floor plans from the BHK count and the plot",
-          "A 2D floor plan export",
-          "A 3D dollhouse model generated from the plan",
-          "Unlimited revisions within the MVP"
-        ],
-        "stack": [],
-        "hero": "foundation-brand-kit",
-        "note": "Live link coming soon.",
-        "foundation": {
-          "memo": "1:57",
-          "run": "7m 42s",
-          "epics": 11,
-          "stories": 39,
-          "murmurExample": "aavaas",
-          "images": [
-            {
-              "image": "foundation-brand-kit",
-              "caption": "The brand kit the run produced"
-            },
-            {
-              "image": "foundation-engineering",
-              "caption": "The engineering brief"
-            },
-            {
-              "image": "foundation-jira",
-              "caption": "The Jira backlog: 39 stories"
-            }
-          ]
-        }
       }
     },
     {

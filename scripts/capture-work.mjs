@@ -44,9 +44,6 @@ const IMPORT = [
   { slug: "creature-clash", name: "foundation-jira", from: `${APPS}/murmur/public/runs/creature-clash/jira.jpg` },
   { slug: "creature-clash", name: "foundation-brand-kit", from: `${APPS}/murmur/public/runs/creature-clash/brand.jpg` },
   { slug: "creature-clash", name: "foundation-engineering", from: `${APPS}/murmur/public/runs/creature-clash/engineering.jpg` },
-  { slug: "aawas-3d", name: "foundation-brand-kit", from: `${APPS}/murmur/public/runs/aavaas/brand.jpg` },
-  { slug: "aawas-3d", name: "foundation-engineering", from: `${APPS}/murmur/public/runs/aavaas/engineering.jpg` },
-  { slug: "aawas-3d", name: "foundation-jira", from: `${APPS}/murmur/public/runs/aavaas/jira.jpg` },
   // Sukhna Lake 3D's promenade, overview-sunrise and bench-{predawn,sunrise,bright} are not imported:
   // they were re-rendered at 2560x1440 on 6 October 2026 with the game's dev-only window.__shot, at the
   // camera spots in the game's docs/compare.md (the three bench shots share one camera; only the time

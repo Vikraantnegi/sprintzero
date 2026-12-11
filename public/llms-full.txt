@@ -8,7 +8,7 @@ This is the long form of https://sprint0.trymurmur.studio/llms.txt: the offer, t
 
 SprintZero builds your MVP in one fixed 72-hour sprint. Bring a bare idea or a finished plan. The person you talk to builds it, deploys it and hands you the code, the infrastructure and the keys.
 
-The plan is the easy part. Share your idea and, within half an hour, the studio's agentic pipeline turns it into a product foundation, enough to judge the plan before you book: a PRD (what it is, who it is for and what ships first), a brand kit (colours, type and a look to build against), a tech design (architecture, data model and how it deploys) and a Jira board (the build, broken into epics and stories). The first week of most projects goes on discovery (calls, a scoping document, someone writing the plan); here a plan you can judge takes half an hour, not a week or more.
+The plan is the easy part. Share your idea and, within half an hour, the studio's agentic pipeline turns it into a product foundation, enough to judge the plan before you book: a PRD (what it is, who it is for and what ships first), a brand kit (colours, type and a look to build against), a tech design (architecture, data model and how it deploys) and a roadmap (the build, broken into epics and stories). The first week of most projects goes on discovery (calls, a scoping document, someone writing the plan); here a plan you can judge takes half an hour, not a week or more.
 
 What usually stalls ideas is getting from that plan to a product people can log into: weeks of paid discovery, freelancers to manage, or a no-code build that hits a wall the first time you need something custom.
 
@@ -22,7 +22,7 @@ How SprintZero compares:
 
 ## Who you work with
 
-From the first call to the handover, you deal with one person: Asuma (@AsumaCodes). The scope, every decision during the sprint and the deliverables go through the same point of contact, so nothing gets lost between hand-offs. The heavy lifting runs on the studio's agentic pipeline and a build process proven on five MVPs, each built in a week or less. By design, SprintZero takes on two to four sprints a month, so every build gets full attention. Based in Chandigarh, India.
+From the first call to the handover, you deal with one person: Asuma (@AsumaCodes). The scope, every decision during the sprint and the deliverables go through the same point of contact, so nothing gets lost between hand-offs. The heavy lifting runs on the studio's agentic pipeline and a build process proven on four MVPs, each built in a week or less. By design, SprintZero takes on two to four sprints a month, so every build gets full attention. Based in Chandigarh, India.
 
 ## How a sprint runs
 
@@ -31,7 +31,7 @@ The clock only starts once the scope is fixed and agreed. Most sprints run Frida
 Before the clock:
 
 1. The call (30 minutes): you walk through the idea, or the plan you already have. Together you work out whether it fits 72 hours, and what fits if it doesn't. The call is recorded, with your OK, so nothing gets lost.
-2. The plan (within half an hour): the agentic pipeline turns what you shared into a product foundation: a PRD, a brand kit, a tech design and a Jira board. Enough to judge the plan before you book. Came with your own plan? The build starts from yours.
+2. The plan (within half an hour): the agentic pipeline turns what you shared into a product foundation: a PRD, a brand kit, a tech design and a roadmap of epics and stories. Enough to judge the plan before you book. Came with your own plan? The build starts from yours.
 3. Scope and price, fixed: with the plan in hand, you get the scope and the price in writing, and you pick a start slot.
 4. The start payment is invoiced.
 
@@ -51,7 +51,7 @@ $1,500 to $2,000 per 72-hour sprint (₹1,35,000 to ₹1,80,000): $1,500 with ro
 
 Every sprint includes:
 
-- A plan from the agentic pipeline if you don't have one: PRD, brand kit, tech design, Jira board
+- A plan from the agentic pipeline if you don't have one: PRD, brand kit, tech design, roadmap of epics and stories
 - The MVP, built and deployed to production
 - A build link, updated every day of the sprint
 - A walkthrough recording of what shipped
@@ -68,7 +68,7 @@ A deployed, working MVP: the code in your repo, the infrastructure in your accou
 
 ### Do I need a PRD or a plan first?
 
-No. Bring a bare idea and share it on the call: within half an hour our agentic pipeline turns it into a PRD, a brand kit, a tech design and a Jira board, enough to judge the plan before you book. If you already have docs, the build starts from yours.
+No. Bring a bare idea and share it on the call: within half an hour our agentic pipeline turns it into a PRD, a brand kit, a tech design and a roadmap of epics and stories, enough to judge the plan before you book. If you already have docs, the build starts from yours.
 
 ### When does the 72-hour clock start?
 
@@ -100,7 +100,7 @@ Asuma, from the first call to the handover: one point of contact for the scope, 
 
 ## Case studies
 
-Each time is how long the first working version took. Five MVPs, each built in a week or less.
+Each time is how long the first working version took. Four MVPs, each built in a week or less.
 
 ### Murmur: MVP in 3 days
 
@@ -117,7 +117,7 @@ What it does:
 - Download the plan as Markdown, or have your coding agent pull it into the repo through Murmur's MCP server
 - Murmur's public example runs took between 7m 31s and 11m 05s
 
-Stack: Next.js, Supabase (auth and data), Claude, Exa (web research), AssemblyAI (transcription), Jira and Confluence (optional), Vercel.
+Stack: Next.js, Supabase (auth and data), Claude, Exa (web research), AssemblyAI (transcription), Jira and Confluence (optional), Cloudflare Workers.
 
 ### Creature Clash: MVP in 2 days
 
@@ -152,23 +152,6 @@ What's in it now:
 - Keyboard and mouse controls, zoomable down to first person
 
 Stack: three.js, Vite, OpenStreetMap data, elevation data, Web Audio, Playwright (visual checks).
-
-### Aawas 3D: MVP in 2 days
-
-https://sprint0.trymurmur.studio/work/aawas-3d. AI tool, in 3D. Live link coming soon.
-
-A browser-based app where an Indian family speaks their plot and household into a walkable 3D house model they can argue with. It's the step before the architect, and one that catalog pickers and menu-driven AI generators don't offer. The foundation came from a run of the studio's agentic pipeline on the idea (named Aavaas there); the first working version took two days.
-
-What the foundation asked for:
-
-- A plain-language intake: plot, facing, road width, family and parking
-- A Vastu preference: strict, light or none
-- Room-by-room floor plans from the BHK count and the plot
-- A 2D floor plan export
-- A 3D dollhouse model generated from the plan
-- Unlimited revisions within the MVP
-
-The foundation run: a 1:57 voice memo, a 7m 42s pipeline run, 11 epics and 39 stories.
 
 ### Propel: MVP in 1 week
 

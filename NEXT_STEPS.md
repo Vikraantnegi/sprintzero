@@ -2,6 +2,15 @@
 
 The revamp lives on `sprintzero-revamp`, with each later round stacked on the one before (`-round-2`, `-round-3`). Production stays on the old site until they merge.
 
+## Round 6: stale-facts refresh (11 December 2026, PR #13)
+
+- [x] Murmur's entry, case page, screens and share image match its relaunched site (say or type an idea; Jira and Confluence optional; Cloudflare Workers since 8 December).
+- [x] The plan is "a PRD, a brand kit, a tech design and a roadmap of epics and stories" everywhere (was "a Jira board"; Vikrant, 11 December).
+- [x] `MURMUR_EXAMPLES_LIVE` deleted: case pages don't link to Murmur's examples (Vikrant, 11 December).
+- [x] Propel's case page: its GTM and the entire website, built with Next.js, GSAP and Tailwind CSS (operator, 11 December).
+- [x] Aawas 3D removed: it was never built. `/work/aawas-3d` redirects to `/#work`. Four builds now.
+- [ ] Terms wait on the final order terms: the late rule (10% per full 24 hours, capped at 50%), payment, support versus the retainer, ownership.
+
 ## Round 4: Summit Window (4 October 2026, branch `summit-site`)
 
 Riso Press is retired. The whole site and the brand kit are now **Summit Window** (brand kit v3.0): the 72 hours drawn as a mountain on a survey sheet. Paper, ink, brown contours, one vermilion route; Survey (light) and Night (dark) editions.
@@ -21,7 +30,7 @@ Riso Press is retired. The whole site and the brand kit are now **Summit Window*
 - [x] **SEO/AEO**: per-page titles, descriptions, canonicals and share images (`src/components/seo/metadata.ts`), JSON-LD for the studio, service and price, FAQ, breadcrumbs and case studies, `llms.txt` and `llms-full.txt`. See `docs/seo.md`.
 - [x] **Analytics**: every link and button click, scroll depth, hero camps, scope toggles, case-study views, the time slider, the trailer, scheduler failures. Event list and funnels: `docs/analytics.md`.
 - [ ] **PostHog**: build the six funnels and the dashboard from `docs/analytics.md` in the project (install the PostHog plugin and sign in).
-- [ ] **Propel case page**: needs a summary, four to six things it does, and the stack.
+- [x] **Propel case page**: added 11 December 2026 (PR #13).
 - [ ] **72h product a week until December**: pick the slate (audience, paid or free, domains).
 
 ## Where things stand (round 1, 27 September 2026)
@@ -63,9 +72,9 @@ Round 2 read too close to the operator's portfolio (same palette, same component
 - [x] **Aawas 3D** one-liner, from the operator (em dash removed, per the copy rules).
 - [x] **INR** = USD × 90: ₹1,35,000 / ₹1,80,000. Shown under the price in the scope builder, in the Price copy, the FAQ, llms.txt and a second JSON-LD Offer.
 - [x] **Overrun policy** (the operator left it to Claude; change it if it's wrong): if the agreed scope isn't live at T+72 and the scope hasn't changed, work continues at no extra cost and the delivery invoice drops 5% of the sprint price per day late, capped at 25%. Scope changes mid-sprint are quoted in writing first and move the deadline. In the FAQ, the Price terms and llms.txt.
-- [ ] Flip `MURMUR_EXAMPLES_LIVE` in `src/lib/work.ts` once Murmur's `/examples/*` pages are live (doors-open, 1 October), so the case pages link to each run.
-- [ ] Recapture Murmur's site after doors-open (`npm run capture:work -- --only murmur`); its hero changes.
-- [ ] Creature Clash: a walkthrough recording (device capture) for its case page. Aawas 3D: the live link, then `capture:work` for it.
+- [x] ~~Flip `MURMUR_EXAMPLES_LIVE`~~: deleted on 11 December 2026; case pages don't link to Murmur's examples.
+- [x] Recapture Murmur's site: done 11 December 2026 after its relaunch.
+- [ ] Creature Clash: a walkthrough recording (device capture) for its case page. (Aawas 3D was removed on 11 December 2026: never built.)
 
 ## Before launch
 
