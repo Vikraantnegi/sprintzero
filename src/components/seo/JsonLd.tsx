@@ -92,7 +92,7 @@ export function SiteJsonLd() {
   );
 }
 
-const SERVICE_DESCRIPTION = `A working MVP, built and deployed in one fixed 72-hour sprint for ${PRICE.label} (${PRICE_INR.label}), with one point of contact, ${OPERATOR}, from the first call to the handover. Within half an hour of sharing the idea, an agentic pipeline turns it into a product foundation (a PRD, a brand kit, a tech design and a Jira board), enough to judge the plan before booking. The repo, infrastructure and keys transfer to the client, with 30 days of support on what shipped.`;
+const SERVICE_DESCRIPTION = `A working MVP, built and deployed in one fixed 72-hour sprint for ${PRICE.label} (${PRICE_INR.label}), with one point of contact, ${OPERATOR}, from the first call to the handover. Within half an hour of sharing the idea, an agentic pipeline turns it into a product foundation (a PRD, a brand kit, a tech design and a roadmap of epics and stories), enough to judge the plan before booking. The repo, infrastructure and keys transfer to the client, with 30 days of support on what shipped.`;
 
 /** Home: the one thing the studio sells, with its price range. */
 export function ServiceJsonLd() {

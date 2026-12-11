@@ -34,7 +34,7 @@ export const gap = {
       { title: "PRD", text: "What it is, who it is for and what ships first." },
       { title: "Brand kit", text: "Colours, type and a look to build against." },
       { title: "Tech design", text: "Architecture, data model and how it deploys." },
-      { title: "Jira board", text: "The build, broken into epics and stories." },
+      { title: "Roadmap", text: "The build, broken into epics and stories." },
     ],
     vs: {
       stamp: "Time to a plan you can judge",
@@ -78,7 +78,7 @@ const sprintGroups: { label: string; steps: SprintStep[] }[] = [
         id: "plan",
         stamp: "Half an hour",
         title: "The plan",
-        body: "Our agentic pipeline turns what you shared into a product foundation: a PRD, a brand kit, a tech design and a Jira board. Enough to judge the plan before you book. Came with your own plan? We start from yours.",
+        body: "Our agentic pipeline turns what you shared into a product foundation: a PRD, a brand kit, a tech design and a roadmap of epics and stories. Enough to judge the plan before you book. Came with your own plan? We start from yours.",
         span: null,
       },
       {
@@ -164,7 +164,7 @@ export const pricing = {
   per: "per 72-hour sprint",
   body: `Pick what has to work on day three. It fills the 72 hours, and the price follows: **$1,500** (${inr(1500)}) with room to spare, **$2,000** (${inr(2000)}) for a full sprint. It's a draft until the call, and __fixed in writing__ before you pay anything.`,
   included: [
-    "A plan from our agentic pipeline if you don't have one: PRD, brand kit, tech design, Jira board",
+    "A plan from our agentic pipeline if you don't have one: PRD, brand kit, tech design, roadmap of epics and stories",
     "The MVP, built and deployed to production",
     "A build link, updated every day of the sprint",
     "A walkthrough recording of what shipped",
@@ -208,7 +208,7 @@ export const faq: { stamp: string; title: string; items: Faq[] } = {
     },
     {
       q: "Do I need a PRD or a plan first?",
-      a: "No. Bring a bare idea and share it on the call: within half an hour our agentic pipeline turns it into a PRD, a brand kit, a tech design and a Jira board, enough to judge the plan before you book. If you already have docs, the build starts from yours.",
+      a: "No. Bring a bare idea and share it on the call: within half an hour our agentic pipeline turns it into a PRD, a brand kit, a tech design and a roadmap of epics and stories, enough to judge the plan before you book. If you already have docs, the build starts from yours.",
     },
     {
       q: "When does the 72-hour clock start?",

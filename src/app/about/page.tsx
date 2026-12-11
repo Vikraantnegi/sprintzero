@@ -72,7 +72,7 @@ export default function AboutPage() {
 
         <Block title="Where the plan comes from">
           <p data-reveal className="t-body-l text-ink-2">
-            <Rich text="Share a bare idea on the call and our __agentic pipeline__ turns it into a product foundation **within half an hour**: a PRD, a brand kit, a tech design and a Jira board, ==enough to judge the plan before you book==. Bring your own documents and the build starts from those." />
+            <Rich text="Share a bare idea on the call and our __agentic pipeline__ turns it into a product foundation **within half an hour**: a PRD, a brand kit, a tech design and a roadmap of epics and stories, ==enough to judge the plan before you book==. Bring your own documents and the build starts from those." />
           </p>
         </Block>
 

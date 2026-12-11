@@ -5,7 +5,7 @@
       "id": "murmur",
       "name": "Murmur",
       "kind": "Web app",
-      "what": "Talk through an idea, get back a PRD, a brand kit, a tech design and a Jira board.",
+      "what": "Say or type an idea, get back a plan a coding agent can build from: competitor research, a PRD, a tech design, a brand kit and a roadmap.",
       "time": "3 days",
       "status": "live",
       "links": [
@@ -20,14 +20,15 @@
       ],
       "cover": "site",
       "case": {
-        "summary": "Murmur turns a spoken idea into a product foundation: a PRD, a brand kit, a tech design, a roadmap, and a Jira board and Confluence space in your own Atlassian site. It's the studio's own product.",
+        "summary": "Murmur turns a spoken or typed idea into a plan a coding agent can build from: competitor research, a PRD, a tech design, a brand kit and a story-by-story roadmap. Jira and Confluence are optional: the board and docs stay in Murmur unless you connect your own Atlassian site. It's the studio's own product.",
         "doesTitle": "What it does",
         "does": [
-          "Record a voice memo about an idea; it's transcribed and structured",
-          "Live web research becomes a competitor map",
-          "Claude writes the PRD, the brand kit and the engineering brief",
-          "A Jira board and a Confluence space are created in your own Atlassian site",
-          "Most runs finish in under 10 minutes"
+          "Say an idea in a voice memo of up to 10 minutes, or type 20 to 600 characters",
+          "Live web research becomes a competitor map, with source links",
+          "Claude writes the PRD, the tech design and the brand kit",
+          "The epics and stories go on a board in Murmur, or in your own Jira and Confluence if you connect them",
+          "Download the plan as Markdown, or have your coding agent pull it into the repo through Murmur's MCP server",
+          "Murmur's public example runs took between 7m 31s and 11m 05s"
         ],
         "stack": [
           "Next.js",
@@ -35,8 +36,8 @@
           "Claude",
           "Exa (web research)",
           "AssemblyAI (transcription)",
-          "Jira and Confluence",
-          "Vercel"
+          "Jira and Confluence (optional)",
+          "Cloudflare Workers"
         ],
         "hero": "site",
         "gallery": [
@@ -165,56 +166,10 @@
       }
     },
     {
-      "id": "aawas-3d",
-      "name": "Aawas 3D",
-      "kind": "AI tool, in 3D",
-      "what": "A browser app where an Indian family speaks their plot and household into a walkable 3D house model they can argue with.",
-      "time": "2 days",
-      "status": "soon",
-      "links": [],
-      "cover": "foundation-brand-kit",
-      "case": {
-        "summary": "A browser-based app where an Indian family speaks their plot and household into a walkable 3D house model they can argue with. It's the step before the architect, and one that catalog pickers and menu-driven AI generators don't offer. The foundation came from a run of our agentic pipeline on the idea (named Aavaas there); the first working version took two days.",
-        "doesTitle": "What the foundation asked for",
-        "does": [
-          "A plain-language intake: plot, facing, road width, family and parking",
-          "A Vastu preference: strict, light or none",
-          "Room-by-room floor plans from the BHK count and the plot",
-          "A 2D floor plan export",
-          "A 3D dollhouse model generated from the plan",
-          "Unlimited revisions within the MVP"
-        ],
-        "stack": [],
-        "hero": "foundation-brand-kit",
-        "note": "Live link coming soon.",
-        "foundation": {
-          "memo": "1:57",
-          "run": "7m 42s",
-          "epics": 11,
-          "stories": 39,
-          "murmurExample": "aavaas",
-          "images": [
-            {
-              "image": "foundation-brand-kit",
-              "caption": "The brand kit the run produced"
-            },
-            {
-              "image": "foundation-engineering",
-              "caption": "The engineering brief"
-            },
-            {
-              "image": "foundation-jira",
-              "caption": "The Jira backlog: 39 stories"
-            }
-          ]
-        }
-      }
-    },
-    {
       "id": "propel",
       "name": "Propel",
-      "kind": "Web app",
-      "what": "An AI marketing CRM.",
+      "kind": "Website and GTM",
+      "what": "The go-to-market and the whole website for an AI growth team that works with DTC digital health brands.",
       "time": "1 week",
       "status": "live",
       "links": [
@@ -224,7 +179,24 @@
         }
       ],
       "cover": "site",
-      "case": null
+      "case": {
+        "summary": "Propel is an AI growth team for DTC digital health brands: telehealth clinics, consumer health apps and digital wellness brands. We built its go-to-market and the entire website, trypropel.ai.",
+        "doesTitle": "What we built",
+        "does": [
+          "Positioning for DTC telehealth clinics, consumer health apps and digital wellness brands",
+          "Industry pages: telehealth, health and fitness, supplements, DTC Rx and women's health",
+          "Pages for startups, growth teams and enterprises",
+          "Service pages: lifecycle strategy, campaign analytics, events and attribution, email deliverability",
+          "The Persistence Loop: a seven-stage retention framework, each stage with its leak, its fix and its metric",
+          "Pages for case studies, the blog, events, and free tools and Claude Skills"
+        ],
+        "stack": [
+          "Next.js",
+          "GSAP",
+          "Tailwind CSS"
+        ],
+        "hero": "site"
+      }
     }
   ]
 }

@@ -74,13 +74,13 @@ export const workTitle = (b: Build) => `${b.name}: MVP in ${b.time}`;
  */
 const WORK_DESCRIPTIONS: Record<string, (b: Build) => string> = {
   murmur: (b) =>
-    `${b.name}, an MVP built in ${b.time} by ${SITE_NAME}: talk through an idea and get back a PRD, a brand kit, a tech design and a Jira board. A live web app.`,
+    `${b.name}, an MVP built in ${b.time} by ${SITE_NAME}: turn a spoken or typed idea into a plan a coding agent can build from. A live web app.`,
   "creature-clash": (b) =>
     `${b.name}, a phone game MVP built in React Native in ${b.time}: duel on stats and creature types, then take a team of three into a gym. No public build yet.`,
   "sukhna-lake-3d": (b) =>
     `${b.name}, an MVP built in ${b.time} with three.js: a winter-morning jog around Chandigarh's Sukhna Lake in the browser, modelled on map and elevation data.`,
-  "aawas-3d": (b) =>
-    `${b.name}, an MVP built in ${b.time}: a browser app where an Indian family speaks their plot and household into a walkable 3D house model they can argue with.`,
+  propel: (b) =>
+    `${b.name}, built in ${b.time} by ${SITE_NAME}: the go-to-market and the whole website for an AI growth team that works with DTC digital health brands.`,
 };
 
 export function workDescription(b: Build) {

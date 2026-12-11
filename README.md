@@ -2,7 +2,7 @@
 
 The site for SprintZero Studios, a one-operator studio that builds and deploys an MVP in a fixed 72-hour sprint. Live at [sprint0.trymurmur.studio](https://sprint0.trymurmur.studio).
 
-Next.js 16 (App Router), React 19, Tailwind CSS v4, TypeScript. No motion library: CSS and small observers do the motion. Cal.com for booking, PostHog (EU) for analytics.
+Next.js 16 (App Router), React 19, Tailwind CSS v4, TypeScript. GSAP (ScrollTrigger) and Lenis drive the hero's scroll climb; CSS and small observers do the rest of the motion. Cal.com for booking, PostHog (EU) for analytics.
 
 ## Getting started
 

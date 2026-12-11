@@ -52,9 +52,3 @@ export function workImage(buildId: string, key: string): WorkImage {
 export function buildHref(b: Build) {
   return b.case ? `/work/${b.id}` : b.links[0]?.href;
 }
-
-/**
- * Murmur's public example pages go live with doors-open (1 October 2026).
- * Until then the foundation numbers show without a link. Flip after launch.
- */
-export const MURMUR_EXAMPLES_LIVE = false;

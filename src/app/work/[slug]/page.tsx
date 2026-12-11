@@ -199,8 +199,8 @@ export default async function WorkPage({ params }: Props) {
                   The foundation
                 </h2>
                 <p className="t-body mt-4 text-ink-2">
-                  A run of our agentic pipeline on the idea: a voice memo in, and back out a PRD, a competitor map, a brand kit, an
-                  engineering brief, and a Jira board and Confluence space. These numbers come from the run itself.
+                  A run of our agentic pipeline on the idea: a voice memo in, and back out a PRD, a competitor map, a brand kit, a
+                  tech design, and a roadmap of epics and stories. These numbers come from the run itself.
                 </p>
               </div>
               <dl className="grid grid-cols-2 gap-[2px] self-start overflow-hidden border-2 border-ink bg-ink sm:grid-cols-4 lg:col-span-7">
