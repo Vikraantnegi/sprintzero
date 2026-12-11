@@ -41,7 +41,7 @@ After: 30 days of support on what shipped.
 
 ## Recent builds (time to the first working version)
 
-- [Murmur](https://sprint0.trymurmur.studio/work/murmur), 3 days, web app, live: talk through an idea, get back a PRD, a brand kit, a tech design and a Jira board. https://www.trymurmur.studio
+- [Murmur](https://sprint0.trymurmur.studio/work/murmur), 3 days, web app, live: say or type an idea, get back a plan a coding agent can build from: competitor research, a PRD, a tech design, a brand kit and a roadmap. https://www.trymurmur.studio
 - [Creature Clash](https://sprint0.trymurmur.studio/work/creature-clash), 2 days, mobile game in React Native, not public yet: a creature battler where you duel on stats and creature types, then take a team of three into a gym.
 - [Sukhna Lake 3D](https://sprint0.trymurmur.studio/work/sukhna-lake-3d), 1 day, 3D in the browser with three.js, live: a winter-morning jog around Chandigarh's Sukhna Lake. https://sukhna-lake.trymurmur.studio
 - [Aawas 3D](https://sprint0.trymurmur.studio/work/aawas-3d), 2 days, AI tool in 3D, link soon: an Indian family speaks their plot and household into a walkable 3D house model they can argue with.

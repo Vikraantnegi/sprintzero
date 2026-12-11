@@ -106,17 +106,18 @@ Each time is how long the first working version took. Five MVPs, each built in a
 
 https://sprint0.trymurmur.studio/work/murmur. Web app. Live: https://www.trymurmur.studio and https://app.trymurmur.studio
 
-Murmur turns a spoken idea into a product foundation: a PRD, a brand kit, a tech design, a roadmap, and a Jira board and Confluence space in your own Atlassian site. It's the studio's own product.
+Murmur turns a spoken or typed idea into a plan a coding agent can build from: competitor research, a PRD, a tech design, a brand kit and a story-by-story roadmap. Jira and Confluence are optional: the board and docs stay in Murmur unless you connect your own Atlassian site. It's the studio's own product.
 
 What it does:
 
-- Record a voice memo about an idea; it's transcribed and structured
-- Live web research becomes a competitor map
-- Claude writes the PRD, the brand kit and the engineering brief
-- A Jira board and a Confluence space are created in your own Atlassian site
-- Most runs finish in under 10 minutes
+- Say an idea in a voice memo of up to 10 minutes, or type 20 to 600 characters
+- Live web research becomes a competitor map, with source links
+- Claude writes the PRD, the tech design and the brand kit
+- The epics and stories go on a board in Murmur, or in your own Jira and Confluence if you connect them
+- Download the plan as Markdown, or have your coding agent pull it into the repo through Murmur's MCP server
+- The eleven public example runs took between 7m 31s and 11m 05s
 
-Stack: Next.js, Supabase (auth and data), Claude, Exa (web research), AssemblyAI (transcription), Jira and Confluence, Vercel.
+Stack: Next.js, Supabase (auth and data), Claude, Exa (web research), AssemblyAI (transcription), Jira and Confluence (optional), Vercel.
 
 ### Creature Clash: MVP in 2 days
 

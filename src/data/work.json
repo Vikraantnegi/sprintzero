@@ -5,7 +5,7 @@
       "id": "murmur",
       "name": "Murmur",
       "kind": "Web app",
-      "what": "Talk through an idea, get back a PRD, a brand kit, a tech design and a Jira board.",
+      "what": "Say or type an idea, get back a plan a coding agent can build from: competitor research, a PRD, a tech design, a brand kit and a roadmap.",
       "time": "3 days",
       "status": "live",
       "links": [
@@ -20,14 +20,15 @@
       ],
       "cover": "site",
       "case": {
-        "summary": "Murmur turns a spoken idea into a product foundation: a PRD, a brand kit, a tech design, a roadmap, and a Jira board and Confluence space in your own Atlassian site. It's the studio's own product.",
+        "summary": "Murmur turns a spoken or typed idea into a plan a coding agent can build from: competitor research, a PRD, a tech design, a brand kit and a story-by-story roadmap. Jira and Confluence are optional: the board and docs stay in Murmur unless you connect your own Atlassian site. It's the studio's own product.",
         "doesTitle": "What it does",
         "does": [
-          "Record a voice memo about an idea; it's transcribed and structured",
-          "Live web research becomes a competitor map",
-          "Claude writes the PRD, the brand kit and the engineering brief",
-          "A Jira board and a Confluence space are created in your own Atlassian site",
-          "Most runs finish in under 10 minutes"
+          "Say an idea in a voice memo of up to 10 minutes, or type 20 to 600 characters",
+          "Live web research becomes a competitor map, with source links",
+          "Claude writes the PRD, the tech design and the brand kit",
+          "The epics and stories go on a board in Murmur, or in your own Jira and Confluence if you connect them",
+          "Download the plan as Markdown, or have your coding agent pull it into the repo through Murmur's MCP server",
+          "The eleven public example runs took between 7m 31s and 11m 05s"
         ],
         "stack": [
           "Next.js",
@@ -35,7 +36,7 @@
           "Claude",
           "Exa (web research)",
           "AssemblyAI (transcription)",
-          "Jira and Confluence",
+          "Jira and Confluence (optional)",
           "Vercel"
         ],
         "hero": "site",
