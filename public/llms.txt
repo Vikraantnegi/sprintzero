@@ -45,7 +45,7 @@ After: 30 days of support on what shipped.
 - [Creature Clash](https://sprint0.trymurmur.studio/work/creature-clash), 2 days, mobile game in React Native, not public yet: a creature battler where you duel on stats and creature types, then take a team of three into a gym.
 - [Sukhna Lake 3D](https://sprint0.trymurmur.studio/work/sukhna-lake-3d), 1 day, 3D in the browser with three.js, live: a winter-morning jog around Chandigarh's Sukhna Lake. https://sukhna-lake.trymurmur.studio
 - [Aawas 3D](https://sprint0.trymurmur.studio/work/aawas-3d), 2 days, AI tool in 3D, link soon: an Indian family speaks their plot and household into a walkable 3D house model they can argue with.
-- Propel, 1 week, web app, live: an AI marketing CRM. https://trypropel.ai
+- [Propel](https://sprint0.trymurmur.studio/work/propel), 1 week, website and GTM, live: the go-to-market and the whole website for an AI growth team that works with DTC digital health brands. https://trypropel.ai
 
 ## Key pages
 

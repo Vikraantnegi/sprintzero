@@ -214,8 +214,8 @@
     {
       "id": "propel",
       "name": "Propel",
-      "kind": "Web app",
-      "what": "An AI marketing CRM.",
+      "kind": "Website and GTM",
+      "what": "The go-to-market and the whole website for an AI growth team that works with DTC digital health brands.",
       "time": "1 week",
       "status": "live",
       "links": [
@@ -225,7 +225,26 @@
         }
       ],
       "cover": "site",
-      "case": null
+      "case": {
+        "summary": "Propel is an AI growth team for DTC digital health brands: telehealth clinics, consumer health apps and digital wellness brands. We built its go-to-market and the entire website, trypropel.ai.",
+        "doesTitle": "What we built",
+        "does": [
+          "Positioning for DTC telehealth clinics, consumer health apps and digital wellness brands",
+          "Industry pages: telehealth, health and fitness, supplements, DTC Rx and women's health",
+          "Pages for startups, growth teams and enterprises",
+          "Service pages: lifecycle strategy, campaign analytics, events and attribution, email deliverability",
+          "The Persistence Loop: a seven-stage retention framework, each stage with its leak, its fix and its metric",
+          "Case studies, a blog, events, and free tools and Claude Skills"
+        ],
+        "stack": [],
+        "hero": "site",
+        "gallery": [
+          {
+            "image": "site-phone",
+            "caption": "The site on a phone"
+          }
+        ]
+      }
     }
   ]
 }

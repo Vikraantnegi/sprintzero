@@ -172,9 +172,18 @@ The foundation run: a 1:57 voice memo, a 7m 42s pipeline run, 11 epics and 39 st
 
 ### Propel: MVP in 1 week
 
-Web app. Live: https://trypropel.ai
+https://sprint0.trymurmur.studio/work/propel. Website and GTM. Live: https://trypropel.ai
 
-An AI marketing CRM.
+Propel is an AI growth team for DTC digital health brands: telehealth clinics, consumer health apps and digital wellness brands. We built its go-to-market and the entire website, trypropel.ai.
+
+What we built:
+
+- Positioning for DTC telehealth clinics, consumer health apps and digital wellness brands
+- Industry pages: telehealth, health and fitness, supplements, DTC Rx and women's health
+- Pages for startups, growth teams and enterprises
+- Service pages: lifecycle strategy, campaign analytics, events and attribution, email deliverability
+- The Persistence Loop: a seven-stage retention framework, each stage with its leak, its fix and its metric
+- Case studies, a blog, events, and free tools and Claude Skills
 
 ## Channels
 

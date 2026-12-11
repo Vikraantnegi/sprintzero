@@ -79,6 +79,8 @@ const WORK_DESCRIPTIONS: Record<string, (b: Build) => string> = {
     `${b.name}, a phone game MVP built in React Native in ${b.time}: duel on stats and creature types, then take a team of three into a gym. No public build yet.`,
   "sukhna-lake-3d": (b) =>
     `${b.name}, an MVP built in ${b.time} with three.js: a winter-morning jog around Chandigarh's Sukhna Lake in the browser, modelled on map and elevation data.`,
+  propel: (b) =>
+    `${b.name}, built in ${b.time} by ${SITE_NAME}: the go-to-market and the whole website for an AI growth team that works with DTC digital health brands.`,
   "aawas-3d": (b) =>
     `${b.name}, an MVP built in ${b.time}: a browser app where an Indian family speaks their plot and household into a walkable 3D house model they can argue with.`,
 };
