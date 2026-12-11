@@ -6,6 +6,7 @@ import {
   CHANNELS,
   CONTACT_EMAIL,
   OPERATOR,
+  OPERATOR_HANDLE,
   OPERATOR_LEGAL_NAME,
   PRICE,
   PRICE_INR,
@@ -14,6 +15,7 @@ import {
 } from "@/lib/site";
 import { type Build, workImage } from "@/lib/work";
 import { SITE_DESCRIPTION, workDescription, workTitle } from "./metadata";
+import { pageUpdated } from "./updated";
 
 /**
  * Structured data (schema.org JSON-LD). Facts only, all from src/lib and
@@ -74,14 +76,19 @@ export function SiteJsonLd() {
             "@type": "Person",
             "@id": FOUNDER_ID,
             name: OPERATOR,
+            alternateName: OPERATOR_HANDLE,
             url: abs("/about"),
             worksFor: { "@id": ORG_ID },
+            // The @AsumaCodes channels are Asuma's own, so they identify the person as well as the studio.
+            sameAs: CHANNELS.map((c) => c.href),
           },
           {
             "@type": "WebSite",
             "@id": WEBSITE_ID,
             url: HOME,
             name: SITE_NAME,
+            // The short name the site's own copy uses; helps Google pick the site name.
+            alternateName: "SprintZero",
             description: SITE_DESCRIPTION,
             inLanguage: "en",
             publisher: { "@id": ORG_ID },
@@ -135,6 +142,8 @@ export function FaqJsonLd() {
         "@type": "FAQPage",
         "@id": `${SITE_URL}/#faq`,
         url: HOME,
+        inLanguage: "en",
+        dateModified: pageUpdated("/"),
         isPartOf: { "@id": WEBSITE_ID },
         mainEntity: faq.items.map((item) => ({
           "@type": "Question",
@@ -171,6 +180,7 @@ export function PageJsonLd({
         name,
         description,
         inLanguage: "en",
+        dateModified: pageUpdated(path),
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": about === "sprint" ? SERVICE_ID : ORG_ID },
       }}
@@ -213,6 +223,7 @@ export function WorkJsonLd({ build: b }: { build: Build }) {
             name: workTitle(b),
             description: workDescription(b),
             inLanguage: "en",
+            dateModified: pageUpdated(`/work/${b.id}`),
             isPartOf: { "@id": WEBSITE_ID },
             breadcrumb: { "@id": `${url}#breadcrumb` },
             mainEntity: { "@id": `${url}#build` },
