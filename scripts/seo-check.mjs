@@ -126,6 +126,7 @@ for (const e of entries) {
     }
   }
   if (!ld[path].length) fail(path, "no JSON-LD");
+  if (ld[path].length && !ld[path].some((n) => n.dateModified)) fail(path, "no JSON-LD node carries dateModified");
   for (const node of ld[path]) {
     if (node.dateModified && node.dateModified !== e.lastmod)
       fail(path, `${node["@type"]} dateModified ${node.dateModified} is not the sitemap lastmod ${e.lastmod}`);
