@@ -57,6 +57,11 @@ if (robots.status !== 200) fail("/robots.txt", `status ${robots.status}`);
 const sitemapLine = robots.text.match(/^Sitemap:\s*(\S+)/im);
 if (!sitemapLine) fail("/robots.txt", "no Sitemap line");
 else origin = new URL(sitemapLine[1]).origin;
+if (!origin) {
+  // Without the production origin, URLs can't be mapped onto --base and the check would test the live site instead.
+  for (const e of errors) console.log(`FAIL  ${e}`);
+  process.exit(1);
+}
 if (/^Disallow:\s*\/\s*$/im.test(robots.text)) fail("/robots.txt", "a group disallows the whole site");
 
 // sitemap.xml
@@ -68,7 +73,8 @@ const entries = [...sitemap.text.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, u]
   images: [...u.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((m) => m[1]),
 }));
 if (!entries.length) fail("/sitemap.xml", "no <url> entries");
-const today = new Date().toISOString().slice(0, 10);
+// Dates in updated.ts are the operator's (IST), so "today" is today in India, not in UTC.
+const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
 
 const ld = {};
 for (const e of entries) {
@@ -147,7 +153,7 @@ else {
   for (const q of faq.mainEntity) {
     const question = q.name.replace(/\s+/g, " ");
     // llms-full.txt is read away from the page, so "on this page" there reads "on the home page".
-    const answer = q.acceptedAnswer.text.replace(/\s+/g, " ").replace("on this page", "on the home page");
+    const answer = q.acceptedAnswer.text.replace(/\s+/g, " ").replaceAll("on this page", "on the home page");
     if (!llms["/llms-full.txt"].includes(`### ${question}`)) fail("/llms-full.txt", `FAQ question missing: "${question}"`);
     if (!llms["/llms-full.txt"].includes(answer)) fail("/llms-full.txt", `FAQ answer differs from the site: "${question}"`);
   }

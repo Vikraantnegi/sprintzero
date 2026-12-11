@@ -21,6 +21,10 @@ const args = process.argv.slice(2);
 const send = args.includes("--send");
 const sinceAt = args.indexOf("--since");
 const since = sinceAt >= 0 ? args[sinceAt + 1] : null;
+if (sinceAt >= 0 && !/^\d{4}-\d{2}-\d{2}$/.test(since ?? "")) {
+  console.error("--since needs a date, YYYY-MM-DD");
+  process.exit(1);
+}
 
 const keyFile = fs.readdirSync(path.join(import.meta.dirname, "..", "public")).find((f) => /^[0-9a-f]{32}\.txt$/.test(f));
 if (!keyFile) throw new Error("No IndexNow key file (public/<32 hex>.txt)");
@@ -52,4 +56,6 @@ const r = await fetch(ENDPOINT, {
 });
 // 200 and 202 both mean accepted (202: the key is still being checked).
 console.log(`IndexNow: ${r.status} ${r.statusText} for ${urls.length} URLs`);
+const reason = (await r.text()).trim();
+if (reason) console.log(reason);
 process.exit(r.status === 200 || r.status === 202 ? 0 : 1);
