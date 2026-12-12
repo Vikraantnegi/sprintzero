@@ -58,7 +58,11 @@ motion/
     └── launch/          the launch film's scenes
 ```
 
-The look is Summit Window (brand v3.0): survey paper with the 120px grid and the 72 contours, a red route, Barlow Condensed caps, IBM Plex Mono labels, square plates, the end card on a route-red band. The scene captions and `capture.mjs` were written for the earlier site (the hero pile, the `#pricing fieldset` picker): re-capture and re-check them against the redesigned site before the next render.
+The look is Summit Window (brand v3.0): survey paper with the 120px grid and the 72 contours, a red route, Barlow Condensed caps, IBM Plex Mono labels, square plates, the end card on a route-red band. The scene captions and `capture.mjs` were written for the earlier site. Checked against the site on 12 Dec 2026 (a local production build of `main` plus the preset toggle):
+
+- **Facts:** the work scene says "Four builds." (Murmur, Creature Clash, Sukhna Lake 3D, Propel). The roadmap wording, Propel's case and Murmur on Cloudflare Workers come in through the captures, since no caption states them. Re-capture before the next render; the captures are gitignored, so any old ones on disk still show the earlier site.
+- **Breaks the capture:** the hero has no pile (`div[class*='group/pile']`), so `capture.mjs` stops at the hero, and the hero scene's "Hover: the pile fans out" isn't true of the site. The scope builder has no "Estimate" or "On the clock" box and no `#pricing div.sticky`, so the scope scene's `price`, `clock` and `readout` targets are missing. Both scenes need new targets and captions (say, the summit map and the scope builder's result card) before the film can render.
+- **Still matches:** the gap (`#gap th` "SprintZero" on desktop, `#gap dl > div` on a phone), the sprint rows (The call, Clock starts, Handover), the "Sukhna Lake 3D" card, and the "Mobile app", "Payments" and "AI features" picks. The booking scene wasn't checked here, because this sandbox can't reach Cal.com.
 
 The kit is for the next films too (case films ending on `brand/export/*/05-end-card-*`): add a folder next to `launch/`, reuse the kit.
 
