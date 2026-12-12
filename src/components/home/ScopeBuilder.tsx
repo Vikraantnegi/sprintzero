@@ -254,14 +254,12 @@ export function ScopeBuilder({ per, aside }: { per?: string; aside?: React.React
   const pickPlan = (id: string) => touch({ ...scope, plan: id }, { group: "plan", option: id, on: true });
   /**
    * A preset is a toggle. Tapped on, it fills every pick at once and keeps the picks it replaced; tapped
-   * off, it gives those picks back (or the builder's default if there are none, say after an edit by hand
-   * that landed on the preset's picks). The click is also logged as button_clicked by its label.
+   * off, it gives those picks back. With none kept (the visitor built the preset's picks by hand), off
+   * clears only the preset's features and keeps their build type and start. Logged as button_clicked too.
    */
   const pickPreset = (p: Preset) => {
     const wasOn = isPreset(scope, p);
-    const back = beforePreset ?? DEFAULT_SCOPE;
-    // Off with nothing different to go back to: leave the picks as they are.
-    if (wasOn && isPreset(back, p)) return;
+    const back = beforePreset ?? { ...scope, features: scope.features.filter((x) => !p.scope.features.includes(x)) };
     const next = wasOn
       ? { kinds: [...back.kinds], features: [...back.features], plan: back.plan }
       : { kinds: [...p.scope.kinds], features: [...p.scope.features], plan: p.scope.plan };
