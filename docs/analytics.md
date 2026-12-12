@@ -25,7 +25,7 @@ From the first visit (`sz_ft` cookie, 90 days): `ft_utm_source`, `ft_utm_medium`
 | `hero_camp_reached` | The hero climb passes a camp, first time per page view | `camp` (`t24`, `t60`, `t72`) |
 | `scope_builder_started` | First change in the scope builder | `kinds` |
 | `scope_option_toggled` | Every change in the scope builder | `group` (`kind`, `feature`, `plan`), `option`, `on`, `hours` (total after the change) |
-| `scope_preset_picked` | A scope preset ("Launch page with checkout") tapped; it fills every pick at once and sends no `scope_option_toggled` (the tap also sends `button_clicked` with `label` `Preset: Launch page with checkout`) | `preset` (`launch`), `hours`, `price`, `was_on` (it was already the scope) |
+| `scope_preset_picked` | A scope preset ("Launch page with checkout") tapped; it fills every pick at once and sends no `scope_option_toggled` (the tap also sends `button_clicked` with `label` `Preset: Launch page with checkout`) | `preset` (`launch`), `hours`, `price`, `was_on` (it was already the scope, so this tap turned the preset off and gave back the picks from before it; `hours` and `price` are then those picks') |
 | `scope_builder_completed` | The scope builder's booking button | `kinds`, `kind_count`, `features`, `feature_count`, `plan`, `hours`, `price`, `estimate`, `verdict`, `from_preset`, `preset`, `preset_tapped` |
 | `faq_opened` | A question opened | `question` |
 | `work_link_clicked` | A build's own site, from a card or case page | `build`, `href` |
@@ -76,7 +76,7 @@ Build each as a Funnel insight, conversion window 14 days, ordered steps, counte
    `case_study_viewed` → `book_cta_clicked` → `discovery_call_booked`
    Breakdown by `build`: which case studies convert.
 7. **Launch preset to booking** (the Round 4 Sprint)
-   `scope_preset_picked` (`preset` = launch) → `scope_builder_completed` (`from_preset` = true) → `book_page_viewed` (`from_preset` = true) → `discovery_call_booked` (`from_preset` = true)
+   `scope_preset_picked` (`preset` = launch, `was_on` = false) → `scope_builder_completed` (`from_preset` = true) → `book_page_viewed` (`from_preset` = true) → `discovery_call_booked` (`from_preset` = true)
    How many who tap the preset book it as is. Compare with funnel 3 filtered to `from_preset` = false.
 
 ## Dashboard
