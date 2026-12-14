@@ -222,6 +222,8 @@ export function ScopeBuilder({ per, aside }: { per?: string; aside?: React.React
   const [started, setStarted] = useState(false);
   // Any preset tapped in this visit to the builder, even if the picks were edited after.
   const [presetTapped, setPresetTapped] = useState(false);
+  // The picks from just before a preset was tapped on, so a second tap gives them back. Any edit by hand clears it.
+  const [beforePreset, setBeforePreset] = useState<Scope | null>(null);
   const q = useMemo(() => quote(scope), [scope]);
   const entryRef = useRef<HTMLDivElement>(null);
   const chipsRef = useRef<HTMLDivElement>(null);
@@ -234,6 +236,7 @@ export function ScopeBuilder({ per, aside }: { per?: string; aside?: React.React
       track.scopeStarted(next.kinds.join(","));
     }
     track.scopeOptionToggled({ ...change, hours: quote(next).hours });
+    setBeforePreset(null);
     setScope(next);
   };
 
@@ -249,16 +252,25 @@ export function ScopeBuilder({ per, aside }: { per?: string; aside?: React.React
     touch({ ...scope, features: on ? scope.features.filter((x) => x !== id) : [...scope.features, id] }, { group: "feature", option: id, on: !on });
   };
   const pickPlan = (id: string) => touch({ ...scope, plan: id }, { group: "plan", option: id, on: true });
-  /** A preset replaces every pick at once (the click is also logged as button_clicked by its label). */
+  /**
+   * A preset is a toggle. Tapped on, it fills every pick at once and keeps the picks it replaced; tapped
+   * off, it gives those picks back. With none kept (the visitor built the preset's picks by hand), off
+   * clears only the preset's features and keeps their build type and start. Logged as button_clicked too.
+   */
   const pickPreset = (p: Preset) => {
-    const next = { kinds: [...p.scope.kinds], features: [...p.scope.features], plan: p.scope.plan };
+    const wasOn = isPreset(scope, p);
+    const back = beforePreset ?? { ...scope, features: scope.features.filter((x) => !p.scope.features.includes(x)) };
+    const next = wasOn
+      ? { kinds: [...back.kinds], features: [...back.features], plan: back.plan }
+      : { kinds: [...p.scope.kinds], features: [...p.scope.features], plan: p.scope.plan };
     if (!started) {
       setStarted(true);
       track.scopeStarted(next.kinds.join(","));
     }
     const nq = quote(next);
-    track.scopePresetPicked({ preset: p.id, hours: nq.hours, price: nq.price, was_on: isPreset(scope, p) });
+    track.scopePresetPicked({ preset: p.id, hours: nq.hours, price: nq.price, was_on: wasOn });
     setPresetTapped(true);
+    setBeforePreset(wasOn ? null : scope);
     setScope(next);
   };
 

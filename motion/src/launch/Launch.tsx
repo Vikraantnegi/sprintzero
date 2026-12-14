@@ -205,7 +205,7 @@ function Work({ fmt, caps }: SceneProps) {
       <Screen L={L}>
         <ClipView fmt={fmt} name="work" meta={meta} L={L} start={fmt === "desktop" ? 0.3 : 0} />
       </Screen>
-      <Title fmt={fmt} lines={["Five builds.", "Real", "captures."]} />
+      <Title fmt={fmt} lines={["Four builds.", "Real", "captures."]} />
       {fmt === "desktop" && card ? <Arrow from={origin} to={{ x: card.x - 10, y: card.y + 150 }} start={34} bend={0.2} width={L.arrow} /> : null}
       <Stamp text="Open any case" x={stampAt.x} y={stampAt.y} start={58} size={L.stamp} />
     </AbsoluteFill>

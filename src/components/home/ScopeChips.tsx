@@ -40,7 +40,8 @@ export function ScopeTick({ on, role }: { on: boolean; role: "radio" | "checkbox
 
 /**
  * A one-tap preset, shared by the desktop checklist and the phone chips: it fills every pick at once
- * (the picks stay editable) and shows as picked while the scope still matches it exactly.
+ * (the picks stay editable) and shows as picked while the scope still matches it exactly. Tapping it
+ * while picked turns it off and gives back the picks from before (ScopeBuilder's pickPreset).
  */
 export function ScopePreset({ preset, scope, onPick }: { preset: Preset; scope: Scope; onPick: (p: Preset) => void }) {
   const on = isPreset(scope, preset);

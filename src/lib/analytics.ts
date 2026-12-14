@@ -126,7 +126,7 @@ export const track = {
 
   /** The hero climb: the first time a visitor scrolls the climber past each camp on this page view. */
   heroCampReached: (camp: "t24" | "t60" | "t72") => capture("hero_camp_reached", { camp }),
-  /** A preset tapped: it fills every pick at once, so it sends this instead of scope_option_toggled. */
+  /** A preset tapped: it fills (or, with was_on, gives back) every pick at once, so it sends this instead of scope_option_toggled. */
   scopePresetPicked: (props: { preset: string; hours: number; price: number | null; was_on: boolean }) =>
     capture("scope_preset_picked", props),
   scopeOptionToggled: (props: { group: "kind" | "feature" | "plan"; option: string; on: boolean; hours: number }) =>
